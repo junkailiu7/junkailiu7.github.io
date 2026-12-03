@@ -20,9 +20,6 @@ These materials include content in `src/assets/` and `public/`, as well as
 personal content embedded in configuration files or documentation. They are
 provided as personal academic content, not as reusable template assets.
 
-Any upstream sample content retained only in test fixtures remains the property
-of its original rights holders and is not displayed or bundled into this site.
-
 Except as permitted by applicable law or a separate license from the relevant
 rights holder, these materials may not be copied, modified, redistributed,
 republished, or incorporated into other websites or derivative works without
@@ -50,4 +47,4 @@ belong to third parties. Preserve applicable upstream notices and obtain any
 additional permissions required for third-party material you reuse.
 
 The Natural Earth geographic data used by the visitor globe is public domain;
-see `docs/VISITOR-MAP-SOURCES.md` for its source and derived data formats.
+see `docs/SOURCES.md` for its source and derived data formats.

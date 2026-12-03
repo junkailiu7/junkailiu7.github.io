@@ -6,6 +6,18 @@
 /build
 /Homepage-preview.html
 
+# Local source media and optional maintenance tools
+/src/assets/publications/
+/src/data/landPoints.json
+/scripts/build-standalone.mjs
+/scripts/prepare-publication-images.mjs
+/.vscode/
+/config/README.md
+/docs/EDUCATION-LOGOS.md
+/docs/PUBLICATION-SLIDES.md
+/docs/VISITOR-MAP-SOURCES.md
+/docs/VISITOR-SETUP.md
+
 # Local review records and reference downloads
 /docs/VALIDATION.md
 /docs/PUBLICATION-ADDITIONS.md
