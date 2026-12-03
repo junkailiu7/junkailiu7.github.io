@@ -1,0 +1,32 @@
+[
+  {
+    "organization": "University of Birmingham",
+    "logo": null,
+    "period": "Sep 2024 – Present",
+    "location": "United Kingdom",
+    "role": "Doctoral Research",
+    "details": [
+      {
+        "label": "Conditional generation",
+        "text": "Diffusion and autoregressive models for image and video synthesis from sparse observations: CardioFAD, CoPeDiT, and SPIRA."
+      },
+      {
+        "label": "3D representation learning",
+        "text": "Anatomy-aware sub-volume sampling and disentangled pretraining for image synthesis and analysis: VolumeProbe and MeDUET."
+      }
+    ]
+  },
+  {
+    "organization": "Suzhou University of Science and Technology",
+    "logo": null,
+    "period": "Oct 2021 – Jun 2024",
+    "location": "China",
+    "role": "Master’s Research",
+    "details": [
+      {
+        "label": "Bioinformatics",
+        "text": "Developed graph neural networks, transformers and contrastive learning for drug–disease association and drug–target affinity prediction, integrating heterogeneous relations and multimodal features."
+      }
+    ]
+  }
+]

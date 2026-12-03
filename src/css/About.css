@@ -1,0 +1,20 @@
+.intro-greeting{font-size:inherit;font-weight:600}
+.wave{font-family:"Segoe UI Emoji",sans-serif;font-size:16px;display:inline-block;margin-right:2px}
+.intro-text{font-size:16px;line-height:1.65;color:#4a566b}
+.intro-text p{margin:0 0 13px}
+.intro-text strong{font-weight:600;color:#275ca9}
+.intro-text a{text-decoration:underline;text-decoration-color:#a8b8d5;text-underline-offset:3px}
+.intro-text a:hover{text-decoration-color:#8550bc}
+#about .intro-bio :is(strong,a){color:#4a566b;background-image:none;-webkit-text-fill-color:currentColor;text-shadow:none}
+#about .intro-bio a{text-decoration-color:#a6aebc}
+#about .intro-bio a:hover{text-decoration-color:currentColor}
+.internship-banner{position:relative;display:flex;align-items:flex-start;gap:12px;border:1px solid #dfe4f1;border-radius:12px;padding:8px 18px;margin-top:27px;background:linear-gradient(110deg,#f5faf7 0%,#f6f9fd 51%,#faf7fd 100%);box-shadow:0 5px 18px #315ed409;overflow:hidden}
+.internship-banner::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(#00a777,#2879dc,#8a45d4)}
+.internship-symbol{color:var(--green);font-size:25px;line-height:1.2;margin-top:2px}
+.internship-banner h3{font-size:17px;font-weight:700;letter-spacing:-.2px;line-height:1.4;margin:0 0 3px;color:#225376}
+.internship-banner p{font-size:15px;color:#53617a;line-height:1.5;margin:0}
+.internship-banner strong{color:#53617a;font-weight:600}
+.internship-banner a{color:#6045be;font-weight:650;text-decoration:underline;text-underline-offset:3px}
+#about .internship-banner p,#about .internship-banner p :is(strong,a){color:#53617a;background-image:none;-webkit-text-fill-color:currentColor;text-shadow:none}
+@media(max-width:1150px){.internship-banner{padding:8px 18px;gap:10px}}
+@media(max-width:540px){.intro-text{font-size:16px;line-height:1.65}.internship-banner h3{font-size:16px}.internship-symbol{display:none}.internship-banner{padding:8px 18px}}

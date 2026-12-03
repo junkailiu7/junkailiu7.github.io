@@ -1,0 +1,691 @@
+[
+  {
+    "id": "cardiofad",
+    "name": "CardioFAD",
+    "image": null,
+    "title": "Focus, Align, and Diffuse: Time-Series-Aware Keyframe Diffusion for Cardiac Dynamic Synthesis from Sparse Observations",
+    "authors": [
+      {
+        "text": "Junkai Liu",
+        "strong": true
+      },
+      {
+        "text": ", "
+      },
+      {
+        "text": "Haofan Wu"
+      },
+      {
+        "text": ", "
+      },
+      {
+        "text": "Nay Aung"
+      },
+      {
+        "text": ", "
+      },
+      {
+        "text": "Joao A. C. Lima"
+      },
+      {
+        "text": ", "
+      },
+      {
+        "text": "Steffen E. Petersen"
+      },
+      {
+        "text": ", "
+      },
+      {
+        "text": "Le Zhang"
+      }
+    ],
+    "venue": "NeurIPS 2026",
+    "venueType": "conference",
+    "year": 2026,
+    "group": "Generative Models",
+    "contribution": "lead",
+    "highlight": true,
+    "tags": [
+      "Video Generation",
+      "Diffusion Models"
+    ],
+    "link": "https://arxiv.org/abs/2610.19050",
+    "citation": "Junkai Liu, Haofan Wu, Nay Aung, Joao A. C. Lima, Steffen E. Petersen, Le Zhang. Focus, Align, and Diffuse: Time-Series-Aware Keyframe Diffusion for Cardiac Dynamic Synthesis from Sparse Observations. NeurIPS 2026.",
+    "tldr": "Generates coherent video from sparse observations with keyframe diffusion and cross-modal alignment.",
+    "codeUrl": "https://github.com/JK-Liu7/CardioFAD",
+    "projectUrl": "https://cardiofad.github.io/",
+    "area": "Medical Imaging",
+    "slides": [
+      {
+        "asset": "assets/publication-slides/CardioFAD_Teaser.webp",
+        "alt": "CardioFAD: overview",
+        "label": "Overview"
+      },
+      {
+        "asset": "assets/publication-slides/CardioFAD_Framework.webp",
+        "alt": "CardioFAD: framework",
+        "label": "Framework"
+      }
+    ]
+  },
+  {
+    "id": "copedit",
+    "name": "CoPeDiT",
+    "image": null,
+    "title": "Exploiting Completeness Perception with Diffusion Transformer for Unified 3D MRI Synthesis",
+    "authors": [
+      {
+        "text": "Junkai Liu",
+        "strong": true
+      },
+      {
+        "text": ", "
+      },
+      {
+        "text": "Nay Aung"
+      },
+      {
+        "text": ", "
+      },
+      {
+        "text": "Theodoros N. Arvanitis"
+      },
+      {
+        "text": ", "
+      },
+      {
+        "text": "Joao A. C. Lima"
+      },
+      {
+        "text": ", "
+      },
+      {
+        "text": "Steffen E. Petersen"
+      },
+      {
+        "text": ", "
+      },
+      {
+        "text": "Le Zhang"
+      }
+    ],
+    "venue": "TMLR 2026",
+    "venueType": "journal",
+    "year": 2026,
+    "group": "Generative Models",
+    "contribution": "lead",
+    "highlight": true,
+    "tags": [
+      "Image Generation",
+      "Diffusion Models"
+    ],
+    "link": "https://arxiv.org/abs/2602.18400",
+    "citation": "Junkai Liu, Nay Aung, Theodoros N. Arvanitis, Joao A. C. Lima, Steffen E. Petersen, Le Zhang. Exploiting Completeness Perception with Diffusion Transformer for Unified 3D MRI Synthesis. TMLR 2026.",
+    "tldr": "Conditions diffusion transformers on completeness-aware prompts for unified generation from partial inputs.",
+    "codeUrl": "https://github.com/JK-Liu7/CoPeDiT",
+    "projectUrl": "https://copedit.github.io/",
+    "area": "Medical Imaging",
+    "slides": [
+      {
+        "asset": "assets/publication-slides/CoPeDiT_Teaser.webp",
+        "alt": "CoPeDiT: overview",
+        "label": "Overview"
+      },
+      {
+        "asset": "assets/publication-slides/CoPeVAE.webp",
+        "alt": "CoPeDiT: copevae",
+        "label": "CoPeVAE"
+      },
+      {
+        "asset": "assets/publication-slides/MDiT3D.webp",
+        "alt": "CoPeDiT: mdit3d",
+        "label": "MDiT3D"
+      }
+    ]
+  },
+  {
+    "id": "sagcnet",
+    "name": "SAGCNet",
+    "image": null,
+    "title": "SAGCNet: Spatial-Aware Graph Completion Network for Missing Slice Imputation in Population CMR Imaging",
+    "authors": [
+      {
+        "text": "Junkai Liu",
+        "strong": true
+      },
+      {
+        "text": ", "
+      },
+      {
+        "text": "Nay Aung"
+      },
+      {
+        "text": ", "
+      },
+      {
+        "text": "Theodoros N. Arvanitis"
+      },
+      {
+        "text": ", "
+      },
+      {
+        "text": "Stefan K. Piechnik"
+      },
+      {
+        "text": ", "
+      },
+      {
+        "text": "Joao A. C. Lima"
+      },
+      {
+        "text": ", "
+      },
+      {
+        "text": "Steffen E. Petersen"
+      },
+      {
+        "text": ", "
+      },
+      {
+        "text": "Le Zhang"
+      }
+    ],
+    "venue": "MICCAI 2025",
+    "venueType": "conference",
+    "year": 2025,
+    "group": "Generative Models",
+    "contribution": "lead",
+    "highlight": false,
+    "tags": [
+      "Image Generation",
+      "Graph Learning"
+    ],
+    "link": "https://arxiv.org/abs/2508.07041",
+    "citation": "Junkai Liu, Nay Aung, Theodoros N. Arvanitis, Stefan K. Piechnik, Joao A. C. Lima, Steffen E. Petersen, Le Zhang. SAGCNet: Spatial-Aware Graph Completion Network for Missing Slice Imputation in Population CMR Imaging. MICCAI 2025.",
+    "tldr": "Completes sparse 3D volumes by combining graph-based dependencies with spatial context.",
+    "codeUrl": "https://github.com/JK-Liu7/SAGCNet",
+    "area": "Medical Imaging",
+    "slides": [
+      {
+        "asset": "assets/publication-slides/SAGCNet_Teaser.webp",
+        "alt": "SAGCNet: overview",
+        "label": "Overview"
+      },
+      {
+        "asset": "assets/publication-slides/SAGCNet_Framework1.webp",
+        "alt": "SAGCNet: framework — part 1",
+        "label": "Framework — part 1"
+      },
+      {
+        "asset": "assets/publication-slides/SAGCNet_Framework2.webp",
+        "alt": "SAGCNet: framework — part 2",
+        "label": "Framework — part 2"
+      }
+    ]
+  },
+  {
+    "id": "spira",
+    "name": "SPIRA",
+    "image": null,
+    "title": "Source or Prefix? Retaining What Helps the Target in Autoregressive 3D Medical Image Translation",
+    "authors": [
+      {
+        "text": "Junkai Liu",
+        "strong": true
+      },
+      {
+        "text": ", "
+      },
+      {
+        "text": "Anghong Du"
+      },
+      {
+        "text": ", "
+      },
+      {
+        "text": "Xiyuan Wang"
+      },
+      {
+        "text": ", "
+      },
+      {
+        "text": "Le Zhang"
+      }
+    ],
+    "venue": "arXiv preprint · 2026",
+    "venueType": "preprint",
+    "year": 2026,
+    "group": "Generative Models",
+    "contribution": "lead",
+    "highlight": false,
+    "tags": [
+      "Image Generation",
+      "Autoregressive Models"
+    ],
+    "link": "https://arxiv.org/abs/2611.40158",
+    "citation": "Junkai Liu, Anghong Du, Xiyuan Wang, Le Zhang. Source or Prefix? Retaining What Helps the Target in Autoregressive 3D Medical Image Translation. arXiv preprint · 2026.",
+    "tldr": "SPIRA learns token-wise source–prefix gates for target-aligned autoregressive generation.",
+    "codeUrl": "https://github.com/JK-Liu7/SPIRA",
+    "projectUrl": "https://spira-project.github.io/",
+    "area": "Medical Imaging",
+    "slides": [
+      {
+        "asset": "assets/publication-slides/SIPRA_Teaser.webp",
+        "alt": "SPIRA: overview",
+        "label": "Overview"
+      },
+      {
+        "asset": "assets/publication-slides/SPIRA_Motivation.webp",
+        "alt": "SPIRA: motivation",
+        "label": "Motivation"
+      },
+      {
+        "asset": "assets/publication-slides/SPIRA_Framework.webp",
+        "alt": "SPIRA: framework",
+        "label": "Framework"
+      }
+    ]
+  },
+  {
+    "id": "volumeprobe",
+    "name": "VolumeProbe",
+    "image": null,
+    "title": "Where to Look Matters: Rethinking Sub-Volume Sampling in 3D Medical Self-supervised Learning",
+    "authors": [
+      {
+        "text": "Junkai Liu",
+        "strong": true
+      },
+      {
+        "text": ", "
+      },
+      {
+        "text": "Le Zhang"
+      }
+    ],
+    "venue": "NeurIPS 2026",
+    "venueType": "conference",
+    "year": 2026,
+    "group": "Representation Learning",
+    "contribution": "lead",
+    "highlight": true,
+    "tags": [
+      "Self-supervised Learning"
+    ],
+    "link": "https://arxiv.org/abs/2610.13915",
+    "citation": "Junkai Liu, Le Zhang. Where to Look Matters: Rethinking Sub-Volume Sampling in 3D Medical Self-supervised Learning. NeurIPS 2026.",
+    "tldr": "Learns transferable 3D representations by preselecting informative, diverse crops without changing the backbone.",
+    "codeUrl": "https://github.com/JK-Liu7/VolumeProbe",
+    "projectUrl": "https://volumeprobe.github.io/",
+    "area": "Medical Imaging",
+    "slides": [
+      {
+        "asset": "assets/publication-slides/VolumeProbe_Teaser.webp",
+        "alt": "VolumeProbe: overview",
+        "label": "Overview"
+      },
+      {
+        "asset": "assets/publication-slides/VolumeProbe_Motivation.webp",
+        "alt": "VolumeProbe: motivation",
+        "label": "Motivation"
+      },
+      {
+        "asset": "assets/publication-slides/VolumeProbe_Framework.webp",
+        "alt": "VolumeProbe: framework",
+        "label": "Framework"
+      }
+    ]
+  },
+  {
+    "id": "meduet",
+    "name": "MeDUET",
+    "image": null,
+    "title": "MeDUET: Disentangled Unified Pretraining for 3D Medical Image Synthesis and Analysis",
+    "authors": [
+      {
+        "text": "Junkai Liu",
+        "strong": true
+      },
+      {
+        "text": ", "
+      },
+      {
+        "text": "Ling Shao"
+      },
+      {
+        "text": ", "
+      },
+      {
+        "text": "Le Zhang"
+      }
+    ],
+    "venue": "arXiv preprint · 2026",
+    "venueType": "preprint",
+    "year": 2026,
+    "group": "Representation Learning",
+    "contribution": "lead",
+    "highlight": false,
+    "tags": [
+      "Self-supervised Learning",
+      "Diffusion Models"
+    ],
+    "link": "https://arxiv.org/abs/2602.17901",
+    "citation": "Junkai Liu, Ling Shao, Le Zhang. MeDUET: Disentangled Unified Pretraining for 3D Medical Image Synthesis and Analysis. arXiv preprint · 2026.",
+    "tldr": "Unifies generative modeling and representation learning through disentangled latent pretraining.",
+    "codeUrl": "https://github.com/JK-Liu7/MeDUET",
+    "projectUrl": "https://meduet.github.io/",
+    "area": "Medical Imaging",
+    "slides": [
+      {
+        "asset": "assets/publication-slides/MeDUET__Teaser.webp",
+        "alt": "MeDUET: overview",
+        "label": "Overview"
+      },
+      {
+        "asset": "assets/publication-slides/MeDUET_Framework.webp",
+        "alt": "MeDUET: framework",
+        "label": "Framework"
+      }
+    ]
+  },
+  {
+    "id": "drugxas",
+    "name": "DrugXAS",
+    "image": "assets/publication-slides/DrugXAS.webp",
+    "title": "Interpretable and Adaptive Graph Contrastive Learning With Information Sharing for Biomedical Link Prediction",
+    "authors": [
+      {
+        "text": "Junkai Liu",
+        "strong": true
+      },
+      {
+        "text": ", "
+      },
+      {
+        "text": "Le Zhang"
+      },
+      {
+        "text": ", "
+      },
+      {
+        "text": "Yijie Ding"
+      },
+      {
+        "text": ", "
+      },
+      {
+        "text": "Prayag Tiwari"
+      },
+      {
+        "text": ", "
+      },
+      {
+        "text": "Xiaoyi Guo"
+      },
+      {
+        "text": ", "
+      },
+      {
+        "text": "Weiping Ding"
+      }
+    ],
+    "venue": "IEEE TETCI 2025",
+    "venueType": "journal",
+    "year": 2025,
+    "group": "Bioinformatics",
+    "contribution": "lead",
+    "highlight": false,
+    "tags": [
+      "Graph Learning"
+    ],
+    "link": "https://doi.org/10.1109/TETCI.2025.3616045",
+    "citation": "Junkai Liu, Le Zhang, Yijie Ding, Prayag Tiwari, Xiaoyi Guo, Weiping Ding. Interpretable and Adaptive Graph Contrastive Learning With Information Sharing for Biomedical Link Prediction. IEEE TETCI 2025.",
+    "codeUrl": "https://github.com/JK-Liu7/DrugXAS",
+    "area": "Other Research"
+  },
+  {
+    "id": "drmahgc",
+    "name": "DRMAHGC",
+    "image": "assets/publication-slides/DRMAHGC.webp",
+    "title": "Drug Repositioning by Multi-Aspect Heterogeneous Graph Contrastive Learning and Positive-Fusion Negative Sampling Strategy",
+    "authors": [
+      {
+        "text": "Junkai Liu",
+        "strong": true
+      },
+      {
+        "text": ", "
+      },
+      {
+        "text": "Fuyuan Hu"
+      },
+      {
+        "text": ", "
+      },
+      {
+        "text": "Quan Zou"
+      },
+      {
+        "text": ", "
+      },
+      {
+        "text": "Prayag Tiwari"
+      },
+      {
+        "text": ", "
+      },
+      {
+        "text": "Hongjie Wu"
+      },
+      {
+        "text": ", "
+      },
+      {
+        "text": "Yijie Ding"
+      }
+    ],
+    "venue": "Information Fusion 2024",
+    "venueType": "journal",
+    "year": 2024,
+    "group": "Bioinformatics",
+    "contribution": "lead",
+    "highlight": false,
+    "tags": [
+      "Graph Learning"
+    ],
+    "link": "https://doi.org/10.1016/j.inffus.2024.102563",
+    "citation": "Junkai Liu, Fuyuan Hu, Quan Zou, Prayag Tiwari, Hongjie Wu, Yijie Ding. Drug Repositioning by Multi-Aspect Heterogeneous Graph Contrastive Learning and Positive-Fusion Negative Sampling Strategy. Information Fusion 2024.",
+    "codeUrl": "https://github.com/JK-Liu7/DRMAHGC",
+    "area": "Other Research"
+  },
+  {
+    "id": "attentionmgt-dta",
+    "name": "AttentionMGT-DTA",
+    "image": "assets/publication-slides/AttentionMGT-DTA.webp",
+    "title": "AttentionMGT-DTA: A Multi-Modal Drug-Target Affinity Prediction Using Graph Transformer and Attention Mechanism",
+    "authors": [
+      {
+        "text": "Hongjie Wu"
+      },
+      {
+        "text": ", "
+      },
+      {
+        "text": "Junkai Liu",
+        "strong": true
+      },
+      {
+        "text": ", "
+      },
+      {
+        "text": "Tengsheng Jiang"
+      },
+      {
+        "text": ", "
+      },
+      {
+        "text": "Quan Zou"
+      },
+      {
+        "text": ", "
+      },
+      {
+        "text": "Shujie Qi"
+      },
+      {
+        "text": ", "
+      },
+      {
+        "text": "Zhiming Cui"
+      },
+      {
+        "text": ", "
+      },
+      {
+        "text": "Prayag Tiwari"
+      },
+      {
+        "text": ", "
+      },
+      {
+        "text": "Yijie Ding"
+      }
+    ],
+    "venue": "Neural Networks 2024",
+    "venueType": "journal",
+    "year": 2024,
+    "group": "Bioinformatics",
+    "contribution": "other",
+    "highlight": false,
+    "tags": [
+      "Graph Learning"
+    ],
+    "link": "https://doi.org/10.1016/j.neunet.2023.11.018",
+    "citation": "Hongjie Wu, Junkai Liu, Tengsheng Jiang, Quan Zou, Shujie Qi, Zhiming Cui, Prayag Tiwari, Yijie Ding. AttentionMGT-DTA: A Multi-Modal Drug-Target Affinity Prediction Using Graph Transformer and Attention Mechanism. Neural Networks 2024.",
+    "codeUrl": "https://github.com/JK-Liu7/AttentionMGT-DTA",
+    "area": "Other Research"
+  },
+  {
+    "id": "amdgt",
+    "name": "AMDGT",
+    "image": "assets/publication-slides/AMDGT.webp",
+    "title": "AMDGT: Attention Aware Multi-Modal Fusion Using a Dual Graph Transformer for Drug–Disease Associations Prediction",
+    "authors": [
+      {
+        "text": "Junkai Liu",
+        "strong": true
+      },
+      {
+        "text": ", "
+      },
+      {
+        "text": "Shixuan Guan"
+      },
+      {
+        "text": ", "
+      },
+      {
+        "text": "Quan Zou"
+      },
+      {
+        "text": ", "
+      },
+      {
+        "text": "Hongjie Wu"
+      },
+      {
+        "text": ", "
+      },
+      {
+        "text": "Prayag Tiwari"
+      },
+      {
+        "text": ", "
+      },
+      {
+        "text": "Yijie Ding"
+      }
+    ],
+    "venue": "Knowledge-Based Systems 2024",
+    "venueType": "journal",
+    "year": 2024,
+    "group": "Bioinformatics",
+    "contribution": "lead",
+    "highlight": false,
+    "tags": [
+      "Graph Learning"
+    ],
+    "link": "https://doi.org/10.1016/j.knosys.2023.111329",
+    "citation": "Junkai Liu, Shixuan Guan, Quan Zou, Hongjie Wu, Prayag Tiwari, Yijie Ding. AMDGT: Attention Aware Multi-Modal Fusion Using a Dual Graph Transformer for Drug–Disease Associations Prediction. Knowledge-Based Systems 2024.",
+    "codeUrl": "https://github.com/JK-Liu7/AMDGT",
+    "area": "Other Research"
+  },
+  {
+    "id": "layersreg",
+    "name": "LayersReg",
+    "image": null,
+    "title": "LayersReg: A Layer-by-Layer Progressive Regressor for Reliable Intraoperative 3D/2D Registration",
+    "authors": [
+      {
+        "text": "Xiyuan Wang"
+      },
+      {
+        "text": ", "
+      },
+      {
+        "text": "Zhenchao Wang"
+      },
+      {
+        "text": ", "
+      },
+      {
+        "text": "Xinran Chen"
+      },
+      {
+        "text": ", "
+      },
+      {
+        "text": "Junkai Liu",
+        "strong": true
+      },
+      {
+        "text": ", "
+      },
+      {
+        "text": "Chuan Chen"
+      },
+      {
+        "text": ", "
+      },
+      {
+        "text": "Feng Yin"
+      }
+    ],
+    "venue": "arXiv preprint · 2026",
+    "venueType": "preprint",
+    "year": 2026,
+    "contribution": "other",
+    "highlight": false,
+    "tags": [
+      "Image Registration"
+    ],
+    "area": "Medical Imaging",
+    "link": "https://arxiv.org/abs/2606.26647",
+    "citation": "Xiyuan Wang, Zhenchao Wang, Xinran Chen, Junkai Liu, Chuan Chen, Feng Yin. LayersReg: A Layer-by-Layer Progressive Regressor for Reliable Intraoperative 3D/2D Registration. arXiv:2606.26647, 2026. https://doi.org/10.48550/arXiv.2606.26647",
+    "tldr": "Progressively refines spatial pose estimates for intraoperative 3D/2D image registration.",
+    "medicalLast": true,
+    "slides": [
+      {
+        "asset": "assets/publication-slides/LayersReg_1.webp",
+        "alt": "LayersReg: 3D/2D registration applications, challenges, and a comparison of unsupervised and regressor-based pipelines.",
+        "label": "Motivation"
+      },
+      {
+        "asset": "assets/publication-slides/LayersReg.jpg_2.webp",
+        "alt": "LayersReg framework with feature extraction, correlation gates, trend perception, and progressive pose prediction.",
+        "label": "Framework"
+      }
+    ]
+  }
+]

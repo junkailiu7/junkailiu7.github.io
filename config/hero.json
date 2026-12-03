@@ -1,0 +1,49 @@
+{
+  "name": "Junkai Liu",
+  "title": "Ph.D. Student",
+  "profileImage": null,
+  "brandLogo": null,
+  "descriptions": [
+    {
+      "icon": "institution",
+      "text": "University of Birmingham"
+    },
+    {
+      "icon": "location",
+      "text": "Birmingham, United Kingdom"
+    }
+  ],
+  "primaryLinks": [
+    {
+      "label": "Curriculum Vitae",
+      "asset": "assets/Junkai_Liu_CV.pdf"
+    }
+  ],
+  "socialLinks": [
+    {
+      "label": "Email",
+      "icon": "email",
+      "url": "mailto:liujk1997@gmail.com"
+    },
+    {
+      "label": "Google Scholar",
+      "icon": "scholar",
+      "url": "https://scholar.google.com/citations?user=w6XeRtAAAAAJ&hl=en"
+    },
+    {
+      "label": "GitHub",
+      "icon": "github",
+      "url": "https://github.com/JK-Liu7"
+    },
+    {
+      "label": "LinkedIn",
+      "icon": "linkedin",
+      "url": "https://www.linkedin.com/in/junkai-liu-202a86447/"
+    },
+    {
+      "label": "ORCID",
+      "icon": "orcid",
+      "url": "https://orcid.org/0009-0009-6330-7572"
+    }
+  ]
+}

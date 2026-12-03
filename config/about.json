@@ -1,0 +1,36 @@
+{
+  "paragraphs": [
+    [
+      {
+        "text": "I'm a Ph.D. student at the "
+      },
+      {
+        "text": "University of Birmingham",
+        "strong": true
+      },
+      {
+        "text": ", supervised by "
+      },
+      {
+        "text": "Prof. Le Zhang",
+        "strong": true,
+        "href": "https://thisislezhang.github.io/"
+      },
+      {
+        "text": ". My research focuses on diffusion and autoregressive models for conditional image and video generation, alongside 3D representation learning, with applications in medical imaging."
+      }
+    ],
+    [
+      {
+        "text": "I'm interested in building generative models that make effective use of sparse observations and learn transferable representations. My current focus is on "
+      },
+      {
+        "text": "streaming video generation, autoregressive models, and world models",
+        "strong": true
+      },
+      {
+        "text": "."
+      }
+    ]
+  ]
+}

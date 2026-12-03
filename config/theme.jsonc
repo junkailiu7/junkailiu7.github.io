@@ -1,0 +1,14 @@
+{
+  "--theme-color": "#315ed4",
+  "--theme-text-color": "#315ed4",
+  "--theme-color-hover": "#7936d6",
+  "--theme-color-soft": "#4786b7",
+  "--theme-color-pale": "#d7e4ee",
+  "--theme-color-border": "#7ca6ec",
+  "--theme-color-surface": "#f1f6fc",
+  "--theme-color-surface-soft": "#f7f9fc",
+  "--theme-color-surface-strong": "#eaf0ff",
+  "--theme-color-translucent": "rgba(49,94,212,.14)",
+  "--theme-action-color": "#315ed4",
+  "--theme-action-hover": "#7936d6"
+}

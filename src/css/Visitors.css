@@ -1,0 +1,24 @@
+.content-shell>.visitor-section{position:relative;isolation:isolate;width:100%;height:270px;margin:0;padding:0;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:radial-gradient(circle,#e6ebf1 .8px,transparent 1px) 0 0/24px 24px}
+.visitor-info{position:relative;z-index:2;pointer-events:none;max-width:280px;padding:19px 18px 18px 0;background:linear-gradient(90deg,#fffffff2 0%,#ffffffe6 75%,#ffffff00 100%)}
+.visitor-heading{display:flex;align-items:center;gap:9px;font-family:"Newsreader Variable",Georgia,serif;font-size:24px;font-weight:550;line-height:1.2;margin:0 0 14px;color:var(--ink)}
+.visitor-heading>span{font-family:"Segoe UI Emoji",sans-serif;font-size:22px}
+.visitor-pill{display:inline-flex;align-items:center;gap:8px;padding:3px 12px;border-radius:30px;background:linear-gradient(115deg,#e6f4ef,#eaf0fc,#f0eafb);color:#587392;font-size:15px;line-height:1.5}
+.visitor-pill strong{color:inherit;font-weight:650}
+.visitor-origin{font-size:14px;line-height:1.5;color:#697589;margin:6px 0 16px}
+.visitor-country h3{font-size:20px;font-weight:650;line-height:1.35;margin:0 0 4px;color:#29364c}
+.visitor-country h3 span{margin-right:4px}
+.visitor-country p,.visitor-empty{font-size:14px;line-height:1.55;color:#7c8698;margin:0;max-width:230px}
+.visitor-controls{pointer-events:auto;display:flex;align-items:center;gap:6px;margin-top:18px}
+.visitor-controls>button{display:grid;place-items:center;border:1px solid #dce4ed;border-radius:9px;background:#fff;color:#637591;width:32px;height:32px}
+.visitor-controls>button:hover{background:#eff3fb;color:#6d56b6}
+.visitor-ticks{display:flex;gap:7px;margin-right:8px}
+.visitor-ticks:empty{display:none}
+.visitor-ticks button{height:20px;width:8px;padding:0;border:0;background:transparent;position:relative}
+.visitor-ticks button::before{content:"";position:absolute;height:10px;width:3px;border-radius:2px;background:#c6cfdd;left:3px;top:5px}
+.visitor-ticks button.is-selected::before{background:#7369a6;height:20px;top:0}
+.visitor-canvas{position:absolute;z-index:1;width:74%;height:100%;right:-4%;top:0;touch-action:pan-y;cursor:grab;outline-offset:-4px}
+.visitor-canvas:active{cursor:grabbing}
+@media(max-width:1150px) and (min-width:901px){.visitor-info{max-width:235px}.visitor-canvas{right:-14%;width:78%}}
+@media(max-width:650px){.content-shell>.visitor-section{height:355px}.visitor-info{padding-top:17px;max-width:none;background:transparent}.visitor-heading{margin-bottom:12px}.visitor-origin{margin-bottom:8px}.visitor-empty{max-width:none}.visitor-canvas{width:100%;height:175px;right:0;top:auto;bottom:0}.visitor-controls{margin-top:10px}.visitor-country h3{font-size:18px}}
+
+.visitor-heading,.visitor-info p,.visitor-pill{pointer-events:auto}

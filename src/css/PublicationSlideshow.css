@@ -1,0 +1,12 @@
+.publication-slideshow { position: relative; min-width: 0; }
+.publication-slideshow-frame { position: relative; isolation: isolate; width: 100%; aspect-ratio: 1.75; overflow: hidden; border: 1px solid #e5eaf0; border-radius: 11px; background: #fff; }
+.publication-slide { position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity 450ms ease-in-out; }
+.publication-slide.is-active { opacity: 1; z-index: 1; }
+.publication-slide img, .publication-slideshow-static > img { display: block; width: 100%; height: 100%; padding: 2px; object-fit: contain; object-position: center; }
+.publication-slideshow-static > img { position: absolute; inset: 0; }
+@media (max-width: 650px) {
+  .publication-slideshow-frame { aspect-ratio: 1.9; max-height: 240px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .publication-slide { transition: none; }
+}

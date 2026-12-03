@@ -1,0 +1,117 @@
+[
+  {
+    "date": "2026.11",
+    "emoji": "🚀",
+    "segments": [
+      {
+        "text": "SPIRA",
+        "href": "https://arxiv.org/abs/2611.40158"
+      },
+      {
+        "text": ", our work on source–prefix retention for autoregressive 3D image translation, is on arXiv."
+      }
+    ]
+  },
+  {
+    "date": "2026.10",
+    "emoji": "🎉",
+    "segments": [
+      {
+        "text": "Two papers, "
+      },
+      {
+        "text": "CardioFAD",
+        "href": "https://cardiofad.github.io/"
+      },
+      {
+        "text": " and "
+      },
+      {
+        "text": "VolumeProbe",
+        "href": "https://volumeprobe.github.io/"
+      },
+      {
+        "text": ", accepted to "
+      },
+      {
+        "text": "NeurIPS 2026",
+        "href": "https://neurips.cc/",
+        "logo": "assets/logos/neurips.svg"
+      },
+      {
+        "text": "!"
+      }
+    ]
+  },
+  {
+    "date": "2026.08",
+    "emoji": "🎉",
+    "segments": [
+      {
+        "text": "CoPeDiT",
+        "href": "https://copedit.github.io/"
+      },
+      {
+        "text": ", our work on unified 3D MRI synthesis, accepted to "
+      },
+      {
+        "text": "TMLR",
+        "href": "https://www.jmlr.org/tmlr/",
+        "logo": "assets/logos/tmlr.jpg"
+      },
+      {
+        "text": "!"
+      }
+    ]
+  },
+  {
+    "date": "2026.02",
+    "emoji": "📝",
+    "segments": [
+      {
+        "text": "MeDUET",
+        "href": "https://arxiv.org/abs/2602.17901"
+      },
+      {
+        "text": ", our unified pretraining framework for 3D synthesis and analysis, is on arXiv."
+      }
+    ]
+  },
+  {
+    "date": "2025.06",
+    "emoji": "🎉",
+    "segments": [
+      {
+        "text": "SAGCNet",
+        "href": "https://arxiv.org/abs/2508.07041"
+      },
+      {
+        "text": " accepted to "
+      },
+      {
+        "text": "MICCAI 2025",
+        "href": "https://conferences.miccai.org/2025/en/",
+        "logo": "assets/logos/miccai2025.png"
+      },
+      {
+        "text": "!"
+      }
+    ]
+  },
+  {
+    "date": "2024.09",
+    "emoji": "🎓",
+    "segments": [
+      {
+        "text": "Started my Ph.D. at the "
+      },
+      {
+        "text": "University of Birmingham",
+        "strong": true
+      },
+      {
+        "text": ", supervised by Prof. Le Zhang."
+      }
+    ]
+  }
+]

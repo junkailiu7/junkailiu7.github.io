@@ -1,0 +1,12 @@
+:root{font-family:Inter,"Segoe UI",Arial,sans-serif;color:#203047;background:#fff;font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{margin:0;min-width:320px}
+button,a{-webkit-tap-highlight-color:transparent}
+button{font:inherit;cursor:pointer}
+a{color:var(--blue);text-decoration:none}
+a:hover{color:var(--purple)}
+button:focus-visible,a:focus-visible{outline:3px solid #9272ee;outline-offset:4px;border-radius:4px}
+img{max-width:100%}
+::selection{background:#d7e7fa;color:#172b4b}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}

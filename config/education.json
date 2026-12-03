@@ -1,0 +1,47 @@
+{
+  "enabled": true,
+  "items": [
+    {
+      "institution": "University of Birmingham",
+      "logo": "assets/logos/uni-birmingham.png",
+      "degree": "Ph.D.",
+      "field": "School of Engineering",
+      "period": "2024.09 – Present",
+      "location": "UK",
+      "description": "Supervisor: Prof. Le Zhang",
+      "supervisors": [
+        {
+          "name": "Prof. Le Zhang",
+          "url": "https://thisislezhang.github.io/"
+        }
+      ]
+    },
+    {
+      "institution": "Suzhou University of Science and Technology",
+      "logo": "assets/logos/uni-usts.jpg",
+      "degree": "M.S.",
+      "field": "School of Electronic and Information Engineering",
+      "period": "2021.09 – 2024.06",
+      "location": "China",
+      "description": "Supervisor: Prof. Hongjie Wu",
+      "supervisors": [
+        {
+          "name": "Prof. Hongjie Wu",
+          "url": "https://scholar.google.com/citations?hl=en&user=INQ9NTMAAAAJ"
+        },
+        {
+          "name": "Dr. Yijie Ding",
+          "url": "https://scholar.google.com/citations?hl=en&user=9COHZQEAAAAJ"
+        }
+      ]
+    },
+    {
+      "institution": "Suzhou University of Technology",
+      "logo": "assets/logos/uni-szut-crest.png",
+      "degree": "B.S. in Software Engineering",
+      "field": "School of Computer Science and Engineering",
+      "period": "2015.09 – 2019.06",
+      "location": "China"
+    }
+  ]
+}

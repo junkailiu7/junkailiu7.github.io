@@ -1,0 +1,18 @@
+.hero-grid{text-align:center}
+.portrait-frame{width:208px;height:208px;padding:0;margin:0 auto 24px;border-radius:50%;background:transparent}
+.portrait-placeholder,.profile-pic{width:100%;height:100%;display:block;border:6px solid white;border-radius:50%;background:#f0f4f8;object-fit:cover}
+.hero-meta{display:flex;flex-direction:column;align-items:center}
+.meta-name{font-family:"Newsreader Variable",Georgia,serif;font-size:40px;font-weight:650;letter-spacing:-1.4px;line-height:1.1;margin:0 0 12px;color:var(--ink)}
+.profile-role{font-size:17px;font-weight:650;color:#43516a;margin:0 0 1px}
+.profile-institution{font-size:15px;margin:0;color:#43516a}
+.profile-location{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:14px;margin-top:9px}
+.profile-rule{width:32px;height:3px;background:var(--gradient);margin:19px 0 13px;border-radius:5px}
+.profile-email{font-size:14px;margin-top:0;color:#43516a}
+.profile-email:is(:hover,:focus-visible){color:#27354b}
+.contact-small{display:flex;align-items:center;gap:8px;margin-top:14px}
+.icon-link{color:#526683;display:grid;place-items:center;width:33px;height:33px;border-radius:50%;transition:background .15s,color .15s}
+.icon-link svg{width:20px;height:20px}
+.icon-link:hover{color:var(--blue);background:#e9effb}
+@media(max-width:1150px){.portrait-frame{width:184px;height:184px}.meta-name{font-size:36px}.contact-small{gap:5px}.icon-link{width:32px}}
+@media(max-width:900px) and (min-width:541px){.hero-grid{display:flex;justify-content:center;align-items:center;gap:35px;text-align:left}.portrait-frame{width:188px;height:188px;flex-shrink:0;margin:0}.hero-meta{align-items:flex-start}.profile-rule{display:none}.profile-email{margin-top:13px}.contact-small{margin-top:6px}.meta-name{font-size:39px}}
+@media(max-width:540px){.portrait-frame{width:156px;height:156px;margin-bottom:20px}.meta-name{font-size:37px}.profile-rule{margin:18px 0 13px}}

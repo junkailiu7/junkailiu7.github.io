@@ -1,0 +1,49 @@
+@import "@fontsource-variable/newsreader";
+h1,h2,h3,p{overflow-wrap:break-word}
+
+/* Text emphasis stays on the same line and never changes layout dimensions. */
+.content-shell :is(h2,h3,h4,p,.news-content,.news-time,.service-list li,.research-record li),
+.hero-meta :is(h1,p,.profile-email){transition:color 180ms ease,text-shadow 180ms ease,translate 180ms ease}
+.content-shell{--text-hover:#426db2}
+#news,#education{--text-hover:#258673}
+#service{--text-hover:#7757b2}
+.content-shell :is(h2,h3,h4,p,.news-content,.service-list li,.research-record li):focus-within{color:var(--stage-color,var(--text-hover));text-shadow:0 2px 13px #718dc326}
+@media(hover:hover){
+  .content-shell :is(h2,h3,h4,p,.news-content,.news-time,.service-list li,.research-record li):hover,
+  .hero-meta :is(h1,p):not(.profile-role):hover{color:var(--stage-color,var(--text-hover,#426db2));text-shadow:0 2px 13px #718dc326;translate:0 -1px}
+  .content-shell :is(p,.news-content,li):hover>strong{color:var(--stage-color,var(--text-hover))}
+}
+@media(prefers-reduced-motion:reduce){.content-shell :is(h2,h3,h4,p,.news-content,.news-time,.service-list li,.research-record li),.hero-meta :is(h1,p,.profile-email){transition:none;translate:none!important}}
+
+/* Keep the gradient on meaningful text, with solid-color icons and a readable fallback. */
+:root{--text-gradient:linear-gradient(110deg,#168263 0%,#286bc1 50%,#8550bc 100%)}
+.profile-email,.intro-greeting,.internship-banner a,.news-content a,
+.education-period,.education-advisor a,.record-role-label,.research-insight strong,
+.resource-label{font-weight:650}
+.profile-role,.intro-text strong,.internship-banner strong,
+.research-stage h3,.publication-short-name{font-weight:700}
+.internship-banner h3,.publication-authors strong{font-weight:750}
+@supports ((background-clip:text) or (-webkit-background-clip:text)){
+  .intro-greeting,.intro-text p:not(.intro-bio) strong,
+  .internship-banner h3,
+  .news-content a,.education-period,.education-advisor a,.record-role-label,
+  .research-stage h3,.research-insight strong,
+  .publication-short-name,.publication-authors strong,.resource-label{
+    background-image:var(--text-gradient);
+    background-clip:text;
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    box-decoration-break:clone;
+    -webkit-box-decoration-break:clone;
+  }
+  .internship-banner h3,.publication-short-name,.research-stage h3{width:fit-content;max-width:100%}
+}
+@media(forced-colors:active){
+  .intro-greeting,.intro-text p:not(.intro-bio) strong,
+  .internship-banner h3,
+  .news-content a,.education-period,.education-advisor a,.record-role-label,
+  .research-stage h3,.research-insight strong,
+  .publication-short-name,.publication-authors strong,.resource-label{
+    background-image:none;-webkit-text-fill-color:currentColor;
+  }
+}
