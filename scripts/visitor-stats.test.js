@@ -46,7 +46,7 @@ test("disabled, local, file, HTTP, wrong host, and custom-port previews never re
   }
 });
 
-test("StrictMode-style concurrent loads hit total and country only once and store dates only", async () => {
+test("StrictMode-style concurrent loads hit once and store only dates plus public aggregates", async () => {
   const calls = [];
   const storage = createStorage();
   const fetch = async url => {
@@ -65,9 +65,15 @@ test("StrictMode-style concurrent loads hit total and country only once and stor
   assert.deepEqual(first, second);
   assert.equal(first.total, 8);
   assert.deepEqual(first.countries, [{ code: "GB", name: "United Kingdom", lat: 54, lon: -2, count: 4 }]);
-  assert.deepEqual([...storage.values.values()], ["2026-12-02", "2026-12-02"]);
+  const keys = visitorStorageKeys(config);
+  assert.equal(storage.getItem(keys.total), "2026-12-02");
+  assert.equal(storage.getItem(keys.country), "2026-12-02");
+  assert.deepEqual(JSON.parse(storage.getItem(keys.aggregate)), {
+    total: 8, updatedAt: now().toISOString(), countries: [{ code: "GB", count: 4 }],
+  });
   assert.ok(!JSON.stringify(first).includes("198.51.100.8"));
-  assert.ok(!JSON.stringify([...storage.values]).includes("GB"));
+  assert.ok(!JSON.stringify([...storage.values]).includes("198.51.100.8"));
+  assert.equal(storage.values.size, 3);
 });
 
 test("same-day reload reads total without hits; next UTC day permits one new visit", async () => {
@@ -127,16 +133,17 @@ test("country failure never repeats an already successful total hit", async () =
   assert.equal(storage.getItem(keys.country), "2026-12-02");
 });
 
-test("unwritable storage is read-only, and counter 404 is a real zero", async () => {
+test("unwritable storage is read-only; a missing counter does not erase recorded history", async () => {
   const calls = [];
   const storage = { getItem() { return null; }, setItem() { throw new Error("Blocked"); }, removeItem() {} };
   const result = await loadVisitorStats(config, snapshot, centers, browserOptions(async url => {
     calls.push(url);
     return response({ error: "Key not found" }, 404);
   }, storage));
-  assert.equal(result.total, 0);
+  assert.equal(result.total, 7);
   assert.equal(calls.length, 1);
   assert.ok(calls[0].includes("/get/"));
+  assert.equal(await readCounter(config, "missing", async () => response({}, 404)), 0);
 });
 
 test("normalization rejects invalid counts and derives all positions from static country centers", async () => {
@@ -171,23 +178,147 @@ test("collector uses get only, spaces requests, omits 404 countries, and atomica
     });
     assert.equal(result.written, true);
     assert.ok(calls.every(url => url.includes("/get/") && !url.includes("/hit/")));
-    assert.deepEqual(delays, [500, 500]);
+    assert.deepEqual(delays, [1100, 1100]);
     assert.deepEqual(JSON.parse(await readFile(snapshotPath, "utf8")), { total: 8, updatedAt: now().toISOString(), countries: [{ code: "GB", count: 4 }] });
   } finally {
     await removeTestDirectory(directory);
   }
 });
 
-test("any collector failure leaves the existing snapshot byte-for-byte unchanged", async () => {
+test("one failed country preserves its history without discarding successful country updates", async () => {
   const directory = await mkdtemp(path.join(tmpdir(), "homepage-visitor-test-"));
   const snapshotPath = path.join(directory, "visitorStats.json");
-  const original = `${JSON.stringify(snapshot, null, 2)}\n`;
+  const original = { total: 10, updatedAt: snapshot.updatedAt, countries: [{ code: "GB", count: 3 }, { code: "US", count: 5 }] };
   try {
-    await writeFile(snapshotPath, original);
-    await assert.rejects(collectVisitorStats({ config, countryCenters: centers, snapshotPath, wait: async () => {},
-      fetch: async url => url.endsWith("country-US") ? response({}, 403) : response({ value: 8 }),
-    }), /403/);
-    assert.equal(await readFile(snapshotPath, "utf8"), original);
+    await writeFile(snapshotPath, JSON.stringify(original));
+    const result = await collectVisitorStats({ config, countryCenters: centers, snapshotPath, now, wait: async () => {},
+      fetch: async url => url.endsWith("country-US") ? response({}, 403) : response({ value: url.endsWith("total") ? 11 : 4 }),
+    });
+    assert.equal(result.status, "partial");
+    assert.deepEqual(result.failures, ["US"]);
+    assert.deepEqual(JSON.parse(await readFile(snapshotPath, "utf8")), {
+      total: 11, updatedAt: now().toISOString(), countries: [{ code: "US", count: 5 }, { code: "GB", count: 4 }],
+    });
+  } finally {
+    await removeTestDirectory(directory);
+  }
+});
+
+test("same-day reload retains newly observed countries even with an empty bundled snapshot", async () => {
+  const empty = { total: 0, updatedAt: null, countries: [] };
+  const storage = createStorage();
+  await loadVisitorStats(config, empty, centers, browserOptions(async url => {
+    if (url.includes("geojs.io")) return response({ country: "GB", ip: "198.51.100.8" });
+    return response({ value: url.endsWith("total") ? 8 : 4 });
+  }, storage));
+  const calls = [];
+  const reloaded = await loadVisitorStats(config, empty, centers, browserOptions(async url => {
+    calls.push(url);
+    assert.ok(url.includes("/get/"));
+    return response({ value: 9 });
+  }, storage));
+  assert.equal(calls.length, 1);
+  assert.equal(reloaded.total, 9);
+  assert.deepEqual(reloaded.countries.map(({ code, count }) => ({ code, count })), [{ code: "GB", count: 4 }]);
+  assert.ok(!JSON.stringify([...storage.values]).includes("198.51.100.8"));
+});
+
+test("cached public aggregates survive a total outage; malformed cache falls back safely", async () => {
+  const storage = createStorage();
+  const keys = visitorStorageKeys(config);
+  storage.setItem(keys.aggregate, JSON.stringify({ total: 12, updatedAt: now().toISOString(), countries: [{ code: "US", count: 6 }] }));
+  const result = await loadVisitorStats(config, snapshot, centers, browserOptions(async () => response({}, 403), storage));
+  assert.equal(result.status, "unavailable");
+  assert.equal(result.total, 12);
+  assert.deepEqual(result.countries.map(country => country.code), ["US", "GB"]);
+  storage.setItem(keys.aggregate, "not json");
+  const fallback = await loadVisitorStats(config, snapshot, centers, browserOptions(async () => response({}, 403), storage));
+  assert.equal(fallback.total, 7);
+  assert.deepEqual(fallback.countries.map(country => country.code), ["GB"]);
+});
+
+test("get retries honor rate-limit backoff while hit failures are never retried", async () => {
+  const delays = [];
+  let reads = 0;
+  const count = await readCounter(config, "total", async () => {
+    reads += 1;
+    if (reads === 1) return { ...response({}, 429), headers: { get: () => "20000" } };
+    if (reads === 2) return response({}, 503);
+    return response({ value: 12 });
+  }, { wait: async milliseconds => delays.push(milliseconds) });
+  assert.equal(count, 12);
+  assert.equal(reads, 3);
+  assert.deepEqual(delays, [20000, 2000]);
+  let hits = 0;
+  const options = browserOptions(async () => { hits += 1; return response({}, 503); });
+  await loadVisitorStats(config, snapshot, centers, options);
+  await loadVisitorStats(config, snapshot, centers, options);
+  assert.equal(hits, 1);
+});
+
+test("push restore merges published and repository history without reading any counters", async () => {
+  const directory = await mkdtemp(path.join(tmpdir(), "homepage-visitor-test-"));
+  const snapshotPath = path.join(directory, "visitorStats.json");
+  try {
+    await writeFile(snapshotPath, JSON.stringify(snapshot));
+    const calls = [];
+    const result = await collectVisitorStats({ config, countryCenters: centers, snapshotPath, restore: true, refresh: false,
+      fetch: async url => {
+        calls.push(url);
+        assert.equal(url, "https://example.org/visitor-stats.json");
+        return response({ total: 12, updatedAt: now().toISOString(), countries: [{ code: "GB", count: 2 }, { code: "US", count: 6 }] });
+      },
+    });
+    assert.equal(calls.length, 1);
+    assert.equal(result.restoreStatus, "restored");
+    assert.deepEqual(result.snapshot, { total: 12, updatedAt: now().toISOString(), countries: [{ code: "US", count: 6 }, { code: "GB", count: 3 }] });
+    const unavailable = await collectVisitorStats({ config, countryCenters: centers, snapshotPath, restore: true, refresh: false,
+      fetch: async () => response({}, 404),
+    });
+    assert.equal(unavailable.restoreStatus, "unavailable");
+    assert.deepEqual(unavailable.snapshot, result.snapshot);
+  } finally {
+    await removeTestDirectory(directory);
+  }
+});
+
+test("complete service outage retains the last real snapshot and timestamp", async () => {
+  const directory = await mkdtemp(path.join(tmpdir(), "homepage-visitor-test-"));
+  const snapshotPath = path.join(directory, "visitorStats.json");
+  try {
+    await writeFile(snapshotPath, JSON.stringify(snapshot));
+    const result = await collectVisitorStats({ config, countryCenters: centers, snapshotPath, retries: 0, wait: async () => {},
+      fetch: async () => response({}, 503),
+    });
+    assert.equal(result.status, "partial");
+    assert.deepEqual(result.snapshot, snapshot);
+    assert.deepEqual(JSON.parse(await readFile(snapshotPath, "utf8")), snapshot);
+  } finally {
+    await removeTestDirectory(directory);
+  }
+});
+
+test("scheduled collection prioritizes known countries and rotates discovery on successive days", async () => {
+  const directory = await mkdtemp(path.join(tmpdir(), "homepage-visitor-test-"));
+  const snapshotPath = path.join(directory, "visitorStats.json");
+  const map = { ...centers, AU: { name: "Australia", lat: -25, lon: 134 }, CN: { name: "China", lat: 35, lon: 105 } };
+  try {
+    const orders = [];
+    for (const day of ["2026-12-02", "2026-12-03"]) {
+      await writeFile(snapshotPath, JSON.stringify({ ...snapshot, countries: [{ code: "US", count: 3 }] }));
+      const order = [];
+      await collectVisitorStats({ config, countryCenters: map, snapshotPath, now: () => `${day}T12:00:00Z`, wait: async () => {},
+        fetch: async url => {
+          const match = url.match(/country-([A-Z]{2})$/);
+          if (match) order.push(match[1]);
+          return response({ value: match ? 0 : 7 });
+        },
+      });
+      assert.equal(order[0], "US");
+      assert.deepEqual([...order].sort(), ["AU", "CN", "GB", "US"]);
+      orders.push(order);
+    }
+    assert.notEqual(orders[0][1], orders[1][1]);
   } finally {
     await removeTestDirectory(directory);
   }

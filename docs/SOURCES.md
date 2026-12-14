@@ -25,8 +25,9 @@ Logos identify the corresponding institutions and venues; their rights remain wi
 
 The map uses [Natural Earth public-domain data](https://www.naturalearthdata.com/about/terms-of-use/):
 
-- Land: [1:110m Land, source commit 693f114](https://raw.githubusercontent.com/nvkelso/natural-earth-vector/693f11422f4e08d2da4566b854dda53eb7c39fb3/geojson/ne_110m_land.geojson). `src/data/landRows.json` losslessly encodes 21,538 sampled land points in latitude rows and longitude runs.
-- Country anchors: [1:110m Admin 0 Countries, source commit 9380cca](https://raw.githubusercontent.com/nvkelso/natural-earth-vector/9380cca83db5f9aef52d5e762765100745f84b27/geojson/ne_110m_admin_0_countries.geojson). `src/data/countryCenters.json` contains 175 cartographic label anchors; these are not visitor locations. Some small territories are absent from this coarse dataset.
+- [1:50m Admin 0 Countries, source commit 9380cca](https://raw.githubusercontent.com/nvkelso/natural-earth-vector/9380cca83db5f9aef52d5e762765100745f84b27/geojson/ne_50m_admin_0_countries.geojson). `src/data/landRows.json` stores 14,637 land points on a 0.9° grid. Each row holds latitude, column count and runs of start column, length and country code. Columns scale with the cosine of latitude.
+- `src/data/countryCenters.json` contains 237 cartographic label anchors from the same dataset. Map markers represent aggregate activity by country or region. Their coordinates do not identify individual visitors.
+- The globe and country controls follow [Ce Zhang’s visitor globe](https://github.com/zhangce01/zhangce01.github.io/blob/main/assets/js/visitorglobe.js). SVG flags come from [flag-icons](https://github.com/lipis/flag-icons) under its [MIT license](../public/flag-icons-LICENSE.txt).
 
 The page uses actual aggregate counts from [Abacus](https://v2.jasoncameron.dev/abacus/) and country codes from [GeoJS](https://www.geojs.io/docs/v1/endpoints/country/). Third-party services receive network requests; the site stores daily counting status and aggregate counts, not IP addresses or precise visitor locations. Counts are browser-day estimates, not audited unique-person totals.
 

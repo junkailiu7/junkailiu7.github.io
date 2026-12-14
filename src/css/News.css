@@ -10,7 +10,7 @@
 .news-list li:not(:last-child)::after{content:"";position:absolute;left:-15.5px;top:calc(var(--news-line-height) * .5);bottom:calc(-1 * var(--news-row-gap) - var(--news-line-height) * .5);width:1px;background:linear-gradient(to bottom,var(--news-color),var(--news-next-color));opacity:.28;pointer-events:none}
 .news-time{font-size:13px;font-weight:700;line-height:var(--news-line-height);color:#788396;font-variant-numeric:tabular-nums}
 .news-emoji{font-size:17px;line-height:var(--news-line-height)}
-.news-content{font-size:16px;line-height:1.5;color:#3b4860}
+.news-content{font-family:"Comic Sans MS","Comic Sans","Chalkboard SE",cursive;font-size:16px;line-height:1.5;color:#3b4860}
 .news-content a{font-weight:500;color:var(--blue);text-decoration:underline;text-decoration-color:#bccced;text-underline-offset:3px}
 .news-content a:hover{color:var(--purple)}
 .news-content strong{font-weight:550}

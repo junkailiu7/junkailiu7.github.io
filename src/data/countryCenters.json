@@ -1,4 +1,9 @@
 {
+  "AD": {
+    "name": "Andorra",
+    "lat": 42.55,
+    "lon": 1.54
+  },
   "AE": {
     "name": "United Arab Emirates",
     "lat": 23.47,
@@ -8,6 +13,16 @@
     "name": "Afghanistan",
     "lat": 34.16,
     "lon": 66.5
+  },
+  "AG": {
+    "name": "Antigua and Barbuda",
+    "lat": 17.35,
+    "lon": -61.79
+  },
+  "AI": {
+    "name": "Anguilla",
+    "lat": 18.24,
+    "lon": -63.03
   },
   "AL": {
     "name": "Albania",
@@ -34,6 +49,11 @@
     "lat": -33.5,
     "lon": -64.17
   },
+  "AS": {
+    "name": "American Samoa",
+    "lat": -14.33,
+    "lon": -170.75
+  },
   "AT": {
     "name": "Austria",
     "lat": 47.52,
@@ -44,6 +64,16 @@
     "lat": -24.13,
     "lon": 134.05
   },
+  "AW": {
+    "name": "Aruba",
+    "lat": 12.52,
+    "lon": -69.97
+  },
+  "AX": {
+    "name": "Åland",
+    "lat": 60.16,
+    "lon": 19.87
+  },
   "AZ": {
     "name": "Azerbaijan",
     "lat": 40.4,
@@ -53,6 +83,11 @@
     "name": "Bosnia and Herzegovina",
     "lat": 44.09,
     "lon": 18.07
+  },
+  "BB": {
+    "name": "Barbados",
+    "lat": 13.16,
+    "lon": -59.57
   },
   "BD": {
     "name": "Bangladesh",
@@ -74,6 +109,11 @@
     "lat": 42.51,
     "lon": 25.16
   },
+  "BH": {
+    "name": "Bahrain",
+    "lat": 26.06,
+    "lon": 50.55
+  },
   "BI": {
     "name": "Burundi",
     "lat": -3.33,
@@ -83,6 +123,16 @@
     "name": "Benin",
     "lat": 10.32,
     "lon": 2.35
+  },
+  "BL": {
+    "name": "Saint Barthélemy",
+    "lat": 17.9,
+    "lon": -62.83
+  },
+  "BM": {
+    "name": "Bermuda",
+    "lat": 32.3,
+    "lon": -64.76
   },
   "BN": {
     "name": "Brunei",
@@ -154,6 +204,11 @@
     "lat": 7.49,
     "lon": -5.57
   },
+  "CK": {
+    "name": "Cook Islands",
+    "lat": -21.22,
+    "lon": -159.79
+  },
   "CL": {
     "name": "Chile",
     "lat": -38.15,
@@ -165,7 +220,7 @@
     "lon": 12.47
   },
   "CN": {
-    "name": "People's Republic of China",
+    "name": "China",
     "lat": 32.5,
     "lon": 106.34
   },
@@ -183,6 +238,16 @@
     "name": "Cuba",
     "lat": 21.33,
     "lon": -77.98
+  },
+  "CV": {
+    "name": "Cape Verde",
+    "lat": 15.07,
+    "lon": -23.64
+  },
+  "CW": {
+    "name": "Curaçao",
+    "lat": 12.15,
+    "lon": -68.92
   },
   "CY": {
     "name": "Cyprus",
@@ -208,6 +273,11 @@
     "name": "Denmark",
     "lat": 55.97,
     "lon": 9.02
+  },
+  "DM": {
+    "name": "Dominica",
+    "lat": 15.46,
+    "lon": -61.34
   },
   "DO": {
     "name": "Dominican Republic",
@@ -269,6 +339,16 @@
     "lat": -51.61,
     "lon": -58.74
   },
+  "FM": {
+    "name": "Federated States of Micronesia",
+    "lat": 6.89,
+    "lon": 158.23
+  },
+  "FO": {
+    "name": "Faroe Islands",
+    "lat": 62.19,
+    "lon": -7.06
+  },
   "FR": {
     "name": "France",
     "lat": 46.7,
@@ -284,10 +364,20 @@
     "lat": 54.4,
     "lon": -2.12
   },
+  "GD": {
+    "name": "Grenada",
+    "lat": 12.11,
+    "lon": -61.68
+  },
   "GE": {
     "name": "Georgia",
     "lat": 41.87,
     "lon": 43.74
+  },
+  "GG": {
+    "name": "Guernsey",
+    "lat": 49.46,
+    "lon": -2.56
   },
   "GH": {
     "name": "Ghana",
@@ -302,7 +392,7 @@
   "GM": {
     "name": "The Gambia",
     "lat": 13.64,
-    "lon": -15.0
+    "lon": -15
   },
   "GN": {
     "name": "Guinea",
@@ -319,10 +409,20 @@
     "lat": 39.49,
     "lon": 21.73
   },
+  "GS": {
+    "name": "South Georgia and the South Sandwich Islands",
+    "lat": -55.68,
+    "lon": -31.06
+  },
   "GT": {
     "name": "Guatemala",
     "lat": 14.98,
     "lon": -90.5
+  },
+  "GU": {
+    "name": "Guam",
+    "lat": 13.35,
+    "lon": 144.7
   },
   "GW": {
     "name": "Guinea-Bissau",
@@ -333,6 +433,16 @@
     "name": "Guyana",
     "lat": 5.12,
     "lon": -58.94
+  },
+  "HK": {
+    "name": "Hong Kong",
+    "lat": 22.45,
+    "lon": 114.1
+  },
+  "HM": {
+    "name": "Heard Island and McDonald Islands",
+    "lat": -53.1,
+    "lon": 73.51
   },
   "HN": {
     "name": "Honduras",
@@ -369,10 +479,20 @@
     "lat": 30.91,
     "lon": 34.85
   },
+  "IM": {
+    "name": "Isle of Man",
+    "lat": 54.22,
+    "lon": -4.53
+  },
   "IN": {
     "name": "India",
     "lat": 22.69,
     "lon": 79.36
+  },
+  "IO": {
+    "name": "British Indian Ocean Territory",
+    "lat": -6.19,
+    "lon": 71.35
   },
   "IQ": {
     "name": "Iraq",
@@ -393,6 +513,11 @@
     "name": "Italy",
     "lat": 44.73,
     "lon": 11.08
+  },
+  "JE": {
+    "name": "Jersey",
+    "lat": 49.22,
+    "lon": -2.09
   },
   "JM": {
     "name": "Jamaica",
@@ -424,6 +549,21 @@
     "lat": 12.65,
     "lon": 104.5
   },
+  "KI": {
+    "name": "Kiribati",
+    "lat": 1.82,
+    "lon": -157.38
+  },
+  "KM": {
+    "name": "Comoros",
+    "lat": -11.73,
+    "lon": 43.32
+  },
+  "KN": {
+    "name": "Saint Kitts and Nevis",
+    "lat": 17.34,
+    "lon": -62.76
+  },
   "KP": {
     "name": "North Korea",
     "lat": 39.89,
@@ -439,6 +579,11 @@
     "lat": 29.41,
     "lon": 47.31
   },
+  "KY": {
+    "name": "Cayman Islands",
+    "lat": 19.32,
+    "lon": -81.24
+  },
   "KZ": {
     "name": "Kazakhstan",
     "lat": 49.05,
@@ -453,6 +598,16 @@
     "name": "Lebanon",
     "lat": 34.13,
     "lon": 35.99
+  },
+  "LC": {
+    "name": "Saint Lucia",
+    "lat": 13.89,
+    "lon": -60.98
+  },
+  "LI": {
+    "name": "Liechtenstein",
+    "lat": 47.11,
+    "lon": 9.56
   },
   "LK": {
     "name": "Sri Lanka",
@@ -494,6 +649,11 @@
     "lat": 31.65,
     "lon": -7.19
   },
+  "MC": {
+    "name": "Monaco",
+    "lat": 43.74,
+    "lon": 7.4
+  },
   "MD": {
     "name": "Moldova",
     "lat": 47.43,
@@ -504,10 +664,20 @@
     "lat": 42.8,
     "lon": 19.14
   },
+  "MF": {
+    "name": "Saint Martin",
+    "lat": 18.08,
+    "lon": -63.05
+  },
   "MG": {
     "name": "Madagascar",
     "lat": -18.63,
     "lon": 46.7
+  },
+  "MH": {
+    "name": "Marshall Islands",
+    "lat": 7.08,
+    "lon": 171.19
   },
   "MK": {
     "name": "North Macedonia",
@@ -526,13 +696,43 @@
   },
   "MN": {
     "name": "Mongolia",
-    "lat": 46.0,
+    "lat": 46,
     "lon": 104.15
+  },
+  "MO": {
+    "name": "Macau",
+    "lat": 22.13,
+    "lon": 113.56
+  },
+  "MP": {
+    "name": "Northern Mariana Islands",
+    "lat": 15.19,
+    "lon": 145.73
   },
   "MR": {
     "name": "Mauritania",
     "lat": 19.59,
     "lon": -9.74
+  },
+  "MS": {
+    "name": "Montserrat",
+    "lat": 16.74,
+    "lon": -62.19
+  },
+  "MT": {
+    "name": "Malta",
+    "lat": 35.89,
+    "lon": 14.43
+  },
+  "MU": {
+    "name": "Mauritius",
+    "lat": -20.3,
+    "lon": 57.57
+  },
+  "MV": {
+    "name": "Maldives",
+    "lat": 4.17,
+    "lon": 73.51
   },
   "MW": {
     "name": "Malawi",
@@ -569,6 +769,11 @@
     "lat": 17.45,
     "lon": 9.5
   },
+  "NF": {
+    "name": "Norfolk Island",
+    "lat": -29.03,
+    "lon": 167.95
+  },
   "NG": {
     "name": "Nigeria",
     "lat": 9.44,
@@ -594,6 +799,16 @@
     "lat": 28.3,
     "lon": 83.64
   },
+  "NR": {
+    "name": "Nauru",
+    "lat": -0.52,
+    "lon": 166.93
+  },
+  "NU": {
+    "name": "Niue",
+    "lat": -19.05,
+    "lon": -169.86
+  },
   "NZ": {
     "name": "New Zealand",
     "lat": -39.76,
@@ -613,6 +828,11 @@
     "name": "Peru",
     "lat": -12.98,
     "lon": -72.9
+  },
+  "PF": {
+    "name": "French Polynesia",
+    "lat": -17.63,
+    "lon": -149.46
   },
   "PG": {
     "name": "Papua New Guinea",
@@ -634,6 +854,16 @@
     "lat": 51.99,
     "lon": 19.49
   },
+  "PM": {
+    "name": "Saint Pierre and Miquelon",
+    "lat": 47.04,
+    "lon": -56.33
+  },
+  "PN": {
+    "name": "Pitcairn Islands",
+    "lat": -24.36,
+    "lon": -128.32
+  },
   "PR": {
     "name": "Puerto Rico",
     "lat": 18.23,
@@ -648,6 +878,11 @@
     "name": "Portugal",
     "lat": 39.61,
     "lon": -8.27
+  },
+  "PW": {
+    "name": "Palau",
+    "lat": 7.52,
+    "lon": 134.58
   },
   "PY": {
     "name": "Paraguay",
@@ -689,6 +924,11 @@
     "lat": -8.03,
     "lon": 159.17
   },
+  "SC": {
+    "name": "Seychelles",
+    "lat": -4.68,
+    "lon": 55.48
+  },
   "SD": {
     "name": "Sudan",
     "lat": 16.33,
@@ -698,6 +938,16 @@
     "name": "Sweden",
     "lat": 65.86,
     "lon": 19.02
+  },
+  "SG": {
+    "name": "Singapore",
+    "lat": 1.37,
+    "lon": 103.82
+  },
+  "SH": {
+    "name": "Saint Helena",
+    "lat": -15.95,
+    "lon": -5.71
   },
   "SI": {
     "name": "Slovenia",
@@ -713,6 +963,11 @@
     "name": "Sierra Leone",
     "lat": 8.62,
     "lon": -11.76
+  },
+  "SM": {
+    "name": "San Marino",
+    "lat": 43.93,
+    "lon": 12.44
   },
   "SN": {
     "name": "Senegal",
@@ -734,10 +989,20 @@
     "lat": 7.23,
     "lon": 30.39
   },
+  "ST": {
+    "name": "São Tomé and Príncipe",
+    "lat": 0.97,
+    "lon": 7.02
+  },
   "SV": {
     "name": "El Salvador",
     "lat": 13.69,
     "lon": -88.89
+  },
+  "SX": {
+    "name": "Sint Maarten",
+    "lat": 18.04,
+    "lon": -63.07
   },
   "SY": {
     "name": "Syria",
@@ -748,6 +1013,11 @@
     "name": "Eswatini",
     "lat": -26.53,
     "lon": 31.47
+  },
+  "TC": {
+    "name": "Turks and Caicos Islands",
+    "lat": 21.82,
+    "lon": -71.75
   },
   "TD": {
     "name": "Chad",
@@ -789,6 +1059,11 @@
     "lat": 33.69,
     "lon": 9.01
   },
+  "TO": {
+    "name": "Tonga",
+    "lat": -21.21,
+    "lon": -175.16
+  },
   "TR": {
     "name": "Turkey",
     "lat": 39.35,
@@ -796,8 +1071,13 @@
   },
   "TT": {
     "name": "Trinidad and Tobago",
-    "lat": 11.0,
+    "lat": 11,
     "lon": -60.92
+  },
+  "TV": {
+    "name": "Tuvalu",
+    "lat": -8.51,
+    "lon": 179.21
   },
   "TW": {
     "name": "Taiwan",
@@ -820,7 +1100,7 @@
     "lon": 32.95
   },
   "US": {
-    "name": "United States of America",
+    "name": "United States",
     "lat": 39.54,
     "lon": -97.48
   },
@@ -834,10 +1114,30 @@
     "lat": 41.69,
     "lon": 64.01
   },
+  "VA": {
+    "name": "Vatican City",
+    "lat": 41.9,
+    "lon": 12.45
+  },
+  "VC": {
+    "name": "Saint Vincent and the Grenadines",
+    "lat": 13.09,
+    "lon": -61.34
+  },
   "VE": {
     "name": "Venezuela",
     "lat": 7.18,
     "lon": -64.6
+  },
+  "VG": {
+    "name": "British Virgin Islands",
+    "lat": 18.43,
+    "lon": -64.64
+  },
+  "VI": {
+    "name": "United States Virgin Islands",
+    "lat": 17.75,
+    "lon": -64.78
   },
   "VN": {
     "name": "Vietnam",
@@ -848,6 +1148,16 @@
     "name": "Vanuatu",
     "lat": -15.37,
     "lon": 166.91
+  },
+  "WF": {
+    "name": "Wallis and Futuna",
+    "lat": -14.29,
+    "lon": -178.14
+  },
+  "WS": {
+    "name": "Samoa",
+    "lat": -13.64,
+    "lon": -172.44
   },
   "XK": {
     "name": "Kosovo",

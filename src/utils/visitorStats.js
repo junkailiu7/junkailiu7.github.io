@@ -43,7 +43,20 @@ export function normalizeVisitorStats(snapshot, countryCenters = {}) {
 
 export function visitorStorageKeys(config) {
   const prefix = `homepage-visitors:v1:${new URL(config.apiBase).origin}:${config.namespace}:${config.productionHost}`;
-  return { total: `${prefix}:total`, country: `${prefix}:country`, probe: `${prefix}:storage-check` };
+  return { total: `${prefix}:total`, country: `${prefix}:country`, aggregate: `${prefix}:aggregate`, probe: `${prefix}:storage-check` };
+}
+
+/** Cumulative counters: retain observed history when a source is stale or unavailable. */
+export function mergeVisitorSnapshots(snapshots, countryCenters) {
+  const valid = snapshots.map(snapshot => normalizeVisitorStats(snapshot, countryCenters));
+  const totals = valid.map(snapshot => snapshot.total).filter(total => total !== null);
+  const dates = valid.map(snapshot => snapshot.updatedAt).filter(Boolean).sort();
+  const merged = normalizeVisitorStats({
+    total: totals.length ? Math.max(...totals) : null,
+    updatedAt: dates.at(-1) ?? null,
+    countries: valid.flatMap(snapshot => snapshot.countries),
+  }, countryCenters);
+  return { ...merged, countries: merged.countries.map(({ code, count }) => ({ code, count })) };
 }
 
 export function counterUrl(config, action, key) {
@@ -59,17 +72,34 @@ async function requestJson(url, fetchImpl, allowMissing = false) {
       cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer", signal: controller.signal,
     });
     if (allowMissing && response.status === 404) return { value: 0 };
-    if (!response.ok) throw new Error(`Visitor service returned ${response.status}.`);
+    if (!response.ok) {
+      const error = new Error(`Visitor service returned ${response.status}.`);
+      error.status = response.status;
+      const retryAfter = response.headers?.get?.("Retry-After");
+      // Abacus documents Retry-After in milliseconds, unlike the usual HTTP seconds.
+      error.retryAfter = retryAfter && /^\d+$/.test(retryAfter) ? Number(retryAfter) : null;
+      throw error;
+    }
     return await response.json();
   } finally {
     clearTimeout(timeout);
   }
 }
 
-export async function readCounter(config, key, fetchImpl = globalThis.fetch) {
-  const body = await requestJson(counterUrl(config, "get", key), fetchImpl, true);
-  if (!validCount(body?.value)) throw new Error("Invalid visitor counter value.");
-  return body.value;
+export async function readCounter(config, key, fetchImpl = globalThis.fetch, options = {}) {
+  const wait = options.wait ?? (milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds)));
+  const retries = options.retries ?? 2;
+  for (let attempt = 0; ; attempt += 1) {
+    try {
+      const body = await requestJson(counterUrl(config, "get", key), fetchImpl, true);
+      if (!validCount(body?.value)) throw new Error("Invalid visitor counter value.");
+      return body.value;
+    } catch (error) {
+      const transient = error.status === 429 || error.status >= 500 || error.name === "AbortError" || error instanceof TypeError;
+      if (!transient || attempt >= retries) throw error;
+      await wait(error.status === 429 ? Math.max(11000, Math.min(error.retryAfter || 0, 60000)) : 1000 * 2 ** attempt);
+    }
+  }
 }
 
 async function hitCounter(config, key, fetchImpl) {
@@ -100,8 +130,8 @@ function markSuccess(storage, key, day) {
 
 /** Disabled and preview sites return the supplied snapshot without any network requests. */
 export async function loadVisitorStats(config, snapshot, countryCenters, options = {}) {
-  const normalized = normalizeVisitorStats(snapshot, countryCenters);
-  const fallback = { ...normalized, source: "snapshot", countrySnapshotUpdatedAt: normalized.updatedAt };
+  let normalized = normalizeVisitorStats(snapshot, countryCenters);
+  let fallback = { ...normalized, source: "snapshot", countrySnapshotUpdatedAt: normalized.updatedAt };
   if (config?.enabled !== true) return { ...fallback, status: "disabled" };
   const location = options.location ?? globalThis.location;
   if (!isProductionVisitorLocation(config, location)) return { ...fallback, status: "local" };
@@ -117,6 +147,18 @@ export async function loadVisitorStats(config, snapshot, countryCenters, options
 
   let storage;
   try { storage = Object.hasOwn(options, "storage") ? options.storage : globalThis.localStorage; } catch { storage = null; }
+  try {
+    const cached = JSON.parse(storage?.getItem(keys.aggregate) || "null");
+    normalized = normalizeVisitorStats(mergeVisitorSnapshots([snapshot, cached], countryCenters), countryCenters);
+    fallback = { ...normalized, source: "snapshot", countrySnapshotUpdatedAt: normalized.updatedAt };
+  } catch { /* A malformed or unavailable cache must not discard the bundled snapshot. */ }
+  const remember = result => {
+    try {
+      // Store only public aggregate counts, never the GeoJS payload or a personal country key.
+      storage?.setItem(keys.aggregate, JSON.stringify(mergeVisitorSnapshots([normalized, result], countryCenters)));
+    } catch { /* Statistics remain usable when storage is full or blocked. */ }
+    return result;
+  };
   const execute = async () => {
     const canPersist = writableStorage(storage, keys);
     let total;
@@ -125,24 +167,24 @@ export async function loadVisitorStats(config, snapshot, countryCenters, options
         total = await hitCounter(config, "total", fetchImpl);
         markSuccess(storage, keys.total, day);
       } else {
-        total = await readCounter(config, "total", fetchImpl);
+        total = await readCounter(config, "total", fetchImpl, { wait: options.wait });
       }
     } catch {
       return { ...fallback, status: "unavailable" };
     }
 
-    const result = { ...fallback, total, source: "live", status: "ready", updatedAt: now.toISOString() };
-    if (!canPersist || readMarker(storage, keys.country) === day) return result;
+    const result = { ...fallback, total: Math.max(total, normalized.total ?? 0), source: "live", status: "ready", updatedAt: now.toISOString() };
+    if (!canPersist || readMarker(storage, keys.country) === day) return remember(result);
     try {
       // GeoJS also returns IP-related fields. Only the country code is read or retained.
       const { country } = await requestJson(COUNTRY_ENDPOINT, fetchImpl);
       const code = typeof country === "string" ? country.toUpperCase() : "";
-      if (!/^[A-Z]{2}$/.test(code) || !countryCenters?.[code]) return result;
+      if (!/^[A-Z]{2}$/.test(code) || !countryCenters?.[code]) return remember(result);
       const count = await hitCounter(config, `country-${code}`, fetchImpl);
       markSuccess(storage, keys.country, day);
       result.countries = normalizeVisitorStats({
         total,
-        countries: [...normalized.countries.filter(item => item.code !== code), { code, count }],
+        countries: [...normalized.countries, { code, count }],
         updatedAt: result.updatedAt,
       }, countryCenters).countries;
       result.currentCountryUpdatedAt = result.updatedAt;
@@ -150,7 +192,7 @@ export async function loadVisitorStats(config, snapshot, countryCenters, options
       // A country lookup/counter failure must not re-increment a successful total.
       result.countryStatus = "unavailable";
     }
-    return result;
+    return remember(result);
   };
 
   const locks = options.locks ?? globalThis.navigator?.locks;

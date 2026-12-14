@@ -1,5 +1,46 @@
 {
-  "total": 0,
-  "updatedAt": null,
-  "countries": []
+  "total": 53,
+  "updatedAt": "2026-12-14T16:34:16.691Z",
+  "countries": [
+    {
+      "code": "GB",
+      "count": 27
+    },
+    {
+      "code": "US",
+      "count": 9
+    },
+    {
+      "code": "FR",
+      "count": 5
+    },
+    {
+      "code": "DE",
+      "count": 3
+    },
+    {
+      "code": "CN",
+      "count": 2
+    },
+    {
+      "code": "JP",
+      "count": 2
+    },
+    {
+      "code": "CA",
+      "count": 1
+    },
+    {
+      "code": "CH",
+      "count": 1
+    },
+    {
+      "code": "IL",
+      "count": 1
+    },
+    {
+      "code": "NL",
+      "count": 1
+    }
+  ]
 }

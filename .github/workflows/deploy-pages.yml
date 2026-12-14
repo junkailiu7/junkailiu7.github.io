@@ -38,12 +38,21 @@ jobs:
       - name: Test
         run: npm test
 
-      - name: Refresh visitor snapshot when enabled
+      - name: Restore visitor snapshot on ordinary pushes
+        if: github.event_name == 'push'
+        continue-on-error: true
+        run: npm run collect:visitors -- --restore-only
+
+      - name: Refresh visitor snapshot daily or manually
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         continue-on-error: true
         run: npm run collect:visitors
 
       - name: Build
         run: npm run build
+
+      - name: Publish reusable visitor snapshot
+        run: cp src/data/visitorStats.json dist/visitor-stats.json
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
