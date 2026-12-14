@@ -26,7 +26,6 @@ h1,h2,h3,p{overflow-wrap:break-word}
   .intro-greeting,.intro-text p:not(.intro-bio) strong,
   .internship-banner h3,
   .news-content a,.education-period,.education-advisor a,.record-role-label,
-  .research-stage h3,.research-insight strong,
   .publication-short-name,.publication-authors strong,.resource-label{
     background-image:var(--text-gradient);
     background-clip:text;
@@ -35,13 +34,12 @@ h1,h2,h3,p{overflow-wrap:break-word}
     box-decoration-break:clone;
     -webkit-box-decoration-break:clone;
   }
-  .internship-banner h3,.publication-short-name,.research-stage h3{width:fit-content;max-width:100%}
+  .internship-banner h3,.publication-short-name{width:fit-content;max-width:100%}
 }
 @media(forced-colors:active){
   .intro-greeting,.intro-text p:not(.intro-bio) strong,
   .internship-banner h3,
   .news-content a,.education-period,.education-advisor a,.record-role-label,
-  .research-stage h3,.research-insight strong,
   .publication-short-name,.publication-authors strong,.resource-label{
     background-image:none;-webkit-text-fill-color:currentColor;
   }

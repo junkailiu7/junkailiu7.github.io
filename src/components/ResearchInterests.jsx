@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { Eye, Image, Sparkles, Video } from 'lucide-react';
+import { ArrowUpRight, BookOpenText, Network } from 'lucide-react';
+import { ImageStack, VideoFrames, FeatureCube } from './ResearchIllustrations';
 import { publications } from '../siteConfig';
 import { researchStages } from '../data/researchInterests';
 import '../css/ResearchInterests.css';
 
-const icons = { eye: Eye, image: Image, video: Video };
+const illustrations = { image: ImageStack, video: VideoFrames, representation: FeatureCube };
 const papersById = Object.fromEntries(publications.filter(paper => paper.group !== 'Bioinformatics').map(paper => [paper.id, paper]));
 
 export default function ResearchInterests() {
@@ -17,11 +18,11 @@ export default function ResearchInterests() {
     <h2 className="card-title research-heading" id="research-heading"><span aria-hidden="true">🔬</span>Research Interests</h2>
     <div className="research-stages">
       {researchStages.map(stage => {
-        const Icon = icons[stage.icon];
+        const Illustration = illustrations[stage.id];
         const related = activePaper && stage.topics.some(topic => topic.papers.includes(activePaper));
-        return <article key={stage.id} className={`research-stage research-tone-${stage.tone}${related ? ' is-related' : ''}`} aria-labelledby={`research-stage-${stage.id}`}>
+        return <article key={stage.id} className={`research-stage research-${stage.id}${related ? ' is-related' : ''}`} aria-labelledby={`research-stage-${stage.id}`}>
           <div className="research-stage-label">
-            <span className="research-stage-icon"><Icon aria-hidden="true" /></span>
+            <span className="research-stage-icon"><Illustration /></span>
             <div><h3 id={`research-stage-${stage.id}`}>{stage.title}</h3><p>{stage.description}</p></div>
           </div>
           <div className="research-topic-rows">
@@ -35,17 +36,23 @@ export default function ResearchInterests() {
                     href={paper.projectUrl || paper.link} target="_blank" rel="noreferrer"
                     aria-label={`${paper.name}: ${paper.title}`} title={paper.tldr || paper.title}
                     onMouseEnter={() => setHoveredPaper(id)} onMouseLeave={() => setHoveredPaper(null)}
-                    onFocus={() => setFocusedPaper(id)} onBlur={() => setFocusedPaper(null)}>{paper.name}</a>;
+                    onFocus={() => setFocusedPaper(id)} onBlur={() => setFocusedPaper(null)}>
+                    {paper.name}<ArrowUpRight size={14} aria-hidden="true" />
+                  </a>;
                 })}
               </div>
             </div>)}
           </div>
         </article>;
       })}
-    </div>
-    <div className={`research-insight${active ? ' has-paper' : ''}`} aria-live="polite" aria-atomic="true">
-      <Sparkles size={17} aria-hidden="true" />
-      <p>{active ? <><strong>{active.name}</strong><span>{active.tldr || active.title}</span></> : <><strong>Six connected projects</strong><span>Generative modeling and 3D representation learning. Select a paper to explore its project or publication.</span></>}</p>
+      <div className={`research-insight${active ? ' has-paper' : ''}`} aria-live="polite" aria-atomic="true">
+        {active ? <BookOpenText size={17} aria-hidden="true" /> : <Network size={17} aria-hidden="true" />}
+        <p className="research-intro" aria-hidden={Boolean(active)}>
+          <strong>Six connected projects</strong>
+          <span>Generative modeling and 3D representation learning. Select a paper to explore its project or publication.</span>
+        </p>
+        {active && <p><strong>{active.name}</strong><span>{active.tldr || active.title}</span></p>}
+      </div>
     </div>
   </section>;
 }
