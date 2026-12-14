@@ -1,5 +1,5 @@
 .publications-section {
-  --publication-gradient-active: linear-gradient(110deg, #216ac3, #6048c7);
+  --publication-gradient-active: linear-gradient(110deg, #3275c7, #755fcf);
   scroll-margin-top: 100px;
 }
 .publication-section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; }
@@ -17,7 +17,7 @@
 .publication-filter-row {
   --accent: #365dbb;
   --filter-ink: #344e89;
-  --filter-wash: linear-gradient(110deg, #e5f4ff, #e8e7ff);
+  --filter-wash: linear-gradient(110deg, #ebf6ff, #edecff);
   display: grid;
   grid-template-columns: 114px minmax(0, 1fr) auto;
   align-items: center;
@@ -28,20 +28,20 @@
 .filter-time {
   --accent: #087569;
   --filter-ink: #146053;
-  --filter-wash: linear-gradient(110deg, #d8f7eb, #def1fc);
-  --publication-gradient-active: linear-gradient(110deg, #078064, #1765a1);
+  --filter-wash: linear-gradient(110deg, #e1f9ef, #e5f4fd);
+  --publication-gradient-active: linear-gradient(110deg, #0e8369, #3578ad);
 }
 .filter-topic {
   --accent: #7046bb;
   --filter-ink: #5d438f;
-  --filter-wash: linear-gradient(110deg, #e9edff, #f5e5fc);
-  --publication-gradient-active: linear-gradient(110deg, #4e5dc9, #8d40b7);
+  --filter-wash: linear-gradient(110deg, #eef1ff, #f7ebfd);
+  --publication-gradient-active: linear-gradient(110deg, #5e6cce, #9b56c0);
 }
 .filter-area {
   --accent: #30659e;
   --filter-ink: #225584;
-  --filter-wash: linear-gradient(110deg, #daf6f7, #dfe9ff);
-  --publication-gradient-active: linear-gradient(110deg, #0e7693, #395ac6);
+  --filter-wash: linear-gradient(110deg, #e2f8f9, #e6eeff);
+  --publication-gradient-active: linear-gradient(110deg, #1c7e99, #526fcd);
 }
 .publication-filter-label {
   display: flex;
@@ -150,7 +150,7 @@
   min-height: 26px;
   padding: 4px 12px 4px 9px;
   border-radius: 8px 14px 14px 8px;
-  background: linear-gradient(110deg, #266dcc, #6843c5);
+  background: linear-gradient(110deg, #2f73ce, #8060ce);
   color: #fff;
   font-size: .875rem;
   font-weight: 700;
@@ -161,8 +161,8 @@
 }
 .venue-tag svg { flex-shrink: 0; }
 .venue-tag > span { padding-left: 8px; border-left: 1px solid #ffffff59; }
-.venue-tag.conference { background: linear-gradient(110deg, #08776a, #106fa1 52%, #385ec3); }
-.venue-tag.preprint { background: linear-gradient(110deg, #5654c9, #92419e); }
+.venue-tag.conference { background: linear-gradient(110deg, #1c8276, #237ba9 52%, #4f70ca); }
+.venue-tag.preprint { background: linear-gradient(110deg, #6968ce, #9f58aa); }
 @container (max-width: 255px) {
   .venue-tag { font-size: .8125rem; gap: 6px; padding-inline: 8px 10px; }
   .venue-tag > span { padding-left: 6px; }

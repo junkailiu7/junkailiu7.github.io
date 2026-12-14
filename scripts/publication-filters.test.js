@@ -11,22 +11,23 @@ const papers = [
 ];
 
 const configuredPublications = JSON.parse(readFileSync(new URL("../config/publications.json", import.meta.url), "utf8"));
-const medicalIds = ["cardiofad", "copedit", "spira", "volumeprobe", "meduet", "sagcnet", "layersreg"];
+const medicalTail = ["layersreg", "pa-bfe"];
+const medicalIds = ["cardiofad", "copedit", "spira", "volumeprobe", "meduet", "sagcnet", ...medicalTail];
 const otherIds = ["drugxas", "drmahgc", "attentionmgt-dta", "amdgt"];
 
-test("the real default scope shows seven medical papers with LayersReg last", () => {
+test("the default medical list ends with LayersReg followed by PA-BFE in both sort orders", () => {
   const visible = filterPublications(configuredPublications).map(paper => paper.id);
   assert.deepEqual(visible, medicalIds);
   assert.ok(otherIds.every(id => !visible.includes(id)));
   assert.deepEqual(filterPublications(configuredPublications, { ...defaultFilters, sort: "oldest" }).map(paper => paper.id),
-    ["sagcnet", "cardiofad", "copedit", "spira", "volumeprobe", "meduet", "layersreg"]);
+    ["sagcnet", "cardiofad", "copedit", "spira", "volumeprobe", "meduet", ...medicalTail]);
 });
 
-test("real All Publications contains eleven chronological papers and Other Research contains four", () => {
+test("All Publications stays chronological and Other Research contains four papers", () => {
   const newest = filterPublications(configuredPublications, { ...defaultFilters, area: "all" });
-  assert.deepEqual(newest.map(paper => paper.id), ["cardiofad", "copedit", "spira", "volumeprobe", "meduet", "layersreg", "sagcnet", "drugxas", "drmahgc", "attentionmgt-dta", "amdgt"]);
+  assert.deepEqual(newest.map(paper => paper.id), ["cardiofad", "copedit", "spira", "volumeprobe", "meduet", ...medicalTail, "sagcnet", ...otherIds]);
   const oldest = filterPublications(configuredPublications, { ...defaultFilters, area: "all", sort: "oldest" });
-  assert.deepEqual(oldest.map(paper => paper.id), ["drmahgc", "attentionmgt-dta", "amdgt", "sagcnet", "drugxas", "cardiofad", "copedit", "spira", "volumeprobe", "meduet", "layersreg"]);
+  assert.deepEqual(oldest.map(paper => paper.id), ["drmahgc", "attentionmgt-dta", "amdgt", "sagcnet", "drugxas", "cardiofad", "copedit", "spira", "volumeprobe", "meduet", ...medicalTail]);
   const otherResearch = filterPublications(configuredPublications, { ...defaultFilters, area: "Other Research" });
   assert.equal(otherResearch.length, 4);
   assert.deepEqual(new Set(otherResearch.map(paper => paper.id)), new Set(otherIds));
@@ -34,7 +35,7 @@ test("real All Publications contains eleven chronological papers and Other Resea
 
 test("contribution All does not expand the default scope, and reset restores the medical scope", () => {
   const contributionAll = { ...defaultFilters, contribution: "all" };
-  assert.equal(filterPublications(configuredPublications, contributionAll).length, 7);
+  assert.equal(filterPublications(configuredPublications, contributionAll).length, medicalIds.length);
   assert.deepEqual(filterPublications(configuredPublications, defaultFilters).map(paper => paper.id), medicalIds);
 });
 
@@ -43,14 +44,14 @@ test("the topic filter places image generation between video generation and diff
   assert.deepEqual(topics.slice(0, 3), ["Video Generation", "Image Generation", "Diffusion Models"]);
 });
 
-test("Others combines graph learning and registration without losing additional topics or area filters", () => {
+test("Others includes graph learning, registration and explicitly grouped papers within the selected area", () => {
   const { topics } = publicationFilterOptions(configuredPublications);
   assert.equal(topics.at(-1), "Others");
   assert.ok(!topics.includes("Graph Learning") && !topics.includes("Image Registration"));
   const others = { ...defaultFilters, topic: "Others" };
-  assert.deepEqual(filterPublications(configuredPublications, others).map(p => p.id), ["sagcnet", "layersreg"]);
+  assert.deepEqual(filterPublications(configuredPublications, others).map(p => p.id), ["sagcnet", ...medicalTail]);
   assert.deepEqual(filterPublications(configuredPublications, { ...others, area: "all" }).map(p => p.id),
-    ["layersreg", "sagcnet", ...otherIds]);
+    [...medicalTail, "sagcnet", ...otherIds]);
   assert.ok(filterPublications(configuredPublications, { ...defaultFilters, topic: "Image Generation" }).some(p => p.id === "sagcnet"));
 });
 
@@ -67,12 +68,12 @@ test("medicalLast is scoped to Medical Imaging and keeps stable chronological gr
   assert.deepEqual(marked.map(paper => paper.id), ["last-old", "a", "b", "c", "d", "last-new", "same-year"]);
 });
 
-test("real LayersReg still honors contribution, year, and topic filters", () => {
-  const registration = { ...defaultFilters, contribution: "other", year: 2026, topic: "Others" };
-  assert.deepEqual(filterPublications(configuredPublications, registration).map(paper => paper.id), ["layersreg"]);
-  assert.deepEqual(filterPublications(configuredPublications, { ...registration, year: 2025 }), []);
-  assert.deepEqual(filterPublications(configuredPublications, { ...registration, contribution: "lead" }), []);
-  assert.deepEqual(filterPublications(configuredPublications, { ...registration, area: "Other Research" }), []);
+test("LayersReg and PA-BFE honor contribution, year, area and topic filters", () => {
+  const others = { ...defaultFilters, contribution: "other", year: 2026, topic: "Others" };
+  assert.deepEqual(filterPublications(configuredPublications, others).map(paper => paper.id), medicalTail);
+  assert.deepEqual(filterPublications(configuredPublications, { ...others, year: 2025 }), []);
+  assert.deepEqual(filterPublications(configuredPublications, { ...others, contribution: "lead" }), []);
+  assert.deepEqual(filterPublications(configuredPublications, { ...others, area: "Other Research" }), []);
   assert.equal(filterPublications(configuredPublications, { ...defaultFilters, contribution: "lead" }).length, 6);
 });
 
