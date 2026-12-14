@@ -1,9 +1,15 @@
 export const defaultFilters = Object.freeze({ contribution: "all", year: "all", topic: "all", area: "Medical Imaging", sort: "newest" });
 
+function topicForTag(tag) {
+  return tag === "Graph Learning" || tag === "Image Registration" ? "Others" : tag;
+}
+
 export function publicationFilterOptions(papers) {
+  const topics = new Set(papers.flatMap(paper => paper.tags).map(topicForTag));
+  if (topics.delete("Others")) topics.add("Others"); // Keep the combined option last.
   return {
     years: [...new Set(papers.map(paper => paper.year))].sort((a, b) => b - a),
-    topics: [...new Set(papers.flatMap(paper => paper.tags))],
+    topics: [...topics],
     areas: [...new Set(papers.map(paper => paper.area))],
   };
 }
@@ -14,7 +20,7 @@ export function filterPublications(papers, filters = defaultFilters) {
       || (filters.contribution === "highlights" ? paper.highlight : paper.contribution === filters.contribution);
     return contributionMatch
       && (filters.year === "all" || paper.year === filters.year)
-      && (filters.topic === "all" || paper.tags.includes(filters.topic))
+      && (filters.topic === "all" || paper.tags.some(tag => topicForTag(tag) === filters.topic))
       && (filters.area === "all" || paper.area === filters.area);
   }).sort((a, b) => {
     if (filters.area === "Medical Imaging") {

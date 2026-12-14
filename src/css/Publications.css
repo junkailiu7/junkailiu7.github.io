@@ -26,7 +26,7 @@
 .publications-list { display: flex; flex-direction: column; gap: 1rem; }
 .publication-card {
   --publication-card-padding-x: 1.05rem;
-  --publication-card-padding-y: .75rem;
+  --publication-card-padding-y: .625rem;
   --publication-card-gap: 1rem;
   position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 35fr) minmax(0, 65fr);
   gap: var(--publication-card-gap); align-items: center; padding: var(--publication-card-padding-y) var(--publication-card-padding-x); border: 1px solid #e0e6ed; border-radius: 18px;
@@ -40,17 +40,17 @@
 }
 .publication-card:hover, .publication-card:focus-within { transform: translateY(-3px); border-color: #b8cbdc; box-shadow: 0 12px 28px #25446b21, 0 3px 8px #25446b0a; }
 .publication-card:is(:hover, :focus-within) .publication-content::before { opacity: 1; transform: scaleX(1); }
-.publication-media { position: relative; min-width: 0; padding-top: 30px; align-self: center; }
+.publication-media { min-width: 0; align-self: center; }
 .publication-image { width: 100%; aspect-ratio: 1.6; height: auto; display: block; border: 1px solid #e5eaf0; border-radius: 11px; background: #fbfcfd; object-fit: contain; }
 .publication-image-empty { background: #f8fafb; max-height: 165px; }
 .publication-content { position: relative; min-width: 0; align-self: stretch; display: flex; flex-direction: column; justify-content: center; }
-.publication-venue { position: absolute; top: 0; left: 10px; z-index: 1; max-width: calc(100% - 20px); }
-.venue-tag { display: inline-flex; align-items: center; justify-content: center; min-height: 28px; padding: .22rem .65rem; border: 1px solid #7186b9; border-radius: 7px; background: linear-gradient(120deg, #547fb9, #806caf); color: #fff; font-size: .875rem; font-weight: 650; line-height: 1.45; text-align: center; text-shadow: 0 1px 2px #28426740; box-shadow: 0 2px 5px #304b751c, inset 0 1px 0 #ffffff1a; }
-.venue-tag.conference { background: linear-gradient(120deg, #418d7b, #5484b7); border-color: #58928e; }
-.venue-tag.journal { background: linear-gradient(120deg, #547fb9, #806caf); border-color: #7186b9; }
-.venue-tag.preprint { background: linear-gradient(120deg, #6581b7, #9073b6); border-color: #897fba; }
-.publication-short-name { margin-bottom: .2rem; color: #52718a; font-size: .875rem; font-weight: 650; transition: color 160ms ease; }
-.publication-title { margin: 0 0 .3rem; color: var(--ink, #182235); font-size: 1rem; font-weight: 700; line-height: 1.4; text-wrap: pretty; transition: color 160ms ease; }
+.publication-venue { display: flex; margin: 0 10px 2px; }
+.venue-tag { display: inline-flex; align-items: center; justify-content: center; min-height: 28px; padding: .2rem .65rem; border: 1px solid #596bc2; border-radius: 7px; background: linear-gradient(120deg, #3775ca, #795ac1); color: #fff; font-size: .875rem; font-weight: 650; line-height: 1.4; text-align: center; text-shadow: 0 1px 2px #28426740; box-shadow: 0 2px 5px #304b751c, inset 0 1px 0 #ffffff1a; }
+.venue-tag.conference { background: linear-gradient(120deg, #29846e, #3578bf); border-color: #327f94; }
+.venue-tag.preprint { background: linear-gradient(120deg, #4974c6, #8c60c6); border-color: #706ac6; }
+.publication-short-name, .publication-title { font-size: 1rem; line-height: 1.4; font-weight: 700; transition: color 160ms ease; }
+.publication-short-name { margin-bottom: .2rem; color: #52718a; }
+.publication-title { margin: 0 0 .3rem; color: var(--ink, #182235); text-wrap: pretty; }
 .publication-card:is(:hover, :focus-within) .publication-short-name { color: #087c65; }
 .publication-card:is(:hover, :focus-within) .publication-title { color: #2e60ae; }
 .publication-title a { color: inherit; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: color 160ms ease, text-decoration-color 160ms ease; }
@@ -61,10 +61,6 @@
 .publication-authors strong:hover { color: #087c65; text-decoration-color: #087c65; }
 .publication-summary { margin: .3rem 0 0; color: #647084; font-size: .9375rem; line-height: 1.5; transition: color 160ms ease; }
 .publication-summary:hover { color: #344f72; }
-.publication-tags { display: flex; flex-wrap: wrap; gap: .3rem .4rem; margin-top: .3rem; }
-.tag-item-show { display: inline-flex; align-items: center; padding: .1rem .55rem; border-radius: 5px; background: #f0f4fa; color: #4b658b; font-size: .875rem; line-height: 1.5; }
-.tag-item-show:nth-child(3n + 2) { background: #edf7f2; color: #287459; }
-.tag-item-show:nth-child(3n) { background: #f3eefb; color: #7653a2; }
 .publication-links { display: flex; align-items: center; flex-wrap: wrap; gap: 1.1rem; margin-top: .3rem; }
 .publication-links a { display: inline-flex; align-items: center; gap: .4rem; min-height: 28px; color: #2a62bb; font-size: .9375rem; font-weight: 600; line-height: 1.4; text-decoration: none; }
 .publication-links a:hover { color: #7645be; text-decoration: underline; text-underline-offset: 4px; }
@@ -80,16 +76,14 @@
 @media (max-width: 720px) {
   .publication-filters { padding: .85rem; gap: .75rem; }
   .publication-filter-row { grid-template-columns: minmax(0, 1fr); gap: .3rem; }
-  .publication-card { --publication-card-padding-x: 1rem; --publication-card-padding-y: .7rem; --publication-card-gap: 1rem; }
+  .publication-card { --publication-card-padding-x: 1rem; }
 }
 @media (max-width: 650px) {
-  .publication-card { --publication-card-gap: .8rem; grid-template-columns: minmax(0, 1fr); }
+  .publication-card { --publication-card-gap: .65rem; grid-template-columns: minmax(0, 1fr); }
   .publication-content::before { top: calc(-.5 * var(--publication-card-gap)); right: 0; border-radius: 999px; }
   .publication-media { width: 100%; }
   .publication-image { width: 100%; max-height: 220px; aspect-ratio: 2.35; }
   .publication-image-empty { height: 84px; aspect-ratio: auto; }
-  .publication-venue { max-width: calc(100% - 20px); }
-  .publication-title { font-size: 1rem; }
   .publication-section-heading { flex-wrap: wrap; gap: .5rem; }
   .publication-filter-chip, .publication-sort, .publication-reset { padding: .25rem .55rem; min-height: 29px; }
 }

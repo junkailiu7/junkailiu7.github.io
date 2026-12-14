@@ -35,8 +35,18 @@ test("real All Publications contains eleven chronological papers and Other Resea
 test("contribution All does not expand the default scope, and reset restores the medical scope", () => {
   const contributionAll = { ...defaultFilters, contribution: "all" };
   assert.equal(filterPublications(configuredPublications, contributionAll).length, 7);
-  assert.equal(filterPublications(configuredPublications, { ...defaultFilters, area: "all", topic: "Graph Learning" }).length, 5);
   assert.deepEqual(filterPublications(configuredPublications, defaultFilters).map(paper => paper.id), medicalIds);
+});
+
+test("Others combines graph learning and registration without losing additional topics or area filters", () => {
+  const { topics } = publicationFilterOptions(configuredPublications);
+  assert.equal(topics.at(-1), "Others");
+  assert.ok(!topics.includes("Graph Learning") && !topics.includes("Image Registration"));
+  const others = { ...defaultFilters, topic: "Others" };
+  assert.deepEqual(filterPublications(configuredPublications, others).map(p => p.id), ["sagcnet", "layersreg"]);
+  assert.deepEqual(filterPublications(configuredPublications, { ...others, area: "all" }).map(p => p.id),
+    ["layersreg", "sagcnet", ...otherIds]);
+  assert.ok(filterPublications(configuredPublications, { ...defaultFilters, topic: "Image Generation" }).some(p => p.id === "sagcnet"));
 });
 
 test("medicalLast is scoped to Medical Imaging and keeps stable chronological groups", () => {
@@ -53,7 +63,7 @@ test("medicalLast is scoped to Medical Imaging and keeps stable chronological gr
 });
 
 test("real LayersReg still honors contribution, year, and topic filters", () => {
-  const registration = { ...defaultFilters, contribution: "other", year: 2026, topic: "Image Registration" };
+  const registration = { ...defaultFilters, contribution: "other", year: 2026, topic: "Others" };
   assert.deepEqual(filterPublications(configuredPublications, registration).map(paper => paper.id), ["layersreg"]);
   assert.deepEqual(filterPublications(configuredPublications, { ...registration, year: 2025 }), []);
   assert.deepEqual(filterPublications(configuredPublications, { ...registration, contribution: "lead" }), []);

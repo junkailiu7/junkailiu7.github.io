@@ -89,7 +89,6 @@ export default function Publications() {
           <p className="publication-authors">{paper.authors.map((author, index) => author.strong
             ? <strong key={index}>{author.text}</strong> : <Fragment key={index}>{author.text}</Fragment>)}</p>
           {paper.tldr && <p className="publication-summary">{paper.tldr}</p>}
-          <div className="publication-tags">{paper.tags.map(tag => <span className="tag-item-show" key={tag}>{tag}</span>)}</div>
           <div className="publication-links">
             <a className="paper-resource" href={paper.link} target="_blank" rel="noreferrer" aria-label={`Paper: ${paper.name || paper.title}`}>
               {paper.link.includes("arxiv.org") ? <SiArxiv aria-hidden="true" /> : <FileText aria-hidden="true" />}<span className="resource-label">Paper</span>
