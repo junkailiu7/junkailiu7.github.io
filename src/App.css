@@ -7,7 +7,7 @@ body{font-size:16px;line-height:1.6;color:var(--ink);background:#fff}
 .right-content{min-width:0}
 .content-shell>section{margin:0 0 38px;scroll-margin-top:100px}
 .content-shell>section:not(.about):not(.visitor-section){padding-top:25px;border-top:1px solid var(--line)}
-.card-title{display:flex;align-items:center;gap:9px;margin:0 0 20px;font-family:"Newsreader Variable",Georgia,serif;font-size:30px;font-weight:550;letter-spacing:-.5px;color:var(--ink);line-height:1.2}
+.card-title{display:flex;align-items:center;gap:9px;margin:0 0 20px;font-size:30px;font-weight:700;color:var(--ink);line-height:1.2}
 .card-title>span{font-family:"Segoe UI Emoji",sans-serif;font-size:27px}
 strong{font-weight:650;color:var(--ink)}
 .skip-link{position:fixed;top:-90px;left:20px;z-index:2000;padding:12px;background:white;box-shadow:0 3px 20px #0002}

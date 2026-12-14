@@ -15,7 +15,6 @@
     "test": "node --test scripts/*.test.js"
   },
   "dependencies": {
-    "@fontsource-variable/newsreader": "^5.3.0",
     "jsonc-parser": "^3.3.1",
     "lucide-react": "^0.577.0",
     "react": "^19.1.1",

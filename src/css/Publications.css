@@ -90,7 +90,7 @@
   .publication-image-empty { height: 84px; aspect-ratio: auto; }
   .publication-venue { max-width: calc(100% - 20px); }
   .publication-title { font-size: 1rem; }
-  .publication-section-heading { gap: .5rem; }
+  .publication-section-heading { flex-wrap: wrap; gap: .5rem; }
   .publication-filter-chip, .publication-sort, .publication-reset { padding: .25rem .55rem; min-height: 29px; }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -1,6 +1,6 @@
 .content-shell>.visitor-section{position:relative;isolation:isolate;width:100%;height:270px;margin:0;padding:0;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:radial-gradient(circle,#e6ebf1 .8px,transparent 1px) 0 0/24px 24px}
 .visitor-info{position:relative;z-index:2;pointer-events:none;max-width:280px;padding:19px 18px 18px 0;background:linear-gradient(90deg,#fffffff2 0%,#ffffffe6 75%,#ffffff00 100%)}
-.visitor-heading{display:flex;align-items:center;gap:9px;font-family:"Newsreader Variable",Georgia,serif;font-size:24px;font-weight:550;line-height:1.2;margin:0 0 14px;color:var(--ink)}
+.visitor-heading{display:flex;align-items:center;gap:9px;font-size:24px;font-weight:700;line-height:1.2;margin:0 0 14px;color:var(--ink)}
 .visitor-heading>span{font-family:"Segoe UI Emoji",sans-serif;font-size:22px}
 .visitor-pill{display:inline-flex;align-items:center;gap:8px;padding:3px 12px;border-radius:30px;background:linear-gradient(115deg,#e6f4ef,#eaf0fc,#f0eafb);color:#587392;font-size:15px;line-height:1.5}
 .visitor-pill strong{color:inherit;font-weight:650}
