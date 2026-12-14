@@ -4,12 +4,17 @@ function topicForTag(tag) {
   return tag === "Graph Learning" || tag === "Image Registration" ? "Others" : tag;
 }
 
+const leadingTopics = ["Video Generation", "Image Generation", "Diffusion Models"];
+
 export function publicationFilterOptions(papers) {
   const topics = new Set(papers.flatMap(paper => paper.tags).map(topicForTag));
   if (topics.delete("Others")) topics.add("Others"); // Keep the combined option last.
   return {
     years: [...new Set(papers.map(paper => paper.year))].sort((a, b) => b - a),
-    topics: [...topics],
+    topics: [
+      ...leadingTopics.filter(topic => topics.has(topic)),
+      ...[...topics].filter(topic => !leadingTopics.includes(topic)),
+    ],
     areas: [...new Set(papers.map(paper => paper.area))],
   };
 }

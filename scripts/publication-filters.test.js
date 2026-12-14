@@ -38,6 +38,11 @@ test("contribution All does not expand the default scope, and reset restores the
   assert.deepEqual(filterPublications(configuredPublications, defaultFilters).map(paper => paper.id), medicalIds);
 });
 
+test("the topic filter places image generation between video generation and diffusion models", () => {
+  const { topics } = publicationFilterOptions(configuredPublications);
+  assert.deepEqual(topics.slice(0, 3), ["Video Generation", "Image Generation", "Diffusion Models"]);
+});
+
 test("Others combines graph learning and registration without losing additional topics or area filters", () => {
   const { topics } = publicationFilterOptions(configuredPublications);
   assert.equal(topics.at(-1), "Others");

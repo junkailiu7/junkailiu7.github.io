@@ -1,5 +1,8 @@
 import { Fragment, useState } from "react";
-import { FileText, ListFilter, RotateCcw } from "lucide-react";
+import {
+  ArrowDownWideNarrow, ArrowUpNarrowWide, CalendarDays, Files, FileText, Layers,
+  LibraryBig, Medal, RotateCcw, Star, Tags, UsersRound,
+} from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import { SiArxiv } from "react-icons/si";
 import PublicationSlideshow from "./PublicationSlideshow";
@@ -10,10 +13,10 @@ import { defaultFilters, filterPublications, publicationFilterOptions } from "..
 
 const options = publicationFilterOptions(publications);
 const contributions = [
-  { value: "all", label: "📄 All" },
-  { value: "highlights", label: "🌟 Highlights" },
-  { value: "lead", label: "🥇 Lead Contributions" },
-  { value: "other", label: "📚 Others" },
+  { value: "all", label: "All", icon: Files },
+  { value: "highlights", label: "Highlights", icon: Star },
+  { value: "lead", label: "Lead Contributions", icon: Medal },
+  { value: "other", label: "Others", icon: LibraryBig },
 ];
 const areas = [
   { value: "Medical Imaging", label: "Medical Imaging" },
@@ -21,10 +24,12 @@ const areas = [
   { value: "Other Research", label: "Other Publications" },
 ];
 
-function FilterRow({ label, children }) {
-  return <div className="publication-filter-row" role="group" aria-label={`Filter by ${label.toLowerCase()}`}>
-    <span className="publication-filter-label">{label}</span>
+function FilterRow(props) {
+  const { label, icon: Icon, action, children } = props;
+  return <div className={`publication-filter-row filter-${label.toLowerCase()}`} role="group" aria-label={`Filter by ${label.toLowerCase()}`}>
+    <span className="publication-filter-label"><Icon size={16} aria-hidden="true" />{label}</span>
     <div className="publication-filter-options">{children}</div>
+    {action}
   </div>;
 }
 
@@ -38,6 +43,8 @@ export default function Publications() {
   const visiblePapers = filterPublications(publications, filters);
   const isFiltered = Object.keys(defaultFilters).some(key => filters[key] !== defaultFilters[key]);
   const setFilter = (key, value) => setFilters(current => ({ ...current, [key]: value }));
+  const newestFirst = filters.sort === "newest";
+  const SortIcon = newestFirst ? ArrowDownWideNarrow : ArrowUpNarrowWide;
 
   return <section id="publications" className="publications-section" aria-labelledby="publications-heading">
     <div className="publication-section-heading">
@@ -48,31 +55,33 @@ export default function Publications() {
     </div>
 
     <div className="publication-filters">
-      <FilterRow label="Contribution">
-        {contributions.map(option => <FilterButton key={option.value} selected={filters.contribution === option.value}
-          onClick={() => setFilter("contribution", option.value)}>{option.label}</FilterButton>)}
+      <FilterRow label="Contribution" icon={UsersRound} action={isFiltered &&
+        <button className="publication-reset" type="button" onClick={() => setFilters(defaultFilters)}>
+          <RotateCcw size={14} aria-hidden="true" />Reset filters
+        </button>}>
+        {contributions.map(item => <FilterButton key={item.value} selected={filters.contribution === item.value}
+          onClick={() => setFilter("contribution", item.value)}>
+          <item.icon size={14} aria-hidden="true" />{item.label}
+        </FilterButton>)}
       </FilterRow>
-      <FilterRow label="Time">
+      <FilterRow label="Time" icon={CalendarDays} action={
+        <button className="publication-sort" type="button" onClick={() => setFilter("sort", newestFirst ? "oldest" : "newest")}
+          aria-label={`Sort order: ${newestFirst ? "newest" : "oldest"} first. Click to reverse.`}>
+          <SortIcon size={15} aria-hidden="true" />{newestFirst ? "Newest first" : "Oldest first"}
+        </button>}>
         <FilterButton selected={filters.year === "all"} onClick={() => setFilter("year", "all")}>All years</FilterButton>
         {options.years.map(year => <FilterButton key={year} selected={filters.year === year}
           onClick={() => setFilter("year", year)}>{year}</FilterButton>)}
-        <button className="publication-sort" type="button" onClick={() => setFilter("sort", filters.sort === "newest" ? "oldest" : "newest")}
-          aria-label={`Sort order: ${filters.sort === "newest" ? "newest" : "oldest"} first. Click to reverse.`}>
-          <ListFilter size={16} aria-hidden="true" />{filters.sort === "newest" ? "Newest first" : "Oldest first"}
-        </button>
       </FilterRow>
-      <FilterRow label="Topic">
+      <FilterRow label="Topic" icon={Tags}>
         <FilterButton selected={filters.topic === "all"} onClick={() => setFilter("topic", "all")}>All topics</FilterButton>
         {options.topics.map(topic => <FilterButton key={topic} selected={filters.topic === topic}
           onClick={() => setFilter("topic", topic)}>{topic}</FilterButton>)}
       </FilterRow>
-      <FilterRow label="Area">
+      <FilterRow label="Area" icon={Layers}>
         {areas.map(area => <FilterButton key={area.value} selected={filters.area === area.value}
           onClick={() => setFilter("area", area.value)}>{area.label}</FilterButton>)}
       </FilterRow>
-      {isFiltered && <button className="publication-reset" type="button" onClick={() => setFilters(defaultFilters)}>
-        <RotateCcw size={14} aria-hidden="true" />Reset filters
-      </button>}
     </div>
 
     <div className="publications-list">
