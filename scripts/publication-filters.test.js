@@ -11,23 +11,24 @@ const papers = [
 ];
 
 const configuredPublications = JSON.parse(readFileSync(new URL("../config/publications.json", import.meta.url), "utf8"));
-const medicalTail = ["layersreg", "pa-bfe"];
-const medicalIds = ["cardiofad", "copedit", "spira", "volumeprobe", "meduet", "sagcnet", ...medicalTail];
+const medicalTail = ["pa-bfe", "layersreg"];
+const lead2026 = ["cardiofad", "copedit", "spira", "volumeprobe", "meduet"];
+const medicalIds = [...lead2026, "sagcnet", ...medicalTail];
 const otherIds = ["drugxas", "drmahgc", "attentionmgt-dta", "amdgt"];
 
-test("the default medical list ends with LayersReg followed by PA-BFE in both sort orders", () => {
+test("the default medical list places PA-BFE just above LayersReg and reverses them for oldest first", () => {
   const visible = filterPublications(configuredPublications).map(paper => paper.id);
   assert.deepEqual(visible, medicalIds);
   assert.ok(otherIds.every(id => !visible.includes(id)));
   assert.deepEqual(filterPublications(configuredPublications, { ...defaultFilters, sort: "oldest" }).map(paper => paper.id),
-    ["sagcnet", "cardiofad", "copedit", "spira", "volumeprobe", "meduet", ...medicalTail]);
+    ["sagcnet", ...lead2026, "layersreg", "pa-bfe"]);
 });
 
 test("All Publications stays chronological and Other Research contains four papers", () => {
   const newest = filterPublications(configuredPublications, { ...defaultFilters, area: "all" });
-  assert.deepEqual(newest.map(paper => paper.id), ["cardiofad", "copedit", "spira", "volumeprobe", "meduet", ...medicalTail, "sagcnet", ...otherIds]);
+  assert.deepEqual(newest.map(paper => paper.id), ["pa-bfe", ...lead2026, "layersreg", "sagcnet", ...otherIds]);
   const oldest = filterPublications(configuredPublications, { ...defaultFilters, area: "all", sort: "oldest" });
-  assert.deepEqual(oldest.map(paper => paper.id), ["drmahgc", "attentionmgt-dta", "amdgt", "sagcnet", "drugxas", "cardiofad", "copedit", "spira", "volumeprobe", "meduet", ...medicalTail]);
+  assert.deepEqual(oldest.map(paper => paper.id), ["drmahgc", "attentionmgt-dta", "amdgt", "sagcnet", "drugxas", ...lead2026, "layersreg", "pa-bfe"]);
   const otherResearch = filterPublications(configuredPublications, { ...defaultFilters, area: "Other Research" });
   assert.equal(otherResearch.length, 4);
   assert.deepEqual(new Set(otherResearch.map(paper => paper.id)), new Set(otherIds));
@@ -69,11 +70,15 @@ test("medicalLast is scoped to Medical Imaging and keeps stable chronological gr
 });
 
 test("LayersReg and PA-BFE honor contribution, year, area and topic filters", () => {
-  const others = { ...defaultFilters, contribution: "other", year: 2026, topic: "Others" };
+  const others = { ...defaultFilters, contribution: "other", topic: "Others" };
   assert.deepEqual(filterPublications(configuredPublications, others).map(paper => paper.id), medicalTail);
+  assert.deepEqual(filterPublications(configuredPublications, { ...others, year: 2027 }).map(paper => paper.id), ["pa-bfe"]);
+  assert.deepEqual(filterPublications(configuredPublications, { ...others, year: 2026 }).map(paper => paper.id), ["layersreg"]);
   assert.deepEqual(filterPublications(configuredPublications, { ...others, year: 2025 }), []);
-  assert.deepEqual(filterPublications(configuredPublications, { ...others, contribution: "lead" }), []);
-  assert.deepEqual(filterPublications(configuredPublications, { ...others, area: "Other Research" }), []);
+  for (const year of [2026, 2027]) {
+    assert.deepEqual(filterPublications(configuredPublications, { ...others, year, contribution: "lead" }), []);
+    assert.deepEqual(filterPublications(configuredPublications, { ...others, year, area: "Other Research" }), []);
+  }
   assert.equal(filterPublications(configuredPublications, { ...defaultFilters, contribution: "lead" }).length, 6);
 });
 

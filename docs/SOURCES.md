@@ -15,6 +15,7 @@ Logos identify the corresponding institutions and venues; their rights remain wi
 | `uni-birmingham.png` | [University of Birmingham](https://www.birmingham.ac.uk/) · [image](https://www.birmingham.ac.uk/_s1t51Q_1ec5bc30-c25a-40dd-b868-a8f016e0da87/static/img/icons/favicon-512x512.png) |
 | `uni-usts.jpg` | [Suzhou University of Science and Technology](https://www.usts.edu.cn/xxgk/xgxh.htm) · [image](https://www.usts.edu.cn/__local/9/3A/9F/B8D76BE9E703B9C9903B96EDB95_F58EF816_3E65F.jpg?e=.jpg) |
 | `uni-szut-crest.png` | [Suzhou University of Technology](https://www.szut.edu.cn/dxwh/xbxh.htm) · [image](https://www.szut.edu.cn/__local/2/FF/99/1EA4B2400ED9D7AB7C77B7CD397_88421994_5183.png) |
+| `iclr.svg` | [ICLR 2027](https://iclr.cc/Conferences/2027) · [image](https://iclr.cc/static/core/img/ICLR-logo.svg) |
 | `neurips.svg` | [NeurIPS](https://neurips.cc/) · [image](https://neurips.cc/static/core/img/NeurIPS-logo.svg) |
 | `tmlr.jpg` | [TMLR](https://www.jmlr.org/tmlr/) · [image](https://www.jmlr.org/tmlr/img/tmlr.jpg) |
 | `miccai2025.png` | [MICCAI 2025](https://conferences.miccai.org/2025/en/) · [image](https://conferences.miccai.org/2025/files/images/layout/en/miccai2025-mobile-logo.png) |

@@ -105,7 +105,11 @@
 }
 @container (max-width: 450px) {
   .publication-filter-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .filter-time .publication-filter-options { grid-template-columns: 1.4fr repeat(3, minmax(0, 1fr)); }
+  .filter-time .publication-filter-options {
+    grid-template-columns: 1.4fr;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+  }
   .filter-area .publication-filter-options { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .filter-topic .publication-filter-chip:first-child { grid-column: 1 / -1; }
   .publication-filter-options .publication-filter-chip {
@@ -118,7 +122,7 @@
   }
 }
 @container (max-width: 300px) {
-  .filter-area .publication-filter-chip { font-size: .75rem; }
+  .filter-time .publication-filter-chip, .filter-area .publication-filter-chip { font-size: .75rem; }
 }
 .publications-list { display: flex; flex-direction: column; gap: 1rem; }
 .publication-card {

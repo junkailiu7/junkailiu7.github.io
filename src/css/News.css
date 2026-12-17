@@ -11,9 +11,8 @@
 .news-time{font-size:13px;font-weight:700;line-height:var(--news-line-height);color:#788396;font-variant-numeric:tabular-nums}
 .news-emoji{font-size:17px;line-height:var(--news-line-height)}
 .news-content{font-family:"Comic Sans MS","Comic Sans","Chalkboard SE",cursive;font-size:16px;line-height:1.5;color:#3b4860}
-.news-content a{color:var(--blue);text-decoration:underline;text-decoration-color:#bccced;text-underline-offset:3px}
+.news-content a{display:inline-block;max-width:100%;color:var(--blue);text-decoration:underline;text-decoration-color:#bccced;text-underline-offset:3px}
 .news-section .news-content a{font-weight:700}
-.news-content a:has(.news-logo){display:inline-block;max-width:100%}
 .news-content a:hover{color:var(--purple)}
 .news-content strong{font-weight:550}
 .news-logo{display:inline-block;width:auto;height:19px;max-width:65px;object-fit:contain;vertical-align:-4px;margin:0 5px 0 3px}

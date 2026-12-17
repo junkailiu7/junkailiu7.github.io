@@ -1,5 +1,36 @@
 [
   {
+    "date": "2026.12",
+    "emoji": "🎉",
+    "segments": [
+      {
+        "text": "Two papers, "
+      },
+      {
+        "text": "StreamRefine",
+        "href": "https://streamrefine.github.io/"
+      },
+      {
+        "text": " and "
+      },
+      {
+        "text": "PA-BFE",
+        "href": "https://arxiv.org/abs/2612.14001"
+      },
+      {
+        "text": ", were accepted to "
+      },
+      {
+        "text": "ICLR 2027",
+        "href": "https://iclr.cc/Conferences/2027",
+        "logo": "assets/logos/iclr.svg"
+      },
+      {
+        "text": "!"
+      }
+    ]
+  },
+  {
     "date": "2026.11",
     "emoji": "🚀",
     "segments": [

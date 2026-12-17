@@ -622,6 +622,44 @@
     "area": "Other Research"
   },
   {
+    "id": "pa-bfe",
+    "name": "PA-BFE",
+    "image": "assets/publication-slides/PA-BFE_Figure1.webp",
+    "title": "Rare but Sufficient: Extremely Sparse Native Supports in Frozen Vision Representations",
+    "authors": [
+      {
+        "text": "Anghong Du"
+      },
+      {
+        "text": ", "
+      },
+      {
+        "text": "Junkai Liu",
+        "strong": true
+      },
+      {
+        "text": ", "
+      },
+      {
+        "text": "Le Zhang"
+      }
+    ],
+    "venue": "ICLR 2027",
+    "venueType": "conference",
+    "year": 2027,
+    "group": "Representation Learning",
+    "contribution": "other",
+    "highlight": false,
+    "tags": [
+      "Others"
+    ],
+    "area": "Medical Imaging",
+    "link": "https://arxiv.org/abs/2612.14001",
+    "citation": "Anghong Du, Junkai Liu, Le Zhang. Rare but Sufficient: Extremely Sparse Native Supports in Frozen Vision Representations. ICLR 2027.",
+    "tldr": "On ACDC, four selected DINOv3 channels retained 95.2% of the test Dice score achieved with all 384 channels.",
+    "medicalLast": true
+  },
+  {
     "id": "layersreg",
     "name": "LayersReg",
     "image": null,
@@ -687,43 +725,5 @@
         "label": "Framework"
       }
     ]
-  },
-  {
-    "id": "pa-bfe",
-    "name": "PA-BFE",
-    "image": "assets/publication-slides/PA-BFE_Figure1.webp",
-    "title": "Rare but Sufficient: Extremely Sparse Native Supports in Frozen Vision Representations",
-    "authors": [
-      {
-        "text": "Anghong Du"
-      },
-      {
-        "text": ", "
-      },
-      {
-        "text": "Junkai Liu",
-        "strong": true
-      },
-      {
-        "text": ", "
-      },
-      {
-        "text": "Le Zhang"
-      }
-    ],
-    "venue": "arXiv preprint · 2026",
-    "venueType": "preprint",
-    "year": 2026,
-    "group": "Representation Learning",
-    "contribution": "other",
-    "highlight": false,
-    "tags": [
-      "Others"
-    ],
-    "area": "Medical Imaging",
-    "link": "https://arxiv.org/abs/2612.14001",
-    "citation": "Anghong Du, Junkai Liu, Le Zhang. Rare but Sufficient: Extremely Sparse Native Supports in Frozen Vision Representations. arXiv:2612.14001, 2026.",
-    "tldr": "On ACDC, four selected DINOv3 channels retained 95.2% of the test Dice score achieved with all 384 channels.",
-    "medicalLast": true
   }
 ]
