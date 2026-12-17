@@ -1,0 +1,207 @@
+.research-motion {
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  margin-top: 24px;
+  scroll-margin-top: 92px;
+  padding-inline: clamp(15px, 2vw, 24px);
+  border: 1px solid #213352;
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse at 4% 0, #18445180, transparent 50%),
+    radial-gradient(ellipse at 96% 82%, #332c6357, transparent 55%),
+    linear-gradient(115deg, #0b1929, #111d36 68%, #10192d);
+  color: #e7efff;
+  box-shadow: 0 10px 28px #18376417, inset 0 1px #ffffff12;
+  color-scheme: dark;
+}
+.research-motion::before {
+  position: absolute;
+  content: "";
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(#96d6ff30 .8px, transparent 1px) 0 0 / 13px 13px;
+  mask-image: linear-gradient(100deg, #0009, transparent 32%, transparent 59%, #0005);
+}
+.motion-head, .motion-actions, .motion-foot, .motion-foot > span, .motion-topic,
+.motion-topic a, .research-motion button { display: flex; align-items: center; }
+.motion-head { gap: 18px; padding-block: 17px; justify-content: space-between; }
+#motion-title {
+  color: #f5faff;
+  font: 700 27px/1.2 "Trebuchet MS", sans-serif;
+  letter-spacing: -.9px;
+  margin: 0;
+  white-space: nowrap;
+  translate: none;
+  text-shadow: none;
+}
+#motion-title em { font: italic 1.14em/1 Georgia, serif; color: #7eead2; }
+.motion-wave { flex: 1; min-width: 0; height: 48px; margin-block: -5px; opacity: .8; }
+.motion-actions { gap: 9px; }
+.research-motion button {
+  justify-content: center;
+  gap: 7px;
+  padding: 0;
+  color: inherit;
+  border: none;
+  background: none;
+  line-height: 1.25;
+}
+.motion-actions button {
+  min-height: 34px;
+  min-width: 92px;
+  padding-inline: 13px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 20px;
+  border: 1px solid #adc4f44f;
+  background: #cde4ff0a;
+  transition: background 150ms, border-color 150ms;
+}
+.motion-actions button:hover { background: #cde4ff1a; border-color: #a0c4f8a1; }
+.motion-actions button:last-child { background: #e2f6f4; color: #132d3d; border-color: transparent; }
+.motion-actions button:last-child:hover { background: #99f4df; }
+.research-motion :is(button, a):focus-visible, .motion-bars:focus-within { outline: 2px solid #8cefdc; outline-offset: 3px; }
+.motion-track {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr) max(166px, 19%) 56px;
+  grid-template-areas: "art topic trace score" "art copy trace score";
+  align-items: center;
+  column-gap: 18px;
+  row-gap: 4px;
+  padding-block: 13px;
+  border-top: 1px solid #c8d9ff21;
+}
+.motion-art { grid-area: art; display: block; width: 100%; height: auto; }
+.motion-story { display: contents; }
+.motion-topic { grid-area: topic; flex-wrap: wrap; gap: 3px 11px; line-height: 1.35; align-self: end; }
+.motion-topic > span { color: #f2f6ff; font-size: 16px; font-weight: 700; letter-spacing: -.2px; }
+.motion-topic a { color: var(--signal); gap: 2px; font-size: 13px; font-weight: 600; }
+.motion-topic a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.motion-copy { grid-area: copy; align-self: start; font-size: 15px; color: #c0cee2; line-height: 1.5; text-wrap: pretty; }
+.motion-copy > span > span { position: relative; display: inline-block; vertical-align: top; }
+.research-motion[data-finished="true"] .motion-copy > span > span { cursor: crosshair; }
+.motion-mask { color: transparent; overflow: hidden; user-select: none; }
+.motion-mask::before {
+  position: absolute;
+  inset: 0;
+  content: attr(data-draft);
+  color: color-mix(in srgb, var(--signal) 54%, #465473);
+  opacity: .85;
+  font: 13px/1 var(--mono);
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+.motion-word {
+  color: var(--signal);
+  background: color-mix(in srgb, var(--signal) 12%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--signal) 10%, transparent);
+  border-radius: 3px;
+}
+.motion-trace { grid-area: trace; min-width: 0; color: var(--signal); }
+.motion-bars {
+  position: relative;
+  display: flex;
+  height: 30px;
+  align-items: flex-end;
+  gap: 3px;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 38%, transparent);
+}
+.motion-bars i { flex: 1; background: currentColor; opacity: .15; border-radius: 2px 2px 0 0; }
+.motion-bars .known { opacity: .53; }
+.motion-bars .selected { opacity: 1; box-shadow: 0 0 9px color-mix(in srgb, currentColor 38%, transparent); }
+.motion-bars input {
+  cursor: crosshair;
+  position: absolute;
+  inset: -5px 0;
+  width: 100%;
+  height: calc(100% + 10px);
+  opacity: 0;
+  margin: 0;
+}
+.motion-reading {
+  margin-top: 6px;
+  display: flex;
+  justify-content: space-between;
+  gap: 5px;
+  font: 12px/1.3 var(--mono);
+  white-space: nowrap;
+}
+.motion-reading span:first-child { overflow: hidden; text-overflow: ellipsis; }
+.motion-reading span:last-child { color: #b2c1dc; }
+.motion-reward {
+  grid-area: score;
+  justify-self: end;
+  display: grid;
+  gap: 4px;
+  text-align: right;
+  color: #a7b9d5;
+  font: 11px/1.2 var(--mono);
+}
+.motion-reward span:last-child { font-size: 17px; }
+.motion-reward.scored span:last-child { color: var(--signal); }
+.motion-foot {
+  gap: 8px 15px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding-block: 9px;
+  border-top: 1px solid #c8d9ff21;
+  color: #adbed8;
+  font: 12px/1.4 var(--mono);
+}
+.motion-foot > span { gap: 7px; }
+.motion-foot > span svg { color: #65dfbf; }
+.motion-hint { color: #94a9ca; }
+.motion-foot button { min-height: 28px; }
+.motion-foot button:is(:hover,[aria-expanded=true]) { color: #f1fcff; }
+.motion-foot i { width: 6px; height: 6px; border-radius: 50%; background: #6debd2; box-shadow: 0 0 9px #43eacf9c; }
+.motion-run { margin-left: 5px; padding-left: 12px; border-left: 1px solid #acc7ec50; }
+#motion-info { color: #c7d6ec; font-size: 14px; line-height: 1.55; padding: 0 0 16px; max-width: 92ch; }
+.motion-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@container (max-width: 760px) {
+  .motion-track { grid-template-columns: 68px minmax(0, 1fr) 151px 49px; column-gap: 12px; }
+  .motion-copy { font-size: 14px; }
+  .motion-reading { font-size: 11px; }
+  .motion-topic > span { font-size: 15px; }
+  .motion-head { gap: 10px; }
+  .motion-foot .motion-hint { display: none; }
+  #motion-title { font-size: 24px; }
+}
+@container (max-width: 600px) {
+  .motion-track {
+    grid-template-columns: 65px minmax(0, 1fr) auto;
+    grid-template-areas: "art topic score" "art copy copy" "art trace trace";
+    row-gap: 6px;
+  }
+  .motion-reading { font-size: 12px; margin: 0; }
+  .motion-reward { display: flex; align-items: baseline; gap: 6px; }
+  .motion-reward span:last-child { font-size: 14px; }
+  .motion-trace { display: grid; grid-template-columns: minmax(0, 1fr) 166px; align-items: center; gap: 12px; }
+  .motion-bars { height: 22px; gap: 2px; }
+  .motion-run { display: none; }
+  .motion-actions button { min-width: 86px; padding-inline: 10px; }
+}
+@container (max-width: 470px) {
+  .motion-head { display: grid; grid-template-columns: auto 1fr; gap: 12px; padding-block: 15px; }
+  #motion-title { grid-column: 1 / -1; font-size: 26px; }
+  .motion-wave { grid-column: 2; grid-row: 2; width: 100%; height: 38px; }
+  .motion-track { grid-template-columns: 55px 1fr 44px; grid-template-areas: "art topic score" "copy copy copy" "trace trace trace"; column-gap: 9px; }
+  .motion-topic { flex-direction: column; align-items: flex-start; align-self: center; }
+  .motion-reward { display: grid; gap: 3px; }
+  .motion-trace { grid-template-columns: minmax(0, 1fr) 151px; }
+  .motion-reading, .motion-foot { font-size: 11px; }
+  .motion-foot { gap: 1px 7px; }
+  .motion-actions { gap: 7px; }
+  .motion-inspection { font-size: 10.5px; }
+}
+@container (max-width: 334px) {
+  .motion-foot { flex-direction: column; justify-content: center; }
+}
+@container (max-width: 300px) {
+  .motion-trace { grid-template-columns: 1fr; gap: 4px; }
+  .motion-topic > span { font-size: 14px; }
+  .motion-wave { display: none; }
+}
