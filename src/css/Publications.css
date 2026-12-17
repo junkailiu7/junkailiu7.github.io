@@ -127,9 +127,9 @@
 .publications-list { display: flex; flex-direction: column; gap: 1rem; }
 .publication-card {
   --publication-card-padding-x: 1.05rem;
-  --publication-card-padding-y: .625rem;
-  --publication-card-gap: 1rem;
-  position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 35fr) minmax(0, 65fr);
+  --publication-card-padding-y: .5rem;
+  --publication-card-gap: .9375rem;
+  position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(184px, 33fr) minmax(0, 67fr);
   gap: var(--publication-card-gap); align-items: center; padding: var(--publication-card-padding-y) var(--publication-card-padding-x); border: 1px solid #e0e6ed; border-radius: 18px;
   background: #fff; box-shadow: 0 3px 14px #233b5f0a;
   transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
@@ -153,20 +153,20 @@
 .publication-image { width: 100%; aspect-ratio: 1.6; height: auto; display: block; background: #fbfcfd; object-fit: contain; }
 .publication-image-empty { background: #f8fafb; max-height: 165px; }
 .publication-content { position: relative; min-width: 0; align-self: stretch; display: flex; flex-direction: column; justify-content: center; }
-.publication-short-name, .publication-title { font-size: 1rem; line-height: 1.4; font-weight: 700; transition: color 160ms ease; }
-.publication-short-name { margin-bottom: .2rem; color: #52718a; }
-.publication-title { margin: 0 0 .3rem; color: var(--ink, #182235); text-wrap: pretty; }
+.publication-short-name, .publication-title { font-size: 1rem; line-height: 1.35; font-weight: 700; transition: color 160ms ease; }
+.publication-short-name { margin-bottom: .125rem; color: #52718a; }
+.publication-title { margin: 0 0 .25rem; color: var(--ink, #182235); text-wrap: pretty; }
 .publication-card:is(:hover, :focus-within) .publication-short-name { color: #087c65; }
 .publication-card:is(:hover, :focus-within) .publication-title { color: #2e60ae; }
 .publication-title a { color: inherit; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: color 160ms ease, text-decoration-color 160ms ease; }
 .publication-title a:is(:hover, :focus-visible) { color: #7543b4; text-decoration-color: #bda6db; }
 .publication-card .publication-short-name:hover { color: #7543b4; }
-.publication-authors { margin: 0; color: #536174; font-size: .9375rem; line-height: 1.5; }
+.publication-authors { margin: 0; color: #536174; font-size: .9375rem; line-height: 1.45; }
 .publication-authors strong { color: #1b425c; font-weight: 700; text-decoration: underline; text-decoration-color: #a8cfc4; text-underline-offset: 3px; transition: color 160ms ease, text-decoration-color 160ms ease; }
 .publication-authors strong:hover { color: #087c65; text-decoration-color: #087c65; }
-.publication-summary { margin: .3rem 0 0; color: #647084; font-size: .9375rem; line-height: 1.5; transition: color 160ms ease; }
+.publication-summary { margin: .25rem 0 0; color: #647084; font-size: .9375rem; line-height: 1.45; transition: color 160ms ease; }
 .publication-summary:hover { color: #344f72; }
-.publication-links { display: flex; align-items: center; flex-wrap: wrap; gap: 1.1rem; margin-top: .3rem; }
+.publication-links { display: flex; align-items: center; flex-wrap: wrap; gap: 1.1rem; margin-top: .25rem; }
 .publication-links a { display: inline-flex; align-items: center; gap: .4rem; min-height: 28px; color: #2a62bb; font-size: .9375rem; font-weight: 600; line-height: 1.4; text-decoration: none; }
 .publication-links a:hover { color: #7645be; text-decoration: underline; text-underline-offset: 4px; }
 .publication-links svg { width: 20px; height: 20px; flex-shrink: 0; }
@@ -182,7 +182,7 @@
   .publication-card { --publication-card-padding-x: 1rem; }
 }
 @media (max-width: 650px) {
-  .publication-card { --publication-card-gap: .65rem; grid-template-columns: minmax(0, 1fr); }
+  .publication-card { --publication-card-gap: .5rem; grid-template-columns: minmax(0, 1fr); }
   .publication-content::before { top: calc(-.5 * var(--publication-card-gap)); right: 0; border-radius: 999px; }
   .publication-media { width: 100%; }
   .publication-image { width: 100%; max-height: 220px; aspect-ratio: 2.35; }

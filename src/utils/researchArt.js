@@ -30,11 +30,11 @@ function cine(ctx, phase, color) {
     ctx.translate(i * gap, -i * gap * .82);
     ctx.beginPath();
     ctx.roundRect(0, 0, 60, 38, 4);
-    ctx.fillStyle = '#0d182d';
+    ctx.fillStyle = '#fff';
     ctx.fill();
     const wash = ctx.createLinearGradient(0, 38, 45, 0);
-    wash.addColorStop(0, '#102339');
-    wash.addColorStop(1, color + '36');
+    wash.addColorStop(0, '#f5fffc');
+    wash.addColorStop(1, '#b5f0e2');
     ctx.fillStyle = wash;
     ctx.fill();
     ctx.strokeStyle = color + ['db', '95', '55'][i];
@@ -53,7 +53,7 @@ function cine(ctx, phase, color) {
   const y = b + (x - a) * (wave[i][1] - b) / (wave[i][0] - a);
   trace(ctx, wave, color, 1.7);
   glow(ctx, x, y, 12, color);
-  ctx.fillStyle = 'white';
+  ctx.fillStyle = '#005449';
   ctx.beginPath();
   ctx.arc(x, y, 1.9, 0, tau);
   ctx.fill();
@@ -68,7 +68,7 @@ const particles = Array.from({ length: 900 }, (_, i) => {
 });
 
 function diffusion(ctx, phase, color) {
-  glow(ctx, 62, 36, 33, color);
+  glow(ctx, 62, 36, 33, '#72b6ff');
   ctx.translate(62, 36);
   ctx.rotate(-.54);
   ctx.fillStyle = color;
@@ -103,7 +103,7 @@ function tokens(ctx, phase, color) {
     ctx.stroke();
     if (visibility > 0) {
       ctx.globalAlpha = visibility;
-      ctx.fillStyle = '#f5edff';
+      ctx.fillStyle = '#5c24b5';
       ctx.fill();
       glow(ctx, x + 5, y + 4, 12, color);
       ctx.globalAlpha = 1;
@@ -130,10 +130,10 @@ function volume(ctx, phase, color) {
     const corner = (x,y,z) => project([offset + 1.8*x, 2.2 - offset + 1.8*y, 1 + 1.8*z]);
     const top = [corner(0,0,0), corner(1,0,0), corner(1,1,0), corner(0,1,0)];
     const bottom = [corner(0,0,1), corner(1,0,1), corner(1,1,1), corner(0,1,1)];
-    glow(ctx, ...project([offset + .9, 3.1 - offset, 2]), 27, color);
-    trace(ctx, top, color, 1, color + 'de');
-    trace(ctx, [top[1], top[2], bottom[2], bottom[1]], color, 1, color + '55');
-    trace(ctx, [top[2], top[3], bottom[3], bottom[2]], color, 1, color + '8e');
+    glow(ctx, ...project([offset + .9, 3.1 - offset, 2]), 27, '#ffb03b');
+    trace(ctx, top, color, 1, '#ffdb92');
+    trace(ctx, [top[1], top[2], bottom[2], bottom[1]], color, 1, '#df8630');
+    trace(ctx, [top[2], top[3], bottom[3], bottom[2]], color, 1, '#ffb455');
   }
 }
 

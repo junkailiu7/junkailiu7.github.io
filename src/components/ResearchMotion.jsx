@@ -12,11 +12,11 @@ function Wave({ progress }) {
   return <svg className="motion-wave" viewBox="0 0 320 68" preserveAspectRatio="none" aria-hidden="true">
     <defs>
       <linearGradient id="motion-spectrum">
-        <stop stopColor="#54e7d1" stopOpacity="0" />
-        <stop offset=".22" stopColor="#54e7d1" />
-        <stop offset=".5" stopColor="#77b5ff" />
-        <stop offset=".77" stopColor="#bf9aff" />
-        <stop offset="1" stopColor="#ffcb94" stopOpacity="0" />
+        <stop stopColor="#00a785" stopOpacity="0" />
+        <stop offset=".22" stopColor="#0b9c81" />
+        <stop offset=".5" stopColor="#3775d0" />
+        <stop offset=".77" stopColor="#8452d4" />
+        <stop offset="1" stopColor="#c97425" stopOpacity="0" />
       </linearGradient>
     </defs>
     <g fill="none" stroke="url(#motion-spectrum)" strokeWidth=".95">

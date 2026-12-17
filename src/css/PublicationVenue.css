@@ -5,12 +5,12 @@
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 8px;
-  min-height: 38px;
-  padding: 6px 10px;
+  min-height: 36px;
+  padding: 5px 10px;
   color: var(--venue-ink);
   background: linear-gradient(110deg, #fff, color-mix(in srgb, var(--venue-tint) 12%, white));
   border-bottom: 1px solid color-mix(in srgb, var(--venue-tint) 18%, white);
-  font-size: .9375rem;
+  font-size: 1rem;
   font-weight: 700;
   line-height: 1.25;
 }
@@ -36,14 +36,22 @@
 [data-brand="elsevier"] .venue-mark svg { color: #c25816; width: 24px; height: 24px; }
 .venue-name { overflow-wrap: anywhere; text-wrap: pretty; }
 .venue-year {
-  padding: 3px 8px;
+  padding: 2px 7px;
   border-radius: 6px;
   background: color-mix(in srgb, var(--venue-tint) 14%, transparent);
-  font-size: .75rem;
+  font-size: .84375rem;
   font-variant-numeric: tabular-nums;
   letter-spacing: .04em;
 }
-@container (max-width: 260px) {
-  .venue-tag { padding: 5px 7px; gap: 6px; font-size: .84375rem; min-height: 34px; }
+@container (max-width: 300px) {
+  .venue-tag { padding-inline: 7px; gap: 6px; }
   .venue-year { padding-inline: 5px; letter-spacing: normal; }
+}
+@container (max-width: 260px) {
+  .venue-tag { padding-block: 4px; font-size: .90625rem; min-height: 34px; }
+  .venue-year { font-size: .8125rem; }
+}
+@container (max-width: 196px) {
+  .venue-tag { padding-inline: 5px; gap: 4px; }
+  .venue-year { padding-inline: 4px; }
 }

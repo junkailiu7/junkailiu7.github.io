@@ -1,7 +1,7 @@
 // Each alternative describes a real project. Only the decoding traces are simulated.
 const tracks = [
   {
-    name: 'Video generation', color: '#61e6c9',
+    name: 'Video generation', color: '#057464',
     lines: [
       ['cardiofad', 'heart', 'For my PhD, I built a model that generates a video of a beating heart from a single image.'],
       ['cardiofad', 'keyframes', 'I use keyframes to capture the moments when the heart changes shape most.'],
@@ -9,7 +9,7 @@ const tracks = [
     ],
   },
   {
-    name: 'Diffusion models', color: '#83beff',
+    name: 'Diffusion models', color: '#265db9',
     lines: [
       ['copedit', 'diffusion', 'I trained a diffusion transformer to fill in missing MRI slices and even entire modalities.'],
       ['copedit', 'scan', 'I tell the model how much of a scan is missing before it starts denoising.'],
@@ -17,7 +17,7 @@ const tracks = [
     ],
   },
   {
-    name: 'Autoregressive models', color: '#c3adff',
+    name: 'Autoregressive models', color: '#7543b8',
     lines: [
       ['streamrefine', 'refining', 'I teach a model when to stop refining a 3D image by letting it try a few extra steps.'],
       ['spira', 'source', 'I study when to trust the source scan and when to rely on previously generated tokens.'],
@@ -25,7 +25,7 @@ const tracks = [
     ],
   },
   {
-    name: '3D representations', color: '#ffc480',
+    name: '3D representations', color: '#9e510d',
     lines: [
       ['volumeprobe', 'regions', 'I study which regions of a 3D scan teach a model the most about anatomy.'],
       ['meduet', 'anatomy', 'I separate anatomy from image appearance so one model can generate and analyze 3D scans.'],

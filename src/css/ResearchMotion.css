@@ -1,35 +1,20 @@
 .research-motion {
   --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-  position: relative;
-  isolation: isolate;
   container-type: inline-size;
   margin-top: 24px;
   scroll-margin-top: 92px;
   padding-inline: clamp(15px, 2vw, 24px);
-  border: 1px solid #213352;
+  border: 1px solid #dce5f1;
   border-radius: 20px;
-  background:
-    radial-gradient(ellipse at 4% 0, #18445180, transparent 50%),
-    radial-gradient(ellipse at 96% 82%, #332c6357, transparent 55%),
-    linear-gradient(115deg, #0b1929, #111d36 68%, #10192d);
-  color: #e7efff;
-  box-shadow: 0 10px 28px #18376417, inset 0 1px #ffffff12;
-  color-scheme: dark;
-}
-.research-motion::before {
-  position: absolute;
-  content: "";
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  background: radial-gradient(#96d6ff30 .8px, transparent 1px) 0 0 / 13px 13px;
-  mask-image: linear-gradient(100deg, #0009, transparent 32%, transparent 59%, #0005);
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 6px 22px #233b5f0a;
 }
 .motion-head, .motion-actions, .motion-foot, .motion-foot > span, .motion-topic,
 .motion-topic a, .research-motion button { display: flex; align-items: center; }
 .motion-head { gap: 18px; padding-block: 17px; justify-content: space-between; }
 #motion-title {
-  color: #f5faff;
+  color: var(--ink);
   font: 700 27px/1.2 "Trebuchet MS", sans-serif;
   letter-spacing: -.9px;
   margin: 0;
@@ -37,7 +22,7 @@
   translate: none;
   text-shadow: none;
 }
-#motion-title em { font: italic 1.14em/1 Georgia, serif; color: #7eead2; }
+#motion-title em { font: italic 1.14em/1 Georgia, serif; color: #087c70; }
 .motion-wave { flex: 1; min-width: 0; height: 48px; margin-block: -5px; opacity: .8; }
 .motion-actions { gap: 9px; }
 .research-motion button {
@@ -56,14 +41,15 @@
   font-size: 13px;
   font-weight: 600;
   border-radius: 20px;
-  border: 1px solid #adc4f44f;
-  background: #cde4ff0a;
+  border: 1px solid #d2dfee;
+  background: #fff;
+  color: #334c70;
   transition: background 150ms, border-color 150ms;
 }
-.motion-actions button:hover { background: #cde4ff1a; border-color: #a0c4f8a1; }
-.motion-actions button:last-child { background: #e2f6f4; color: #132d3d; border-color: transparent; }
-.motion-actions button:last-child:hover { background: #99f4df; }
-.research-motion :is(button, a):focus-visible, .motion-bars:focus-within { outline: 2px solid #8cefdc; outline-offset: 3px; }
+.motion-actions button:hover { background: #f1f6fe; border-color: #95b1d9; }
+.motion-actions button:last-child { background: linear-gradient(110deg, #087965, #2667ac); color: white; border-color: transparent; }
+.motion-actions button:last-child:hover { background: linear-gradient(110deg, #056551, #215694); }
+.research-motion :is(button, a):focus-visible, .motion-bars:focus-within { outline: 2px solid #3169c4; outline-offset: 3px; }
 .motion-track {
   display: grid;
   grid-template-columns: 88px minmax(0, 1fr) max(166px, 19%) 56px;
@@ -72,15 +58,15 @@
   column-gap: 18px;
   row-gap: 4px;
   padding-block: 13px;
-  border-top: 1px solid #c8d9ff21;
+  border-top: 1px solid var(--line);
 }
 .motion-art { grid-area: art; display: block; width: 100%; height: auto; }
 .motion-story { display: contents; }
 .motion-topic { grid-area: topic; flex-wrap: wrap; gap: 3px 11px; line-height: 1.35; align-self: end; }
-.motion-topic > span { color: #f2f6ff; font-size: 16px; font-weight: 700; letter-spacing: -.2px; }
+.motion-topic > span { font-size: 16px; font-weight: 700; letter-spacing: -.2px; }
 .motion-topic a { color: var(--signal); gap: 2px; font-size: 13px; font-weight: 600; }
 .motion-topic a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.motion-copy { grid-area: copy; align-self: start; font-size: 15px; color: #c0cee2; line-height: 1.5; text-wrap: pretty; }
+.motion-copy { grid-area: copy; align-self: start; font-size: 15px; color: #4a566b; line-height: 1.5; text-wrap: pretty; }
 .motion-copy > span > span { position: relative; display: inline-block; vertical-align: top; }
 .research-motion[data-finished="true"] .motion-copy > span > span { cursor: crosshair; }
 .motion-mask { color: transparent; overflow: hidden; user-select: none; }
@@ -88,8 +74,8 @@
   position: absolute;
   inset: 0;
   content: attr(data-draft);
-  color: color-mix(in srgb, var(--signal) 54%, #465473);
-  opacity: .85;
+  color: color-mix(in srgb, var(--signal) 57%, #899bbb);
+  opacity: .78;
   font: 13px/1 var(--mono);
   display: flex;
   align-items: center;
@@ -97,8 +83,8 @@
 }
 .motion-word {
   color: var(--signal);
-  background: color-mix(in srgb, var(--signal) 12%, transparent);
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--signal) 10%, transparent);
+  background: color-mix(in srgb, var(--signal) 9%, white);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--signal) 16%, white);
   border-radius: 3px;
 }
 .motion-trace { grid-area: trace; min-width: 0; color: var(--signal); }
@@ -112,7 +98,7 @@
 }
 .motion-bars i { flex: 1; background: currentColor; opacity: .15; border-radius: 2px 2px 0 0; }
 .motion-bars .known { opacity: .53; }
-.motion-bars .selected { opacity: 1; box-shadow: 0 0 9px color-mix(in srgb, currentColor 38%, transparent); }
+.motion-bars .selected { opacity: 1; box-shadow: 0 0 7px color-mix(in srgb, currentColor 20%, transparent); }
 .motion-bars input {
   cursor: crosshair;
   position: absolute;
@@ -131,14 +117,14 @@
   white-space: nowrap;
 }
 .motion-reading span:first-child { overflow: hidden; text-overflow: ellipsis; }
-.motion-reading span:last-child { color: #b2c1dc; }
+.motion-reading span:last-child { color: #586980; }
 .motion-reward {
   grid-area: score;
   justify-self: end;
   display: grid;
   gap: 4px;
   text-align: right;
-  color: #a7b9d5;
+  color: #5b6a82;
   font: 11px/1.2 var(--mono);
 }
 .motion-reward span:last-child { font-size: 17px; }
@@ -148,18 +134,18 @@
   flex-wrap: wrap;
   justify-content: space-between;
   padding-block: 9px;
-  border-top: 1px solid #c8d9ff21;
-  color: #adbed8;
+  border-top: 1px solid var(--line);
+  color: #546782;
   font: 12px/1.4 var(--mono);
 }
 .motion-foot > span { gap: 7px; }
-.motion-foot > span svg { color: #65dfbf; }
-.motion-hint { color: #94a9ca; }
+.motion-foot > span svg { color: #087966; }
+.motion-hint { color: #63728a; }
 .motion-foot button { min-height: 28px; }
-.motion-foot button:is(:hover,[aria-expanded=true]) { color: #f1fcff; }
-.motion-foot i { width: 6px; height: 6px; border-radius: 50%; background: #6debd2; box-shadow: 0 0 9px #43eacf9c; }
-.motion-run { margin-left: 5px; padding-left: 12px; border-left: 1px solid #acc7ec50; }
-#motion-info { color: #c7d6ec; font-size: 14px; line-height: 1.55; padding: 0 0 16px; max-width: 92ch; }
+.motion-foot button:is(:hover,[aria-expanded=true]) { color: #2157ab; }
+.motion-foot i { width: 6px; height: 6px; border-radius: 50%; background: #079d81; box-shadow: 0 0 0 3px #079d8117; }
+.motion-run { margin-left: 5px; padding-left: 12px; border-left: 1px solid #d2ddea; }
+#motion-info { color: #4a566b; font-size: 14px; line-height: 1.55; padding: 0 0 16px; max-width: 92ch; }
 .motion-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @container (max-width: 760px) {
   .motion-track { grid-template-columns: 68px minmax(0, 1fr) 151px 49px; column-gap: 12px; }
