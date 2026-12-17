@@ -47,8 +47,13 @@
   transition: background 150ms, border-color 150ms;
 }
 .motion-actions button:hover { background: #f1f6fe; border-color: #95b1d9; }
-.motion-actions button:last-child { background: linear-gradient(110deg, #048575, #2273df); color: white; border-color: transparent; }
-.motion-actions button:last-child:hover { background: linear-gradient(110deg, #037564, #1964c8); }
+.motion-actions button:last-child {
+  --tint: rgb(255 255 255 / 18%);
+  background: linear-gradient(var(--tint), var(--tint)), linear-gradient(110deg, #4cbaa6, #5885ed, #8b61e8);
+  color: #101d39;
+  border-color: transparent;
+}
+.motion-actions button:last-child:hover { --tint: rgb(255 255 255 / 10%); }
 .research-motion :is(button, a):focus-visible, .motion-bars:focus-within { outline: 2px solid #3169c4; outline-offset: 3px; }
 .motion-track {
   display: grid;
