@@ -56,6 +56,7 @@
     "codeUrl": "https://github.com/JK-Liu7/CardioFAD",
     "projectUrl": "https://cardiofad.github.io/",
     "area": "Medical Imaging",
+    "medicalFirst": true,
     "slides": [
       {
         "asset": "assets/publication-slides/CardioFAD_Teaser.webp",
@@ -65,6 +66,63 @@
       {
         "asset": "assets/publication-slides/CardioFAD_Framework.webp",
         "alt": "CardioFAD: framework",
+        "label": "Framework"
+      }
+    ]
+  },
+  {
+    "id": "streamrefine",
+    "name": "StreamRefine",
+    "image": null,
+    "title": "StreamRefine: Learning When to Stop by Occasionally Continuing in Medical Image Translation",
+    "authors": [
+      {
+        "text": "Junkai Liu",
+        "strong": true
+      },
+      {
+        "text": ", "
+      },
+      {
+        "text": "Xiyuan Wang"
+      },
+      {
+        "text": ", "
+      },
+      {
+        "text": "Anghong Du"
+      },
+      {
+        "text": ", "
+      },
+      {
+        "text": "Le Zhang"
+      }
+    ],
+    "venue": "ICLR 2027",
+    "venueType": "conference",
+    "year": 2027,
+    "group": "Generative Models",
+    "contribution": "lead",
+    "highlight": true,
+    "tags": [
+      "Image Generation",
+      "Video Generation",
+      "Autoregressive Models"
+    ],
+    "citation": "Junkai Liu, Xiyuan Wang, Anghong Du, Le Zhang. StreamRefine: Learning When to Stop by Occasionally Continuing in Medical Image Translation. ICLR 2027.",
+    "tldr": "Learns when to stop refining a 3D image by occasionally continuing past a proposed stop during training.",
+    "projectUrl": "https://streamrefine.github.io/",
+    "area": "Medical Imaging",
+    "slides": [
+      {
+        "asset": "assets/publication-slides/StreamRefine_Teaser.webp",
+        "alt": "StreamRefine occasionally continues past a proposed stop to learn whether later steps improve the translated image.",
+        "label": "Teaser"
+      },
+      {
+        "asset": "assets/publication-slides/StreamRefine_Framework.webp",
+        "alt": "StreamRefine uses a 3D Causal DiT to refine images and Continue-to-Check training to predict the benefit of another step.",
         "label": "Framework"
       }
     ]

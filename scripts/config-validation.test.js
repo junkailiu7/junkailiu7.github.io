@@ -23,6 +23,14 @@ test("duplicate publication IDs are rejected", () => {
   const errors = validateConfigs(config).join("\n");
   assert.match(errors, /duplicate ID/);
 });
+test("a publication can link to just its project, but needs a paper or project URL", () => {
+  const config = loadConfigs();
+  const paper = config["publications.json"][0];
+  delete paper.link;
+  assert.deepEqual(validateConfigs(config), []);
+  delete paper.projectUrl;
+  assert.match(validateConfigs(config).join("\n"), /publications.json\/0.*projectUrl/);
+});
 test("missing publication assets are rejected", () => {
   const config = loadConfigs();
   config["publications.json"][0].slides[0].asset = "assets/missing-publication.webp";

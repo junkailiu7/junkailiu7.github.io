@@ -8,7 +8,7 @@
     "details": [
       {
         "label": "Conditional generation",
-        "text": "Diffusion and autoregressive models for image and video synthesis from sparse observations: CardioFAD, CoPeDiT, and SPIRA."
+        "text": "CardioFAD and CoPeDiT use diffusion models to generate videos and images from sparse observations. StreamRefine and SPIRA use autoregressive models for 3D image translation."
       },
       {
         "label": "3D representation learning",

@@ -104,14 +104,14 @@ export default function Publications() {
         </div>
         <div className="publication-content">
           {paper.name && <div className="publication-short-name">{paper.name}</div>}
-          <h3 className="publication-title"><a href={paper.link} target="_blank" rel="noreferrer">{paper.title}</a></h3>
+          <h3 className="publication-title"><a href={paper.link || paper.projectUrl} target="_blank" rel="noreferrer">{paper.title}</a></h3>
           <p className="publication-authors">{paper.authors.map((author, index) => author.strong
             ? <strong key={index}>{author.text}</strong> : <Fragment key={index}>{author.text}</Fragment>)}</p>
           {paper.tldr && <p className="publication-summary">{paper.tldr}</p>}
           <div className="publication-links">
-            <a className="paper-resource" href={paper.link} target="_blank" rel="noreferrer" aria-label={`Paper: ${paper.name || paper.title}`}>
+            {paper.link && <a className="paper-resource" href={paper.link} target="_blank" rel="noreferrer" aria-label={`Paper: ${paper.name || paper.title}`}>
               {paper.link.includes("arxiv.org") ? <SiArxiv aria-hidden="true" /> : <FileText aria-hidden="true" />}<span className="resource-label">Paper</span>
-            </a>
+            </a>}
             {paper.projectUrl && <a className="project-resource" href={paper.projectUrl} target="_blank" rel="noreferrer" aria-label={`Project: ${paper.name || paper.title}`}><img className="project-page-icon" src={projectPageIcon} alt="" aria-hidden="true" /><span className="resource-label">Project</span></a>}
             {paper.codeUrl && <a className="code-resource" href={paper.codeUrl} target="_blank" rel="noreferrer" aria-label={`Code: ${paper.name || paper.title}`}><FaGithub aria-hidden="true" /><span className="resource-label">Code</span></a>}
           </div>

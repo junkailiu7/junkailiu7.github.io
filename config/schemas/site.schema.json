@@ -252,8 +252,11 @@
           "authors",
           "venue",
           "tags",
-          "link",
           "citation"
+        ],
+        "anyOf": [
+          { "required": ["link"] },
+          { "required": ["projectUrl"] }
         ],
         "properties": {
           "id": {
@@ -362,6 +365,10 @@
           },
           "codeUrl": {
             "$ref": "#/$defs/link"
+          },
+          "medicalFirst": {
+            "type": "boolean",
+            "description": "Pin to the top of the newest-first Medical Imaging view."
           },
           "medicalLast": {
             "type": "boolean",

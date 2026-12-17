@@ -7,6 +7,9 @@ import '../css/ResearchInterests.css';
 
 const illustrations = { image: ImageStack, video: VideoFrames, representation: FeatureCube };
 const papersById = Object.fromEntries(publications.filter(paper => paper.group !== 'Bioinformatics').map(paper => [paper.id, paper]));
+const projectCount = new Set(researchStages.flatMap(stage =>
+  stage.topics.flatMap(topic => topic.papers)
+).filter(id => papersById[id])).size;
 
 export default function ResearchInterests() {
   const [hoveredPaper, setHoveredPaper] = useState(null);
@@ -48,7 +51,7 @@ export default function ResearchInterests() {
       <div className={`research-insight${active ? ' has-paper' : ''}`} aria-live="polite" aria-atomic="true">
         {active ? <BookOpenText size={17} aria-hidden="true" /> : <Network size={17} aria-hidden="true" />}
         <p className="research-intro" aria-hidden={Boolean(active)}>
-          <strong>Six connected projects</strong>
+          <strong>{projectCount} connected projects</strong>
           <span>Generative modeling and 3D representation learning. Select a paper to explore its project or publication.</span>
         </p>
         {active && <p><strong>{active.name}</strong><span>{active.tldr || active.title}</span></p>}

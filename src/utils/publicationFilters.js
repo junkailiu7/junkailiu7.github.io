@@ -29,6 +29,10 @@ export function filterPublications(papers, filters = defaultFilters) {
       && (filters.area === "all" || paper.area === filters.area);
   }).sort((a, b) => {
     if (filters.area === "Medical Imaging") {
+      if (filters.sort === "newest") {
+        const pinned = Number(b.medicalFirst === true) - Number(a.medicalFirst === true);
+        if (pinned) return pinned;
+      }
       const placement = Number(a.medicalLast === true) - Number(b.medicalLast === true);
       if (placement) return placement;
     }
