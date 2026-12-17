@@ -12,8 +12,8 @@ const papers = [
 
 const configuredPublications = JSON.parse(readFileSync(new URL("../config/publications.json", import.meta.url), "utf8"));
 const medicalTail = ["pa-bfe", "layersreg"];
-const lead2026 = ["cardiofad", "copedit", "spira", "volumeprobe", "meduet"];
-const medicalIds = ["cardiofad", "streamrefine", "copedit", "spira", "volumeprobe", "meduet", "sagcnet", ...medicalTail];
+const lead2026 = ["cardiofad", "copedit", "volumeprobe", "spira", "meduet"];
+const medicalIds = ["cardiofad", "streamrefine", "copedit", "volumeprobe", "spira", "meduet", "sagcnet", ...medicalTail];
 const otherIds = ["drugxas", "drmahgc", "attentionmgt-dta", "amdgt"];
 
 test("the default medical list starts with CardioFAD and StreamRefine and ends with PA-BFE and LayersReg", () => {

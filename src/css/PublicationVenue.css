@@ -1,0 +1,49 @@
+.venue-tag {
+  --venue-ink: #335992;
+  --venue-tint: #5c85d9;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 6px 10px;
+  color: var(--venue-ink);
+  background: linear-gradient(110deg, #fff, color-mix(in srgb, var(--venue-tint) 12%, white));
+  border-bottom: 1px solid color-mix(in srgb, var(--venue-tint) 18%, white);
+  font-size: .9375rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.venue-tag[data-brand="neurips"] { --venue-ink: #65418e; --venue-tint: #9a69d8; }
+.venue-tag[data-brand="iclr"] { --venue-ink: #136759; --venue-tint: #2bbb91; }
+.venue-tag[data-brand="tmlr"] { --venue-ink: #263e87; --venue-tint: #607be2; }
+.venue-tag[data-brand="miccai"] { --venue-ink: #264e98; --venue-tint: #508ce8; }
+.venue-tag[data-brand="arxiv"] { --venue-ink: #a13343; --venue-tint: #e47179; }
+.venue-tag[data-brand="ieee"] { --venue-ink: #00628a; --venue-tint: #249bcb; }
+.venue-tag[data-brand="elsevier"] { --venue-ink: #8e431d; --venue-tint: #e5914b; }
+.venue-mark { display: grid; place-items: center; width: 24px; height: 24px; }
+.venue-mark svg { width: 21px; height: 21px; }
+.venue-mark img { display: block; width: 100%; height: 100%; object-fit: contain; }
+/* Show only the symbol when the full wordmark would repeat the venue name. */
+[data-brand="iclr"] .venue-mark { width: 28px; }
+[data-brand="iclr"] img, [data-brand="neurips"] img { object-fit: cover; object-position: left center; }
+[data-brand="neurips"] img {
+  clip-path: polygon(0 0, 100% 0, 100% 34%, 46% 34%, 46% 68%, 100% 68%, 100% 100%, 0 100%);
+}
+[data-brand="tmlr"] .venue-mark { width: 31px; }
+[data-brand="tmlr"] img { height: auto; border-radius: 3px; }
+[data-brand="miccai"] .venue-mark { width: 38px; }
+[data-brand="elsevier"] .venue-mark svg { color: #c25816; width: 24px; height: 24px; }
+.venue-name { overflow-wrap: anywhere; text-wrap: pretty; }
+.venue-year {
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--venue-tint) 14%, transparent);
+  font-size: .75rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .04em;
+}
+@container (max-width: 260px) {
+  .venue-tag { padding: 5px 7px; gap: 6px; font-size: .84375rem; min-height: 34px; }
+  .venue-year { padding-inline: 5px; letter-spacing: normal; }
+}

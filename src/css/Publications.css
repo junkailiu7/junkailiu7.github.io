@@ -141,36 +141,18 @@
 }
 .publication-card:hover, .publication-card:focus-within { transform: translateY(-3px); border-color: #b8cbdc; box-shadow: 0 12px 28px #25446b21, 0 3px 8px #25446b0a; }
 .publication-card:is(:hover, :focus-within) .publication-content::before { opacity: 1; transform: scaleX(1); }
-.publication-media { min-width: 0; align-self: center; }
-.publication-image { width: 100%; aspect-ratio: 1.6; height: auto; display: block; border: 1px solid #e5eaf0; border-radius: 11px; background: #fbfcfd; object-fit: contain; }
+.publication-media {
+  min-width: 0;
+  align-self: center;
+  container-type: inline-size;
+  overflow: hidden;
+  border: 1px solid #e0e6f0;
+  border-radius: 12px;
+  background: #fff;
+}
+.publication-image { width: 100%; aspect-ratio: 1.6; height: auto; display: block; background: #fbfcfd; object-fit: contain; }
 .publication-image-empty { background: #f8fafb; max-height: 165px; }
 .publication-content { position: relative; min-width: 0; align-self: stretch; display: flex; flex-direction: column; justify-content: center; }
-.publication-venue { display: flex; container-type: inline-size; margin-bottom: 4px; }
-.venue-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  max-width: 100%;
-  min-height: 26px;
-  padding: 4px 12px 4px 9px;
-  border-radius: 8px 14px 14px 8px;
-  background: linear-gradient(110deg, #2f73ce, #8060ce);
-  color: #fff;
-  font-size: .875rem;
-  font-weight: 700;
-  line-height: 1.28;
-  text-wrap: balance;
-  overflow-wrap: anywhere;
-  box-shadow: 0 2px 5px #304b7526, inset 0 1px 0 #ffffff30;
-}
-.venue-tag svg { flex-shrink: 0; }
-.venue-tag > span { padding-left: 8px; border-left: 1px solid #ffffff59; }
-.venue-tag.conference { background: linear-gradient(110deg, #1c8276, #237ba9 52%, #4f70ca); }
-.venue-tag.preprint { background: linear-gradient(110deg, #6968ce, #9f58aa); }
-@container (max-width: 255px) {
-  .venue-tag { font-size: .8125rem; gap: 6px; padding-inline: 8px 10px; }
-  .venue-tag > span { padding-left: 6px; }
-}
 .publication-short-name, .publication-title { font-size: 1rem; line-height: 1.4; font-weight: 700; transition: color 160ms ease; }
 .publication-short-name { margin-bottom: .2rem; color: #52718a; }
 .publication-title { margin: 0 0 .3rem; color: var(--ink, #182235); text-wrap: pretty; }

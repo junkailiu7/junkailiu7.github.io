@@ -1,11 +1,12 @@
 import { Fragment, useState } from "react";
 import {
-  ArrowDownWideNarrow, ArrowUpNarrowWide, BookOpen, CalendarDays, Files, FileText, Layers,
-  LibraryBig, Medal, Presentation, RotateCcw, Star, Tags, UsersRound,
+  ArrowDownWideNarrow, ArrowUpNarrowWide, CalendarDays, Files, FileText, Layers,
+  LibraryBig, Medal, RotateCcw, Star, Tags, UsersRound,
 } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import { SiArxiv } from "react-icons/si";
 import PublicationSlideshow from "./PublicationSlideshow";
+import PublicationVenue from "./PublicationVenue";
 import projectPageIcon from "../assets/logos/project-page.svg";
 import "../css/Publications.css";
 import { publications } from "../siteConfig";
@@ -36,18 +37,6 @@ function FilterRow(props) {
 function FilterButton({ selected, onClick, children }) {
   return <button type="button" className={`publication-filter-chip${selected ? " is-selected" : ""}`}
     aria-pressed={selected} onClick={onClick}>{children}</button>;
-}
-
-const venueIcons = { conference: Presentation, journal: BookOpen, preprint: FileText };
-
-function VenueTag({ type = "journal", children }) {
-  const Icon = venueIcons[type] || BookOpen;
-  return <div className="publication-venue">
-    <span className={`venue-tag ${type}`}>
-      <Icon size={15} aria-hidden="true" />
-      <span>{children}</span>
-    </span>
-  </div>;
 }
 
 export default function Publications() {
@@ -99,7 +88,7 @@ export default function Publications() {
     <div className="publications-list">
       {visiblePapers.map(paper => <article className="publication-card" id={paper.id} key={paper.id}>
         <div className="publication-media">
-          <VenueTag type={paper.venueType}>{paper.venue}</VenueTag>
+          <PublicationVenue venue={paper.venue} type={paper.venueType} year={paper.year} />
           <PublicationSlideshow slides={paper.slides} image={paper.image} name={paper.name || paper.title} />
         </div>
         <div className="publication-content">

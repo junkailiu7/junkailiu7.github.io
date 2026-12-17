@@ -283,6 +283,56 @@
     ]
   },
   {
+    "id": "volumeprobe",
+    "name": "VolumeProbe",
+    "image": null,
+    "title": "Where to Look Matters: Rethinking Sub-Volume Sampling in 3D Medical Self-supervised Learning",
+    "authors": [
+      {
+        "text": "Junkai Liu",
+        "strong": true
+      },
+      {
+        "text": ", "
+      },
+      {
+        "text": "Le Zhang"
+      }
+    ],
+    "venue": "NeurIPS 2026",
+    "venueType": "conference",
+    "year": 2026,
+    "group": "Representation Learning",
+    "contribution": "lead",
+    "highlight": true,
+    "tags": [
+      "Self-supervised Learning"
+    ],
+    "link": "https://arxiv.org/abs/2610.13915",
+    "citation": "Junkai Liu, Le Zhang. Where to Look Matters: Rethinking Sub-Volume Sampling in 3D Medical Self-supervised Learning. NeurIPS 2026.",
+    "tldr": "Learns transferable 3D representations by preselecting informative, diverse crops without changing the backbone.",
+    "codeUrl": "https://github.com/JK-Liu7/VolumeProbe",
+    "projectUrl": "https://volumeprobe.github.io/",
+    "area": "Medical Imaging",
+    "slides": [
+      {
+        "asset": "assets/publication-slides/VolumeProbe_Teaser.webp",
+        "alt": "VolumeProbe: overview",
+        "label": "Overview"
+      },
+      {
+        "asset": "assets/publication-slides/VolumeProbe_Motivation.webp",
+        "alt": "VolumeProbe: motivation",
+        "label": "Motivation"
+      },
+      {
+        "asset": "assets/publication-slides/VolumeProbe_Framework.webp",
+        "alt": "VolumeProbe: framework",
+        "label": "Framework"
+      }
+    ]
+  },
+  {
     "id": "spira",
     "name": "SPIRA",
     "image": null,
@@ -341,56 +391,6 @@
       {
         "asset": "assets/publication-slides/SPIRA_Framework.webp",
         "alt": "SPIRA: framework",
-        "label": "Framework"
-      }
-    ]
-  },
-  {
-    "id": "volumeprobe",
-    "name": "VolumeProbe",
-    "image": null,
-    "title": "Where to Look Matters: Rethinking Sub-Volume Sampling in 3D Medical Self-supervised Learning",
-    "authors": [
-      {
-        "text": "Junkai Liu",
-        "strong": true
-      },
-      {
-        "text": ", "
-      },
-      {
-        "text": "Le Zhang"
-      }
-    ],
-    "venue": "NeurIPS 2026",
-    "venueType": "conference",
-    "year": 2026,
-    "group": "Representation Learning",
-    "contribution": "lead",
-    "highlight": true,
-    "tags": [
-      "Self-supervised Learning"
-    ],
-    "link": "https://arxiv.org/abs/2610.13915",
-    "citation": "Junkai Liu, Le Zhang. Where to Look Matters: Rethinking Sub-Volume Sampling in 3D Medical Self-supervised Learning. NeurIPS 2026.",
-    "tldr": "Learns transferable 3D representations by preselecting informative, diverse crops without changing the backbone.",
-    "codeUrl": "https://github.com/JK-Liu7/VolumeProbe",
-    "projectUrl": "https://volumeprobe.github.io/",
-    "area": "Medical Imaging",
-    "slides": [
-      {
-        "asset": "assets/publication-slides/VolumeProbe_Teaser.webp",
-        "alt": "VolumeProbe: overview",
-        "label": "Overview"
-      },
-      {
-        "asset": "assets/publication-slides/VolumeProbe_Motivation.webp",
-        "alt": "VolumeProbe: motivation",
-        "label": "Motivation"
-      },
-      {
-        "asset": "assets/publication-slides/VolumeProbe_Framework.webp",
-        "alt": "VolumeProbe: framework",
         "label": "Framework"
       }
     ]
