@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, CircleHelp, Layers, Pause, Play, RotateCcw, Shuffle, Video } from 'lucide-react';
 import { publications } from '../siteConfig';
 import { closestKeyframe, duration, examples, frameAt, sequenceFiles, stepAt, stepTimes } from '../utils/researchSequences';
@@ -80,7 +80,12 @@ function Strip({ label, reading, files, value, max, indices, kind, onSeek }) {
 }
 
 function usePlayer(panel, video, example) {
-  const [time, setTime] = useState(0);
+  const clock = useRef(0);
+  const [time, renderTime] = useState(0);
+  const setTime = useCallback(ms => {
+    clock.current = ms;
+    renderTime(ms);
+  }, []);
   const [frame, setFrame] = useState(0);
   const [paused, setPaused] = useState(() => window.matchMedia(reducedMotion).matches);
   const [visible, setVisible] = useState(false);
@@ -117,11 +122,18 @@ function usePlayer(panel, video, example) {
       const delta = now - last;
       if (delta >= 1000 / 30) {
         last = now;
-        setTime(ms => Math.min(duration, ms + delta));
-        if (fallback) {
-          setFrame(index => (index + delta * example.fps / 1000) % example.frames);
-        } else {
-          setFrame(frameAt(clip.currentTime, example));
+        if (fallback || clip.readyState >= 2) {
+          const next = Math.min(duration, clock.current + delta);
+          setTime(next);
+          if (next === duration) {
+            // A looping video may wrap before the last tick. Park inside the final frame.
+            if (!fallback) clip.currentTime = (example.frames - .5) / example.fps;
+            setFrame(example.frames - 1);
+          } else if (fallback) {
+            setFrame(index => (index + delta * example.fps / 1000) % example.frames);
+          } else {
+            setFrame(frameAt(clip.currentTime, example));
+          }
         }
       }
       request = requestAnimationFrame(tick);
@@ -132,7 +144,7 @@ function usePlayer(panel, video, example) {
       cancelAnimationFrame(request);
       clip.pause();
     };
-  }, [example, fallback, playing, video]);
+  }, [example, fallback, playing, setTime, video]);
 
   const seekFrame = index => {
     setPaused(true);
