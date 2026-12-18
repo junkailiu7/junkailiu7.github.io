@@ -6,13 +6,6 @@ Based on [Anleeno/anleeno-academic](https://github.com/Anleeno/anleeno-academic/
 
 The biography, CV and publication figures are Junkai Liu's supplied materials. Publication titles, authors and links are maintained in `config/publications.json`. Personal and third-party material is covered separately by [CONTENT-LICENSE.md](../CONTENT-LICENSE.md).
 
-## Research in motion
-
-The snapshots and silent videos in `src/assets/motion/` come from Junkai Liu's project pages.
-
-- [StreamRefine](https://streamrefine.github.io/) provides the axial, sagittal and coronal views of refinement steps 1–4 from the [method illustration](https://github.com/streamrefine/streamrefine.github.io/tree/20785b35b7c155726eb5016197f23b46d8491cf9/static/images/method). The page draws a separate noise pattern for the starting state.
-- [CardioFAD](https://cardiofad.github.io/) provides the generated [cardiac MRI slices](https://github.com/cardiofad/cardiofad.github.io/tree/b004246de83575379b42bc9cd1ae5f03642e96b8/static/videos/CMR/slices/UKBB/ukbb_case_001), [echocardiogram](https://github.com/cardiofad/cardiofad.github.io/tree/b004246de83575379b42bc9cd1ae5f03642e96b8/static/videos/intro-demo) and [selected keyframes](https://github.com/cardiofad/cardiofad.github.io/tree/b004246de83575379b42bc9cd1ae5f03642e96b8/static/images/intro-demo/keyframes). Filenames retain the original zero-based frame and slice indices.
-
 ## Logos
 
 Logos identify the corresponding institutions and venues; their rights remain with the respective owners.
