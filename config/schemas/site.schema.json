@@ -200,6 +200,9 @@
             "$ref": "#/$defs/segments"
           }
         },
+        "researchThread": {
+          "$ref": "#/$defs/text"
+        },
         "quote": {
           "type": "object",
           "additionalProperties": false,

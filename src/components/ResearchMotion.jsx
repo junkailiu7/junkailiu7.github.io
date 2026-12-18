@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowUpRight, Check, CircleHelp, Pause, Play, RotateCcw, Shuffle } from 'lucide-react';
 import { publications } from '../siteConfig';
-import { FINISH_MS, sampleRollouts } from '../utils/researchRollouts';
+import { FINISH_MS, readStep, sampleRollouts } from '../utils/researchRollouts';
 import { drawResearchArt } from '../utils/researchArt';
 import '../css/ResearchMotion.css';
 
@@ -54,7 +54,7 @@ function Rollout({ track, index, progress, interactive }) {
   const last = values.length - 1;
   const phase = interactive && position !== null ? position / last : progress;
   const active = Math.round(phase * last);
-  const reading = Math.round(values[active] * 100) + '%';
+  const reading = readStep(track, active);
 
   return <div className="motion-track" style={{ '--signal': color }}>
     <Scene index={index} phase={phase} track={track} />
@@ -184,8 +184,9 @@ export default function ResearchMotion() {
       </button>
     </div>
     <div id="motion-info" hidden={!info}>
-      The bars follow a moving point, particles settling into a shape, an image filling in patch by patch,
-      and a 3D object moving into place. The values describe these animations. Resample changes the examples.
+      The four sketches illustrate decisions a generator can learn. Dots mark keyframes, particles fill gaps,
+      and darker patches give earlier predictions more weight. The cube stops when another pass adds little.
+      The bars show illustrative values. Resample changes the examples.
     </div>
   </section>;
 }

@@ -22,7 +22,7 @@ function glow(ctx, x, y, radius, color) {
   ctx.fillRect(x - radius, y - radius, 2 * radius, 2 * radius);
 }
 
-function cine(ctx, phase, color, values) {
+function cine(ctx, phase, { color, values, keyframes }) {
   const gap = 10 + Math.sin(phase * tau * 2);
   ctx.transform(1, -.09, 0, 1, 9, 29);
   for (let i = 2; i >= 0; i--) {
@@ -50,6 +50,15 @@ function cine(ctx, phase, color, values) {
   const frame = Math.round(phase * (values.length - 1));
   trace(ctx, path, color + '50', 1);
   trace(ctx, path.slice(0, frame + 1), color, 1.3);
+  for (const i of keyframes) {
+    if (i > frame) break;
+    const [x, y] = path[i];
+    ctx.beginPath();
+    ctx.arc(x, y, 2.2, 0, tau);
+    ctx.fillStyle = '#fff';
+    ctx.fill();
+    ctx.stroke();
+  }
   for (let i = Math.max(0, frame - 3); i <= frame; i++) {
     const [x, y] = path[i];
     if (i === frame) glow(ctx, x, y, 10, color);
@@ -65,30 +74,29 @@ const particles = Array.from({ length: 900 }, (_, i) => {
   const angle = i * 2.39996;
   const tube = i * tau / 900;
   const radius = 22 + 9 * Math.cos(tube);
-  return { angle, radius, z: 9 * Math.sin(tube), x: 5 + (i * 43.57 % 86), y: 7 + (i * 29.19 % 58) };
+  return { angle, radius, z: 9 * Math.sin(tube) };
 });
 
-function diffusion(ctx, phase, color, values) {
-  const noise = values[Math.round(phase * (values.length - 1))];
+function diffusion(ctx, phase, { color, values, variant }) {
+  const missing = values[Math.round(phase * (values.length - 1))];
   glow(ctx, 62, 36, 33, '#72b6ff');
   ctx.translate(62, 36);
   ctx.rotate(-.54);
   ctx.fillStyle = color;
   for (const p of particles) {
-    const a = p.angle + phase * 3;
+    const angle = p.angle % tau;
+    if (angle < missing * tau) continue;
+    const a = angle + phase * 1.4 + variant * 2;
     const x = p.radius * Math.cos(a);
     const y = p.radius * Math.sin(a);
     const depth = (y * .75 + p.z * .66 + 31) / 62;
-    const px = p.x - 62, py = p.y - 36;
-    const u = x * (1 - noise) + (.858 * px - .514 * py) * noise;
-    const v = (y * .66 - p.z * .75) * (1 - noise) + (.514 * px + .858 * py) * noise;
-    ctx.globalAlpha = (.17 + .83 * depth) * (1 - .34 * noise);
+    ctx.globalAlpha = .17 + .83 * depth;
     const size = .6 + depth * .9;
-    ctx.fillRect(u, v, size, size);
+    ctx.fillRect(x, y * .66 - p.z * .75, size, size);
   }
 }
 
-function tokens(ctx, phase, color, values, variant) {
+function tokens(ctx, phase, { color, values, variant }) {
   const cursor = Math.round(phase * (values.length - 1));
   ctx.transform(1, -.32, .56, 1, 8, 24);
   for (let i = 0; i < 20; i++) {
@@ -97,22 +105,22 @@ function tokens(ctx, phase, color, values, variant) {
     const visibility = Math.max(0, 1 - Math.abs(i - cursor));
     ctx.beginPath();
     ctx.roundRect(x, y, 10, 9.3, 1.4);
-    ctx.fillStyle = color + (i <= cursor ? ['7e','b4','84','9e'][i % 4] : '0a');
+    ctx.fillStyle = color + (i <= cursor ? Math.round(50 + values[i] * 175).toString(16) : '0a');
     ctx.strokeStyle = color + (i <= cursor ? 'ef' : '65');
     ctx.lineWidth = .8 + .6 * visibility;
     ctx.fill();
     ctx.stroke();
     if (visibility > 0) {
       ctx.globalAlpha = visibility;
-      ctx.fillStyle = '#5c24b5';
-      ctx.fill();
+      ctx.strokeStyle = '#5c24b5';
+      ctx.stroke();
       glow(ctx, x + 5, y + 4, 12, color);
       ctx.globalAlpha = 1;
     }
   }
 }
 
-function volume(ctx, phase, color, values) {
+function volume(ctx, phase, { color, values }) {
   const tilt = Math.sin(tau * phase) * .9;
   const project = ([x, y, z]) => [50 + (x - y) * 8 + (x + y - 4) * tilt, 5 + (x + y) * 3.8 + z * 7.8];
   // Back lattice, sampled region and front lattice in depth order.
@@ -139,8 +147,8 @@ function volume(ctx, phase, color, values) {
 }
 
 const scenes = [cine, diffusion, tokens, volume];
-export function drawResearchArt(ctx, index, phase, { color, values, variant }) {
+export function drawResearchArt(ctx, index, phase, track) {
   ctx.lineJoin = 'round';
   ctx.lineCap = 'round';
-  scenes[index](ctx, phase, color, values, variant);
+  scenes[index](ctx, phase, track);
 }
