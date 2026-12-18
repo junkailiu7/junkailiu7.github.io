@@ -1,5 +1,5 @@
 // The small diagrams illustrate generation. Their values describe the drawings, not model scores.
-export const FINISH_MS = 6200;
+export const FINISH_MS = 6200 / 0.75;
 
 const tracks = [
   {

@@ -7,6 +7,7 @@
   border: 1px solid #dce5f1;
   border-radius: 20px;
   background: #fff;
+  filter: saturate(1.18);
   color: var(--ink);
   box-shadow: 0 6px 22px #233b5f0a;
 }

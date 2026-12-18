@@ -10,7 +10,7 @@ export default function About() {
         {i === 0 && <><span className="intro-greeting" id="about-heading">Hi, I’m Junkai.</span> <span className="wave" aria-hidden="true">👋</span>{' '}</>}
         {paragraph.map((s, j) => s.href ? <a key={j} href={s.href} target="_blank" rel="noreferrer">{s.strong ? <strong>{s.text}</strong> : s.text}</a> : s.strong ? <strong key={j}>{s.text}</strong> : <span key={j}>{s.text}</span>)}
       </p>)}
-      {about.researchThread && <p className="research-thread"><em>{about.researchThread}</em></p>}
+      {about.researchThread && <p className="research-thread">{about.researchThread}</p>}
     </div>
     <aside className="internship-banner" aria-labelledby="internship-heading">
       <div className="internship-symbol" aria-hidden="true">✦</div>

@@ -2,8 +2,7 @@
 .wave{font-family:"Segoe UI Emoji",sans-serif;font-size:16px;display:inline-block;margin-right:2px}
 .intro-text{font-size:16px;line-height:1.65;color:#4a566b}
 .intro-text p{margin:0 0 13px}
-.intro-text .research-thread{margin:0;font:17px/1.5 Georgia,serif;color:#304f72;text-wrap:pretty}
-.research-thread em{font-style:italic}
+.intro-text .research-thread{margin:0;font:normal 17px/1.5 "Comic Sans MS","Comic Sans","Chalkboard SE","Trebuchet MS",sans-serif;color:#304f72;text-wrap:pretty}
 .intro-text strong{font-weight:600;color:#275ca9}
 .intro-text a{text-decoration:underline;text-decoration-color:#a8b8d5;text-underline-offset:3px}
 .intro-text a:hover{text-decoration-color:#8550bc}
