@@ -36,7 +36,7 @@
     "segments": [
       {
         "text": "SPIRA",
-        "href": "https://arxiv.org/abs/2611.40158"
+        "href": "https://spira-project.github.io/"
       },
       {
         "text": ", our work on source–prefix retention for autoregressive 3D image translation, is on arXiv."
