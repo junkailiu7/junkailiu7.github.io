@@ -12,11 +12,11 @@ const papers = [
 
 const configuredPublications = JSON.parse(readFileSync(new URL("../config/publications.json", import.meta.url), "utf8"));
 const medicalTail = ["pa-bfe", "layersreg"];
-const lead2026 = ["cardiofad", "copedit", "volumeprobe", "spira", "meduet"];
-const medicalIds = ["cardiofad", "streamrefine", "copedit", "volumeprobe", "spira", "meduet", "sagcnet", ...medicalTail];
+const lead2026 = ["cardiofad", "volumeprobe", "copedit", "spira", "meduet"];
+const medicalIds = ["streamrefine", ...lead2026, "sagcnet", ...medicalTail];
 const otherIds = ["drugxas", "drmahgc", "attentionmgt-dta", "amdgt"];
 
-test("the default medical list starts with CardioFAD and StreamRefine and ends with PA-BFE and LayersReg", () => {
+test("the default medical list starts with StreamRefine and CardioFAD and ends with PA-BFE and LayersReg", () => {
   const visible = filterPublications(configuredPublications).map(paper => paper.id);
   assert.deepEqual(visible, medicalIds);
   assert.ok(otherIds.every(id => !visible.includes(id)));
@@ -30,7 +30,7 @@ test("StreamRefine appears under both generation topics and the 2027 year filter
     assert.deepEqual(visible.map(paper => paper.id), ["streamrefine"]);
   }
   assert.deepEqual(filterPublications(configuredPublications, { ...defaultFilters, topic: "Video Generation" })
-    .map(paper => paper.id), ["cardiofad", "streamrefine"]);
+    .map(paper => paper.id), ["streamrefine", "cardiofad"]);
   assert.deepEqual(filterPublications(configuredPublications, { ...defaultFilters, year: 2027 })
     .map(paper => paper.id), ["streamrefine", "pa-bfe"]);
 });

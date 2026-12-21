@@ -1,5 +1,64 @@
 [
   {
+    "id": "streamrefine",
+    "name": "StreamRefine",
+    "image": null,
+    "title": "StreamRefine: Learning When to Stop by Occasionally Continuing in Medical Image Translation",
+    "authors": [
+      {
+        "text": "Junkai Liu",
+        "strong": true
+      },
+      {
+        "text": ", "
+      },
+      {
+        "text": "Xiyuan Wang"
+      },
+      {
+        "text": ", "
+      },
+      {
+        "text": "Anghong Du"
+      },
+      {
+        "text": ", "
+      },
+      {
+        "text": "Le Zhang"
+      }
+    ],
+    "venue": "ICLR 2027",
+    "venueType": "conference",
+    "year": 2027,
+    "group": "Generative Models",
+    "contribution": "lead",
+    "highlight": true,
+    "tags": [
+      "Image Generation",
+      "Video Generation",
+      "Autoregressive Models"
+    ],
+    "citation": "Junkai Liu, Xiyuan Wang, Anghong Du, Le Zhang. StreamRefine: Learning When to Stop by Occasionally Continuing in Medical Image Translation. ICLR 2027.",
+    "tldr": "Models medical image translation as an **autoregressive (AR) stream of 3D refinements** and learns when to stop.",
+    "link": "https://arxiv.org/abs/2612.30016",
+    "projectUrl": "https://streamrefine.github.io/",
+    "codeUrl": "https://github.com/JK-Liu7/StreamRefine",
+    "area": "Medical Imaging",
+    "slides": [
+      {
+        "asset": "assets/publication-slides/StreamRefine_Teaser.webp",
+        "alt": "StreamRefine occasionally continues past a proposed stop to learn whether later steps improve the translated image.",
+        "label": "Teaser"
+      },
+      {
+        "asset": "assets/publication-slides/StreamRefine_Framework.webp",
+        "alt": "StreamRefine uses a 3D Causal DiT to refine images and Continue-to-Check training to predict the benefit of another step.",
+        "label": "Framework"
+      }
+    ]
+  },
+  {
     "id": "cardiofad",
     "name": "CardioFAD",
     "image": null,
@@ -56,7 +115,6 @@
     "codeUrl": "https://github.com/JK-Liu7/CardioFAD",
     "projectUrl": "https://cardiofad.github.io/",
     "area": "Medical Imaging",
-    "medicalFirst": true,
     "slides": [
       {
         "asset": "assets/publication-slides/CardioFAD_Teaser.webp",
@@ -71,10 +129,10 @@
     ]
   },
   {
-    "id": "streamrefine",
-    "name": "StreamRefine",
+    "id": "volumeprobe",
+    "name": "VolumeProbe",
     "image": null,
-    "title": "StreamRefine: Learning When to Stop by Occasionally Continuing in Medical Image Translation",
+    "title": "Where to Look Matters: Rethinking Sub-Volume Sampling in 3D Medical Self-supervised Learning",
     "authors": [
       {
         "text": "Junkai Liu",
@@ -84,47 +142,38 @@
         "text": ", "
       },
       {
-        "text": "Xiyuan Wang"
-      },
-      {
-        "text": ", "
-      },
-      {
-        "text": "Anghong Du"
-      },
-      {
-        "text": ", "
-      },
-      {
         "text": "Le Zhang"
       }
     ],
-    "venue": "ICLR 2027",
+    "venue": "NeurIPS 2026",
     "venueType": "conference",
-    "year": 2027,
-    "group": "Generative Models",
+    "year": 2026,
+    "group": "Representation Learning",
     "contribution": "lead",
     "highlight": true,
     "tags": [
-      "Image Generation",
-      "Video Generation",
-      "Autoregressive Models"
+      "Self-supervised Learning"
     ],
-    "citation": "Junkai Liu, Xiyuan Wang, Anghong Du, Le Zhang. StreamRefine: Learning When to Stop by Occasionally Continuing in Medical Image Translation. ICLR 2027.",
-    "tldr": "Learns when to stop refining a 3D image by occasionally continuing past a proposed stop during training.",
-    "link": "https://arxiv.org/abs/2612.30016",
-    "projectUrl": "https://streamrefine.github.io/",
-    "codeUrl": "https://github.com/JK-Liu7/StreamRefine",
+    "link": "https://arxiv.org/abs/2610.13915",
+    "citation": "Junkai Liu, Le Zhang. Where to Look Matters: Rethinking Sub-Volume Sampling in 3D Medical Self-supervised Learning. NeurIPS 2026.",
+    "tldr": "Learns transferable 3D representations by preselecting informative, diverse crops without changing the backbone.",
+    "codeUrl": "https://github.com/JK-Liu7/VolumeProbe",
+    "projectUrl": "https://volumeprobe.github.io/",
     "area": "Medical Imaging",
     "slides": [
       {
-        "asset": "assets/publication-slides/StreamRefine_Teaser.webp",
-        "alt": "StreamRefine occasionally continues past a proposed stop to learn whether later steps improve the translated image.",
-        "label": "Teaser"
+        "asset": "assets/publication-slides/VolumeProbe_Teaser.webp",
+        "alt": "VolumeProbe: overview",
+        "label": "Overview"
       },
       {
-        "asset": "assets/publication-slides/StreamRefine_Framework.webp",
-        "alt": "StreamRefine uses a 3D Causal DiT to refine images and Continue-to-Check training to predict the benefit of another step.",
+        "asset": "assets/publication-slides/VolumeProbe_Motivation.webp",
+        "alt": "VolumeProbe: motivation",
+        "label": "Motivation"
+      },
+      {
+        "asset": "assets/publication-slides/VolumeProbe_Framework.webp",
+        "alt": "VolumeProbe: framework",
         "label": "Framework"
       }
     ]
@@ -281,56 +330,6 @@
         "asset": "assets/publication-slides/SAGCNet_Framework2.webp",
         "alt": "SAGCNet: framework — part 2",
         "label": "Framework — part 2"
-      }
-    ]
-  },
-  {
-    "id": "volumeprobe",
-    "name": "VolumeProbe",
-    "image": null,
-    "title": "Where to Look Matters: Rethinking Sub-Volume Sampling in 3D Medical Self-supervised Learning",
-    "authors": [
-      {
-        "text": "Junkai Liu",
-        "strong": true
-      },
-      {
-        "text": ", "
-      },
-      {
-        "text": "Le Zhang"
-      }
-    ],
-    "venue": "NeurIPS 2026",
-    "venueType": "conference",
-    "year": 2026,
-    "group": "Representation Learning",
-    "contribution": "lead",
-    "highlight": true,
-    "tags": [
-      "Self-supervised Learning"
-    ],
-    "link": "https://arxiv.org/abs/2610.13915",
-    "citation": "Junkai Liu, Le Zhang. Where to Look Matters: Rethinking Sub-Volume Sampling in 3D Medical Self-supervised Learning. NeurIPS 2026.",
-    "tldr": "Learns transferable 3D representations by preselecting informative, diverse crops without changing the backbone.",
-    "codeUrl": "https://github.com/JK-Liu7/VolumeProbe",
-    "projectUrl": "https://volumeprobe.github.io/",
-    "area": "Medical Imaging",
-    "slides": [
-      {
-        "asset": "assets/publication-slides/VolumeProbe_Teaser.webp",
-        "alt": "VolumeProbe: overview",
-        "label": "Overview"
-      },
-      {
-        "asset": "assets/publication-slides/VolumeProbe_Motivation.webp",
-        "alt": "VolumeProbe: motivation",
-        "label": "Motivation"
-      },
-      {
-        "asset": "assets/publication-slides/VolumeProbe_Framework.webp",
-        "alt": "VolumeProbe: framework",
-        "label": "Framework"
       }
     ]
   },

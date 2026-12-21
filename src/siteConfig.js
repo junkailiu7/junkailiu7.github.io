@@ -48,11 +48,17 @@ export function isSectionVisible(section) {
   return section.enabled === true && Array.isArray(section.items) && section.items.length > 0;
 }
 
-export const publications = publicationItems.map((publication) => ({
-  ...publication,
-  image: resolveAsset(publication.image),
-  slides: (publication.slides || []).map(slide => ({ ...slide, src: resolveAsset(slide.asset) })),
-}));
+export const publications = publicationItems.map(publication => {
+  // Keep the Research Interests tooltips plain while supporting **emphasis** on paper cards.
+  const parts = publication.tldr?.split(/\*\*([^*]+)\*\*/g);
+  return {
+    ...publication,
+    tldr: parts?.join(""),
+    tldrParts: parts?.map((text, index) => ({ text, strong: index % 2 === 1 })),
+    image: resolveAsset(publication.image),
+    slides: (publication.slides || []).map(slide => ({ ...slide, src: resolveAsset(slide.asset) })),
+  };
+});
 
 export const experiences = experienceItems.map((experience) => ({
   ...experience,

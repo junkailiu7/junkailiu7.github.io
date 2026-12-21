@@ -25,6 +25,11 @@ const areas = [
   { value: "Other Research", label: "Other Publications" },
 ];
 
+function TextParts({ parts }) {
+  return parts.map((part, index) => part.strong
+    ? <strong key={index}>{part.text}</strong> : <Fragment key={index}>{part.text}</Fragment>);
+}
+
 function FilterRow(props) {
   const { label, icon: Icon, action, children } = props;
   return <div className={`publication-filter-row filter-${label.toLowerCase()}`} role="group" aria-label={`Filter by ${label.toLowerCase()}`}>
@@ -94,9 +99,8 @@ export default function Publications() {
         <div className="publication-content">
           {paper.name && <div className="publication-short-name">{paper.name}</div>}
           <h3 className="publication-title"><a href={paper.link || paper.projectUrl} target="_blank" rel="noreferrer">{paper.title}</a></h3>
-          <p className="publication-authors">{paper.authors.map((author, index) => author.strong
-            ? <strong key={index}>{author.text}</strong> : <Fragment key={index}>{author.text}</Fragment>)}</p>
-          {paper.tldr && <p className="publication-summary">{paper.tldr}</p>}
+          <p className="publication-authors"><TextParts parts={paper.authors} /></p>
+          {paper.tldr && <p className="publication-summary"><TextParts parts={paper.tldrParts} /></p>}
           <div className="publication-links">
             {paper.link && <a className="paper-resource" href={paper.link} target="_blank" rel="noreferrer" aria-label={`Paper: ${paper.name || paper.title}`}>
               {paper.link.includes("arxiv.org") ? <SiArxiv aria-hidden="true" /> : <FileText aria-hidden="true" />}<span className="resource-label">Paper</span>
