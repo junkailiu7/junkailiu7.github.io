@@ -112,7 +112,9 @@
     ],
     "citation": "Junkai Liu, Xiyuan Wang, Anghong Du, Le Zhang. StreamRefine: Learning When to Stop by Occasionally Continuing in Medical Image Translation. ICLR 2027.",
     "tldr": "Learns when to stop refining a 3D image by occasionally continuing past a proposed stop during training.",
+    "link": "https://arxiv.org/abs/2612.30016",
     "projectUrl": "https://streamrefine.github.io/",
+    "codeUrl": "https://github.com/JK-Liu7/StreamRefine",
     "area": "Medical Imaging",
     "slides": [
       {
