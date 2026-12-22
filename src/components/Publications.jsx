@@ -72,11 +72,10 @@ function PublicationCard({ paper, track }) {
 
 export default function Publications({ tracks }) {
   const [filters, setFilters] = useState(defaultFilters);
-  const [expanded, setExpanded] = useState(false);
+  const [expanded, setExpanded] = useState(true);
   const pendingPaper = useRef(null);
   const visiblePapers = filterPublications(publications, filters);
   const decisions = new Map(tracks.map(track => [track.project, track]));
-  const showThread = tracks.every(track => visiblePapers.some(paper => paper.id === track.project));
   const isFiltered = Object.keys(defaultFilters).some(key => filters[key] !== defaultFilters[key]);
   const setFilter = (key, value) => setFilters(current => ({ ...current, [key]: value }));
   const newestFirst = filters.sort === "newest";
@@ -106,55 +105,54 @@ export default function Publications({ tracks }) {
   return <section id="publications" className="publications-section" aria-labelledby="publications-heading">
     <div className="publication-section-heading">
       <h2 className="card-title" id="publications-heading"><span aria-hidden="true">📚</span> Publications</h2>
-      <div className="publication-tools">
-        <span className="publication-result-count" role="status" aria-live="polite">
-          {!expanded && !isFiltered && <>{filters.area} · </>}
-          {visiblePapers.length !== publications.length ? `${visiblePapers.length} of ${publications.length}` : publications.length} {visiblePapers.length === 1 ? 'paper' : 'papers'}
-        </span>
-        <button type="button" className="filter-toggle" aria-controls="publication-filters"
-          aria-expanded={expanded} onClick={() => setExpanded(value => !value)}>
-          <SlidersHorizontal size={15} aria-hidden="true" />Filters<ChevronDown size={14} aria-hidden="true" />
-        </button>
+      <span className="publication-result-count" role="status" aria-live="polite">
+        {visiblePapers.length !== publications.length ? `${visiblePapers.length} of ${publications.length}` : publications.length} {visiblePapers.length === 1 ? 'paper' : 'papers'}
+      </span>
+    </div>
+
+    <PublicationThread tracks={tracks} />
+    <div className="publication-filters">
+      <button type="button" className="filter-toggle" aria-controls="publication-filters"
+        aria-expanded={expanded} onClick={() => setExpanded(value => !value)}>
+        <SlidersHorizontal size={15} aria-hidden="true" />Filters<ChevronDown size={14} aria-hidden="true" />
+      </button>
+      {!expanded && <div className="filter-summary">
+        <span>{[contributions.find(c => c.value === filters.contribution && c.value !== "all")?.label,
+          areas.find(a => a.value === filters.area)?.label, filters.year !== "all" && filters.year,
+          filters.topic !== "all" && filters.topic, !newestFirst && "Oldest first"].filter(Boolean).join(" · ")}</span>
+        {isFiltered && <button type="button" onClick={() => setFilters(defaultFilters)}><RotateCcw size={14} aria-hidden="true" />Reset filters</button>}
+      </div>}
+      <div id="publication-filters" hidden={!expanded}>
+        <FilterRow label="Contribution" icon={UsersRound}>
+          {contributions.map(item => <FilterButton key={item.value} selected={filters.contribution === item.value}
+            onClick={() => setFilter("contribution", item.value)}>
+            <item.icon size={14} aria-hidden="true" />{item.label}
+          </FilterButton>)}
+        </FilterRow>
+        <FilterRow label="Time" icon={CalendarDays} action={
+          <button className="publication-sort" type="button" onClick={() => setFilter("sort", newestFirst ? "oldest" : "newest")}
+            aria-label={`Sort order: ${newestFirst ? "newest" : "oldest"} first. Click to reverse.`}>
+            <SortIcon size={15} aria-hidden="true" />{newestFirst ? "Newest first" : "Oldest first"}
+          </button>}>
+          <FilterButton selected={filters.year === "all"} onClick={() => setFilter("year", "all")}>All years</FilterButton>
+          {options.years.map(year => <FilterButton key={year} selected={filters.year === year}
+            onClick={() => setFilter("year", year)}>{year}</FilterButton>)}
+        </FilterRow>
+        <FilterRow label="Topic" icon={Tags}>
+          <FilterButton selected={filters.topic === "all"} onClick={() => setFilter("topic", "all")}>All topics</FilterButton>
+          {options.topics.map(topic => <FilterButton key={topic} selected={filters.topic === topic}
+            onClick={() => setFilter("topic", topic)}>{topic}</FilterButton>)}
+        </FilterRow>
+        <FilterRow label="Area" icon={Layers} action={isFiltered &&
+          <button className="publication-reset" type="button" onClick={() => setFilters(defaultFilters)}>
+            <RotateCcw size={14} aria-hidden="true" />Reset filters
+          </button>}>
+          {areas.map(area => <FilterButton key={area.value} selected={filters.area === area.value}
+            onClick={() => setFilter("area", area.value)}>{area.label}</FilterButton>)}
+        </FilterRow>
       </div>
     </div>
 
-    {!expanded && isFiltered && <div className="filter-summary">
-      <span>{[contributions.find(c => c.value === filters.contribution && c.value !== "all")?.label,
-        areas.find(a => a.value === filters.area)?.label, filters.year !== "all" && filters.year,
-        filters.topic !== "all" && filters.topic, !newestFirst && "Oldest first"].filter(Boolean).join(" · ")}</span>
-      <button type="button" onClick={() => setFilters(defaultFilters)}><RotateCcw size={14} aria-hidden="true" />Reset filters</button>
-    </div>}
-    <div className="publication-filters" id="publication-filters" hidden={!expanded}>
-      <FilterRow label="Contribution" icon={UsersRound} action={isFiltered &&
-        <button className="publication-reset" type="button" onClick={() => setFilters(defaultFilters)}>
-          <RotateCcw size={14} aria-hidden="true" />Reset filters
-        </button>}>
-        {contributions.map(item => <FilterButton key={item.value} selected={filters.contribution === item.value}
-          onClick={() => setFilter("contribution", item.value)}>
-          <item.icon size={14} aria-hidden="true" />{item.label}
-        </FilterButton>)}
-      </FilterRow>
-      <FilterRow label="Time" icon={CalendarDays} action={
-        <button className="publication-sort" type="button" onClick={() => setFilter("sort", newestFirst ? "oldest" : "newest")}
-          aria-label={`Sort order: ${newestFirst ? "newest" : "oldest"} first. Click to reverse.`}>
-          <SortIcon size={15} aria-hidden="true" />{newestFirst ? "Newest first" : "Oldest first"}
-        </button>}>
-        <FilterButton selected={filters.year === "all"} onClick={() => setFilter("year", "all")}>All years</FilterButton>
-        {options.years.map(year => <FilterButton key={year} selected={filters.year === year}
-          onClick={() => setFilter("year", year)}>{year}</FilterButton>)}
-      </FilterRow>
-      <FilterRow label="Topic" icon={Tags}>
-        <FilterButton selected={filters.topic === "all"} onClick={() => setFilter("topic", "all")}>All topics</FilterButton>
-        {options.topics.map(topic => <FilterButton key={topic} selected={filters.topic === topic}
-          onClick={() => setFilter("topic", topic)}>{topic}</FilterButton>)}
-      </FilterRow>
-      <FilterRow label="Area" icon={Layers}>
-        {areas.map(area => <FilterButton key={area.value} selected={filters.area === area.value}
-          onClick={() => setFilter("area", area.value)}>{area.label}</FilterButton>)}
-      </FilterRow>
-    </div>
-
-    {showThread && <PublicationThread tracks={tracks} />}
     <div className="publications-list">
       {visiblePapers.map(paper => <PublicationCard key={paper.id} paper={paper} track={decisions.get(paper.id)} />)}
       {visiblePapers.length === 0 && <div className="publication-empty-state">
