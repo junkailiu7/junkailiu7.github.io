@@ -58,7 +58,7 @@ function Rollout({ track, progress, interactive }) {
   const reading = readStep(track, active);
 
   return <div className="motion-track" id={`motion-${track.project}`} tabIndex={-1}
-    role="group" aria-label={`${project.name} · ${track.question}`} style={{ '--signal': color }}>
+    role="group" aria-label={`${project.name} · ${track.question}`} style={{ '--signal': color, '--beam': track.beam }}>
     <Scene phase={phase} track={track} />
     <div className="motion-story">
       <div className="motion-topic">
