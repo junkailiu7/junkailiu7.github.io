@@ -231,7 +231,7 @@
     ],
     "link": "https://arxiv.org/abs/2602.18400",
     "citation": "Junkai Liu, Nay Aung, Theodoros N. Arvanitis, Joao A. C. Lima, Steffen E. Petersen, Le Zhang. Exploiting Completeness Perception with Diffusion Transformer for Unified 3D MRI Synthesis. TMLR 2026.",
-    "tldr": "Conditions diffusion transformers on completeness-aware prompts for unified generation from partial inputs.",
+    "tldr": "CoPeDiT learns which slices or modalities are missing from an MRI scan and encodes those cues as prompts for 3D diffusion.",
     "codeUrl": "https://github.com/JK-Liu7/CoPeDiT",
     "projectUrl": "https://copedit.github.io/",
     "area": "Medical Imaging",

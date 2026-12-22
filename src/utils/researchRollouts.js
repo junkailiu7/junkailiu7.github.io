@@ -8,7 +8,7 @@ const tracks = [
     unit: 'Pass', metric: 'Next action', count: 4,
     level: t => .1 ** t,
     lines: [
-      ['when to stop', 'By trying extra steps during training, the model learns when to stop refining a 3D image.'],
+      ['when to stop', 'My model learns when to stop by trying extra steps in training.'],
       ['whether another pass will help', 'At each step, the model predicts whether another pass will help.'],
       ['how many steps', 'The model learns how many steps each 3D image needs.'],
     ],
@@ -19,7 +19,7 @@ const tracks = [
     unit: 'Frame', metric: 'Keyframes', count: 24,
     level: (t, sample) => .5 + .42 * Math.sin(2 * Math.PI * (t * 1.5 + sample / 3)),
     lines: [
-      ['which frames to generate first', 'My model uses cardiac motion to learn which frames to generate first.'],
+      ['which frames to generate first', 'Cardiac motion helps my model learn which frames to generate first.'],
       ['which moments matter', 'I train a model to identify which moments matter most for capturing motion.'],
       ['where to place keyframes', 'A time series helps the model learn where to place keyframes.'],
     ],
@@ -30,7 +30,7 @@ const tracks = [
     unit: 'Crop', metric: 'Selected', count: 12,
     level: (t, sample) => .55 + .4 * Math.sin(2 * Math.PI * (t * 3.6 - sample / 4)),
     lines: [
-      ['where to sample', 'Before pretraining, I use anatomy and image detail to decide where to sample 3D crops.'],
+      ['where to sample', 'I use anatomy and image detail to decide where to sample 3D crops.'],
       ['which regions add new information', 'I compare candidate crops to see which regions add new information.'],
       ['a diverse set of crops', 'My sampler selects a diverse set of crops from each volume without additional training.'],
     ],
@@ -41,7 +41,7 @@ const tracks = [
     unit: 'Step', metric: 'Missing', count: 20,
     level: (t, sample) => (.6 + .15 * sample) * (1 - t) ** 1.5,
     lines: [
-      ['what’s missing', 'My diffusion model infers what’s missing from a partial MRI scan to guide synthesis.'],
+      ['what’s missing', 'My model infers what’s missing from an MRI scan to guide diffusion.'],
       ['where the gaps are', 'I train the model to infer where the gaps are from the image itself.'],
       ['how much is missing', 'The model estimates how much is missing to guide image synthesis.'],
     ],
@@ -52,7 +52,7 @@ const tracks = [
     unit: 'Patch', metric: 'Context weight', count: 20,
     level: (t, sample) => t === 0 ? 0 : .5 + .32 * Math.sin(t * 10 + sample) + .14 * Math.sin(t * 23),
     lines: [
-      ['how to balance', 'For each patch, the model learns how to balance the input and its own predictions.'],
+      ['how to balance', 'My model learns how to balance the source and earlier patches.'],
       ['when to rely on the source', 'My model learns when to rely on the source and when to use earlier patches.'],
       ['how much context to keep', 'I train a gate to decide how much context to keep for each new patch.'],
     ],
