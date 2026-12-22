@@ -33,8 +33,8 @@ function cine(ctx, phase, { color, values, keyframes }) {
     ctx.fillStyle = '#fff';
     ctx.fill();
     const wash = ctx.createLinearGradient(0, 38, 45, 0);
-    wash.addColorStop(0, '#f5fffc');
-    wash.addColorStop(1, '#b5f0e2');
+    wash.addColorStop(0, '#f6ffff');
+    wash.addColorStop(1, '#b6edf0');
     ctx.fillStyle = wash;
     ctx.fill();
     ctx.strokeStyle = color + ['db', '95', '55'][i];
@@ -139,16 +139,53 @@ function volume(ctx, phase, { color, values }) {
     const corner = (x,y,z) => project([offset + 1.8*x, 2.2 - offset + 1.8*y, 1 + 1.8*z]);
     const top = [corner(0,0,0), corner(1,0,0), corner(1,1,0), corner(0,1,0)];
     const bottom = [corner(0,0,1), corner(1,0,1), corner(1,1,1), corner(0,1,1)];
-    glow(ctx, ...project([offset + .9, 3.1 - offset, 2]), 27, '#9e85f9');
-    trace(ctx, top, color, 1, '#cec8ff');
-    trace(ctx, [top[1], top[2], bottom[2], bottom[1]], color, 1, '#8561d5');
-    trace(ctx, [top[2], top[3], bottom[3], bottom[2]], color, 1, '#939af2');
+    glow(ctx, ...project([offset + .9, 3.1 - offset, 2]), 27, '#61dabe');
+    trace(ctx, top, color, 1, '#b7f6de');
+    trace(ctx, [top[1], top[2], bottom[2], bottom[1]], color, 1, '#29ab8c');
+    trace(ctx, [top[2], top[3], bottom[3], bottom[2]], color, 1, '#67d7ba');
   }
 }
 
-const scenes = [cine, diffusion, tokens, volume];
-export function drawResearchArt(ctx, index, phase, track) {
+function sampling(ctx, phase, { color, values, picks }) {
+  const cursor = Math.round(phase * (values.length - 1));
+  // Four candidate regions per slice. Project the stack with space between slices
+  // so crops at different depths stay visible after selection.
+  for (const x of [21, 88]) {
+    ctx.setLineDash([2, 2]);
+    trace(ctx, [[x, 9], [x, 49]], color + '77', .9);
+    ctx.setLineDash([]);
+  }
+  for (let layer = 2; layer >= 0; layer--) {
+    const y = 9 + layer * 20;
+    const wash = ctx.createLinearGradient(14, y, 83, y + 16);
+    wash.addColorStop(0, '#d9ebff');
+    wash.addColorStop(1, '#f5faff');
+    trace(ctx, [[21,y], [88,y], [78,y+16], [11,y+16]], color + 'ad', 1, wash);
+    for (let col = 0; col < 4; col++) {
+      const i = layer * 4 + col;
+      const x = 26 + 15.5 * col;
+      const selected = i <= cursor && picks.includes(i);
+      const scanning = i === cursor && phase < 1;
+      if (scanning) glow(ctx, x, y + 7, 14, '#519fff');
+      if (selected || scanning) {
+        const top = [[x-3,y+1], [x+9,y+1], [x+3,y+10], [x-9,y+10]];
+        if (selected) {
+          trace(ctx, [top[1], top[2], [x+3,y+14], [x+9,y+5]], color, .9, '#2861c2');
+          trace(ctx, [top[2], top[3], [x-9,y+14], [x+3,y+14]], color, .9, '#4888ea');
+        }
+        trace(ctx, top, color, 1.2, selected ? '#76b6ff' : '#f1f9ff');
+      }
+      ctx.fillStyle = selected ? '#fff' : color + (i <= cursor ? 'b0' : '55');
+      ctx.beginPath();
+      ctx.arc(x, y + (selected || scanning ? 5.5 : 8), 1 + values[i] * 1.5, 0, tau);
+      ctx.fill();
+    }
+  }
+}
+
+const scenes = { cardiofad: cine, copedit: diffusion, spira: tokens, streamrefine: volume, volumeprobe: sampling };
+export function drawResearchArt(ctx, phase, track) {
   ctx.lineJoin = 'round';
   ctx.lineCap = 'round';
-  scenes[index](ctx, phase, track);
+  scenes[track.project](ctx, phase, track);
 }

@@ -367,7 +367,7 @@
     "year": 2026,
     "group": "Generative Models",
     "contribution": "lead",
-    "highlight": false,
+    "highlight": true,
     "tags": [
       "Image Generation",
       "Autoregressive Models"

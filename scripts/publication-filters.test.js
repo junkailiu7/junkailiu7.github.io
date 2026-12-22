@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { defaultFilters, filterPublications, publicationFilterOptions } from "../src/utils/publicationFilters.js";
+import { defaultFilters, filterPublications, filtersForPaper, publicationFilterOptions } from "../src/utils/publicationFilters.js";
 
 const papers = [
   { id: "a", year: 2026, tags: ["Diffusion", "3D Vision"], area: "Medical Imaging", contribution: "lead", highlight: true },
@@ -15,6 +15,15 @@ const medicalTail = ["pa-bfe", "layersreg"];
 const lead2026 = ["cardiofad", "volumeprobe", "copedit", "spira", "meduet"];
 const medicalIds = ["streamrefine", ...lead2026, "sagcnet", ...medicalTail];
 const otherIds = ["drugxas", "drmahgc", "attentionmgt-dta", "amdgt"];
+
+test("following a paper link clears only incompatible filters", () => {
+  const current = { ...defaultFilters, area: "Other Research", contribution: "highlights", topic: "Video Generation", year: 2026, sort: "oldest" };
+  const spira = configuredPublications.find(paper => paper.id === "spira");
+  const next = filtersForPaper(spira, current);
+  assert.deepEqual(next, { ...defaultFilters, contribution: "highlights", year: 2026, sort: "oldest" });
+  assert.ok(filterPublications(configuredPublications, next).includes(spira));
+  assert.deepEqual(filtersForPaper(spira, { ...defaultFilters, contribution: "other", year: 2027 }), defaultFilters);
+});
 
 test("the default medical list starts with StreamRefine and CardioFAD and ends with PA-BFE and LayersReg", () => {
   const visible = filterPublications(configuredPublications).map(paper => paper.id);

@@ -1,3 +1,5 @@
+import { useMemo, useState } from 'react';
+import { sampleRollouts } from './utils/researchRollouts';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -13,6 +15,9 @@ import AcademicBackground from "./components/AcademicBackground.jsx";
 import Visitors from "./components/Visitors.jsx";
 
 function App() {
+    const [sample, setSample] = useState(0);
+    const tracks = useMemo(() => sampleRollouts(sample), [sample]);
+
     return (
         <div className="App">
             <a className="skip-link" href="#main-content">Skip to content</a>
@@ -23,10 +28,10 @@ function App() {
                 </div>
                 <main className="right-content" id="main-content">
                     <div className="content-shell">
-                        <About />
+                        <About tracks={tracks} sample={sample} onResample={() => setSample(n => n + 1)} />
                         <News />
                         <ResearchInterests />
-                        <Publications />
+                        <Publications tracks={tracks} />
                         <Experience />
                         <AcademicBackground />
                         <Service />

@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowUpRight, Check, CircleHelp, Pause, Play, RotateCcw, Shuffle } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowDown, ArrowUpRight, Check, CircleHelp, Pause, Play, RotateCcw, Shuffle } from 'lucide-react';
 import { publications } from '../siteConfig';
-import { FINISH_MS, readStep, sampleRollouts } from '../utils/researchRollouts';
+import { FINISH_MS, readStep } from '../utils/researchRollouts';
 import { drawResearchArt } from '../utils/researchArt';
+import { watchResearchLinks } from '../utils/researchLinks';
 import '../css/ResearchMotion.css';
 
 const reducedMotion = '(prefers-reduced-motion: reduce)';
@@ -32,7 +33,7 @@ function Wave({ progress }) {
   </svg>;
 }
 
-function Scene({ index, phase, track }) {
+function Scene({ phase, track }) {
   const canvas = useRef(null);
   useEffect(() => {
     const ctx = canvas.current.getContext('2d');
@@ -40,13 +41,13 @@ function Scene({ index, phase, track }) {
     ctx.save();
     ctx.scale(3, 3);
     ctx.clearRect(0, 0, 100, 72);
-    drawResearchArt(ctx, index, phase, track);
+    drawResearchArt(ctx, phase, track);
     ctx.restore();
-  }, [index, phase, track]);
+  }, [phase, track]);
   return <canvas ref={canvas} className="motion-art" width="300" height="216" aria-hidden="true" />;
 }
 
-function Rollout({ track, index, progress, interactive }) {
+function Rollout({ track, progress, interactive }) {
   const { name, text, keyword, color, values, metric, unit } = track;
   const project = projects.get(track.project);
   const [before, after] = text.split(keyword);
@@ -56,20 +57,27 @@ function Rollout({ track, index, progress, interactive }) {
   const active = Math.round(phase * last);
   const reading = readStep(track, active);
 
-  return <div className="motion-track" style={{ '--signal': color }}>
-    <Scene index={index} phase={phase} track={track} />
+  return <div className="motion-track" id={`motion-${track.project}`} tabIndex={-1}
+    role="group" aria-label={`${project.name} · ${track.question}`} style={{ '--signal': color }}>
+    <Scene phase={phase} track={track} />
     <div className="motion-story">
       <div className="motion-topic">
         <span>{name}</span>
-        <a href={project.projectUrl} target="_blank" rel="noreferrer">
-          {project.name}<ArrowUpRight size={13} aria-hidden="true" />
-        </a>
+        <div className="motion-links">
+          <a href={project.projectUrl} target="_blank" rel="noreferrer">
+            {project.name}<ArrowUpRight size={13} aria-hidden="true" />
+          </a>
+          <a href={`#${track.project}`} aria-label={`View ${project.name} paper in Publications`}>
+            Paper<ArrowDown size={13} aria-hidden="true" />
+          </a>
+        </div>
       </div>
       <div className="motion-copy">{before}<span className="motion-word">{keyword}</span>{after}</div>
     </div>
     <div className="motion-trace">
       <div className="motion-bars" style={{ '--span': values.length * 100 + '%' }}>
         {values.map((value, i) => <i key={i} className={i === active ? 'selected' : i < active ? 'known' : ''}
+          data-pick={i <= active && track.picks.includes(i) || undefined}
           style={{ height: 8 + value * 92 + '%', '--pos': i / last * 100 + '%' }} />)}
         {interactive && <input type="range" min="0" max={last} value={active}
           aria-label={'Explore ' + name}
@@ -95,15 +103,27 @@ function Rollout({ track, index, progress, interactive }) {
   </div>;
 }
 
-export default function ResearchMotion() {
+export default function ResearchMotion({ tracks, sample, onResample }) {
   const panel = useRef(null);
-  const [sample, setSample] = useState(0);
+  const [solo, setSolo] = useState(null);
   const [reduced, setReduced] = useState(() => window.matchMedia(reducedMotion).matches);
   const [elapsed, setElapsed] = useState(reduced ? FINISH_MS : 0);
   const [paused, setPaused] = useState(false);
   const [info, setInfo] = useState(false);
-  const tracks = useMemo(() => sampleRollouts(sample), [sample]);
   const finished = elapsed >= FINISH_MS;
+
+  // A link from a paper replays its own example, keeping the other four still.
+  useEffect(() => watchResearchLinks((id, initial) => {
+    const target = document.getElementById(id);
+    if (target !== panel.current && !target?.classList.contains('motion-track')) return;
+    setSolo(target === panel.current ? null : id.slice('motion-'.length));
+    setElapsed(window.matchMedia(reducedMotion).matches ? FINISH_MS : 0);
+    setPaused(false);
+    if (initial) target.focus({ preventScroll: true });
+    if (panel.current.offsetHeight <= window.innerHeight - 110) {
+      panel.current.scrollIntoView({ block: 'center', behavior: initial ? 'instant' : 'auto' });
+    } else if (initial) target.scrollIntoView({ behavior: 'instant' });
+  }), []);
 
   useEffect(() => {
     const query = window.matchMedia(reducedMotion);
@@ -137,23 +157,25 @@ export default function ResearchMotion() {
       visible = entry.isIntersecting && entry.intersectionRatio >= .15;
       sync();
     }, { threshold: .15 });
-    observer.observe(panel.current);
+    observer.observe(document.getElementById(`motion-${solo}`) || panel.current);
     document.addEventListener('visibilitychange', sync);
     return () => {
       observer.disconnect();
       document.removeEventListener('visibilitychange', sync);
       cancelAnimationFrame(frame);
     };
-  }, [finished, paused, reduced, sample]);
+  }, [finished, paused, reduced, sample, solo]);
 
   const toggle = () => {
     if (finished) {
+      setSolo(null);
       setElapsed(0);
       setPaused(false);
     } else setPaused(value => !value);
   };
   const resample = () => {
-    setSample(n => n + 1);
+    onResample();
+    setSolo(null);
     setElapsed(reduced ? FINISH_MS : 0);
     setPaused(false);
   };
@@ -171,8 +193,11 @@ export default function ResearchMotion() {
         <button type="button" onClick={resample}><Shuffle size={14} aria-hidden="true" />Resample</button>
       </div>
     </div>
-    {tracks.map((track, i) => <Rollout key={sample + '-' + track.project} track={track} index={i}
-      progress={elapsed / FINISH_MS} interactive={finished || paused} />)}
+    {tracks.map(track => {
+      const still = solo && track.project !== solo;
+      return <Rollout key={sample + '-' + track.project} track={track}
+        progress={still ? 1 : elapsed / FINISH_MS} interactive={still || finished || paused} />;
+    })}
     <div className="motion-foot">
       <span role="status">
         {finished ? <Check size={14} aria-hidden="true" /> : <i />}
@@ -184,9 +209,9 @@ export default function ResearchMotion() {
       </button>
     </div>
     <div id="motion-info" hidden={!info}>
-      The four sketches illustrate decisions a generator can learn. Dots mark keyframes, particles fill gaps,
-      and darker patches give earlier predictions more weight. The cube stops when another pass adds little.
-      The bars show illustrative values. Resample changes the examples.
+      The cube stops when another pass adds little. Dots mark keyframes, raised blocks mark crops selected
+      before pretraining, and particles fill gaps in a partial image. Darker patches give earlier predictions
+      more weight. The bars illustrate these choices using simulated values. Resample changes the examples.
     </div>
   </section>;
 }

@@ -18,9 +18,9 @@
 .venue-tag[data-brand="iclr"] { --venue-ink: #136759; --venue-tint: #2bbb91; }
 .venue-tag[data-brand="tmlr"] { --venue-ink: #263e87; --venue-tint: #607be2; }
 .venue-tag[data-brand="miccai"] { --venue-ink: #264e98; --venue-tint: #508ce8; }
-.venue-tag[data-brand="arxiv"] { --venue-ink: #a13343; --venue-tint: #e47179; }
+.venue-tag[data-brand="arxiv"] { --venue-ink: #6742a3; --venue-tint: #9064d7; }
 .venue-tag[data-brand="ieee"] { --venue-ink: #00628a; --venue-tint: #249bcb; }
-.venue-tag[data-brand="elsevier"] { --venue-ink: #8e431d; --venue-tint: #e5914b; }
+.venue-tag[data-brand="elsevier"] { --venue-ink: #10695e; --venue-tint: #32aa9b; }
 .venue-mark { display: grid; place-items: center; width: 24px; height: 24px; }
 .venue-mark svg { width: 21px; height: 21px; }
 .venue-mark img { display: block; width: 100%; height: 100%; object-fit: contain; }
@@ -33,7 +33,7 @@
 [data-brand="tmlr"] .venue-mark { width: 31px; }
 [data-brand="tmlr"] img { height: auto; border-radius: 3px; }
 [data-brand="miccai"] .venue-mark { width: 38px; }
-[data-brand="elsevier"] .venue-mark svg { color: #c25816; width: 24px; height: 24px; }
+[data-brand="elsevier"] .venue-mark svg { width: 24px; height: 24px; }
 .venue-name { overflow-wrap: anywhere; text-wrap: pretty; }
 .venue-year {
   padding: 2px 7px;

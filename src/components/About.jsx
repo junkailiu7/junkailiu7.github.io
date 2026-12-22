@@ -2,7 +2,7 @@ import { about, hero } from '../siteConfig';
 import ResearchMotion from './ResearchMotion';
 import '../css/About.css';
 
-export default function About() {
+export default function About({ tracks, sample, onResample }) {
   const cv = hero.primaryLinks.find(link => link.label === 'Curriculum Vitae');
   return <section className="about" id="about" aria-labelledby="about-heading">
     <div className="intro-text">
@@ -18,6 +18,6 @@ export default function About() {
         <p>I’m seeking research opportunities in <strong>Generative AI / Video Generation</strong>. If my work could be a good fit, please <a href="mailto:liujk1997@gmail.com">email me</a> or take a look at my <a href={cv.url} target="_blank" rel="noreferrer">CV</a>.</p>
       </div>
     </aside>
-    <ResearchMotion />
+    <ResearchMotion tracks={tracks} sample={sample} onResample={onResample} />
   </section>;
 }

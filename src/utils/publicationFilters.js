@@ -19,15 +19,27 @@ export function publicationFilterOptions(papers) {
   };
 }
 
+function matches(paper, filters) {
+  return {
+    contribution: filters.contribution === "all"
+      || (filters.contribution === "highlights" ? paper.highlight : paper.contribution === filters.contribution),
+    year: filters.year === "all" || paper.year === filters.year,
+    topic: filters.topic === "all" || paper.tags.some(tag => topicForTag(tag) === filters.topic),
+    area: filters.area === "all" || paper.area === filters.area,
+  };
+}
+
+// Keep the visitor's sort order and every filter compatible with the linked paper.
+export function filtersForPaper(paper, current) {
+  const next = { ...current };
+  for (const [key, match] of Object.entries(matches(paper, current))) {
+    if (!match) next[key] = key === "area" ? paper.area : "all";
+  }
+  return next;
+}
+
 export function filterPublications(papers, filters = defaultFilters) {
-  return papers.filter(paper => {
-    const contributionMatch = filters.contribution === "all"
-      || (filters.contribution === "highlights" ? paper.highlight : paper.contribution === filters.contribution);
-    return contributionMatch
-      && (filters.year === "all" || paper.year === filters.year)
-      && (filters.topic === "all" || paper.tags.some(tag => topicForTag(tag) === filters.topic))
-      && (filters.area === "all" || paper.area === filters.area);
-  }).sort((a, b) => {
+  return papers.filter(paper => Object.values(matches(paper, filters)).every(Boolean)).sort((a, b) => {
     if (filters.area === "Medical Imaging") {
       if (filters.sort === "newest") {
         const pinned = Number(b.medicalFirst === true) - Number(a.medicalFirst === true);
