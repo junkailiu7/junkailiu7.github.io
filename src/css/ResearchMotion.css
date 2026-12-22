@@ -64,12 +64,14 @@
 }
 .motion-actions button:hover { background: #f1f6fe; border-color: #95b1d9; }
 .motion-actions button:last-child {
-  background: linear-gradient(112deg, #087f70, #3066c7 51%, #7944c9) border-box;
-  box-shadow: 0 2px 6px #4758bc24;
+  --tint: rgb(255 255 255 / 18%);
+  background: linear-gradient(var(--tint), var(--tint)), linear-gradient(110deg, #4cbaa6, #5885ed, #8b61e8);
+  filter: saturate(1.18);
   color: #fff;
+  text-shadow: 0 1px 3px #18377580;
   border-color: transparent;
 }
-.motion-actions button:last-child:hover { filter: brightness(.94); box-shadow: 0 3px 10px #4758bc36; }
+.motion-actions button:last-child:hover { --tint: rgb(255 255 255 / 10%); }
 .research-motion :is(button, a):focus-visible, .motion-bars:focus-within { outline: 2px solid #3169c4; outline-offset: 3px; }
 .motion-track {
   position: relative;

@@ -41,7 +41,13 @@ export function PublicationThread({ tracks }) {
 export function DecisionHeading({ track, name }) {
   return <div className="decision-heading">
     <span className="publication-short-name">{name}</span>
-    <span className="decision-question">{track.question}</span>
+    <span className="decision-question">
+      <svg aria-hidden="true" width="26" height="14" viewBox="0 0 26 14" fill="none" stroke="currentColor" strokeLinecap="round">
+        <path strokeWidth="1.5" d="M1 7 H4 C8 7 7 2.5 10 2.5 S13 11.5 16 11.5 S18 7 22 7 H25" />
+        <path strokeWidth="1.1" opacity=".45" d="M1 7 H4 C8 7 7 10 10 10 S13 4 16 4 S18 7 22 7 H25" />
+      </svg>
+      {track.question}
+    </span>
     <a className="decision-link" href={`#motion-${track.project}`}
       aria-label={`Explore ${name} in Research in Motion`}>
       <svg className="decision-trace" aria-hidden="true" viewBox={`0 0 ${track.values.length} 100`}

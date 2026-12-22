@@ -156,17 +156,19 @@
   display: grid;
   align-items: center;
   grid-template-columns: auto 1fr auto;
-  column-gap: 12px;
+  column-gap: 10px;
   margin-bottom: 7px;
 }
 .decision-heading .publication-short-name { margin: 0; }
 .decision-question {
-  padding-left: 12px;
-  border-left: 1px solid color-mix(in srgb, var(--signal) 28%, white);
-  color: #374b69;
-  font: italic 17px/1.25 Georgia, serif;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: color-mix(in srgb, var(--signal) 74%, var(--ink));
+  font: 16px/1.35 "Comic Sans MS", "Comic Sans", "Chalkboard SE", "Trebuchet MS", sans-serif;
   text-wrap: balance;
 }
+.decision-question svg { flex: none; color: var(--signal); opacity: .76; }
 .decision-link {
   display: flex;
   align-items: center;
@@ -184,11 +186,21 @@
 }
 .decision-link:is(:hover, :focus-visible) { color: white; background: var(--signal); }
 .decision-trace { width: 36px; height: 15px; margin-right: 2px; }
-@container (max-width: 572px) {
-  .decision-heading { grid-template-columns: 1fr auto; gap: 4px; }
-  .decision-question { grid-area: 2 / 1 / 3 / -1; padding: 0; border: none; color: var(--signal); }
+@container (520px <= width <= 572px) {
+  .decision-heading { column-gap: 8px; }
 }
-@container (max-width: 280px) {
+@container (width < 520px) {
+  .decision-heading { grid-template-columns: 1fr auto; gap: 4px; }
+  .decision-question { grid-area: 2 / 1 / 3 / -1; }
+}
+@container (max-width: 360px) or (520px <= width <= 572px) {
+  .decision-question { font-size: 15px; gap: 7px; }
+  .decision-question svg { width: 20px; }
+}
+@container (max-width: 310px) {
+  .decision-question svg { display: none; }
+}
+@container (max-width: 280px) or (520px <= width <= 572px) {
   .decision-link { padding-inline: 6px; gap: 4px; }
   .decision-trace { width: 24px; }
 }
