@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowDown, ArrowUpRight, Check, CircleHelp, Pause, Play, RotateCcw, Shuffle } from 'lucide-react';
 import { publications } from '../siteConfig';
 import { FINISH_MS, readStep } from '../utils/researchRollouts';
@@ -8,6 +8,8 @@ import '../css/ResearchMotion.css';
 
 const reducedMotion = '(prefers-reduced-motion: reduce)';
 const projects = new Map(publications.map(p => [p.id, p]));
+const REVEAL_MS = 4600;
+const STAGGER_MS = 360;
 
 function Wave({ progress }) {
   return <svg className="motion-wave" viewBox="0 0 320 68" preserveAspectRatio="none" aria-hidden="true">
@@ -47,13 +49,39 @@ function Scene({ phase, track }) {
   return <canvas ref={canvas} className="motion-art" width="300" height="216" aria-hidden="true" />;
 }
 
-function Rollout({ track, progress, interactive }) {
-  const { name, text, keyword, color, values, metric, unit } = track;
-  const project = projects.get(track.project);
+// Keep the complete text in place for wrapping, selection and screen readers.
+function RevealRun({ text, cursor }) {
+  const tokens = useMemo(() => [...text.matchAll(/\S+|\s+/g)], [text]);
+  return tokens.map(({ 0: word, index }, i) => {
+    if (!word.trim()) return word;
+    // Hold the highlight across the space before the next word.
+    const next = tokens[i + 2]?.index ?? text.length;
+    const active = cursor > index && cursor < next && word !== '.';
+    return <span key={index} className={active ? 'motion-current' : cursor <= index ? 'motion-pending' : undefined}
+      style={active ? { '--age': cursor - index } : undefined}>{word}</span>;
+  });
+}
+
+function MotionCopy({ track, elapsed }) {
+  const { text, keyword } = track;
   const [before, after] = text.split(keyword);
+  const cursor = elapsed / REVEAL_MS * text.length;
+  const emphasis = Math.min(1, Math.max(0, (cursor - before.length) / keyword.length));
+  return <div className="motion-copy">
+    <RevealRun text={before} cursor={cursor} />
+    <span className="motion-word" style={{ backgroundSize: emphasis * 100 + '% 100%' }}>
+      <RevealRun text={keyword} cursor={cursor - before.length} />
+    </span>
+    <RevealRun text={after} cursor={cursor - before.length - keyword.length} />
+  </div>;
+}
+
+function Rollout({ track, elapsed, interactive, delay }) {
+  const { name, color, values, metric, unit } = track;
+  const project = projects.get(track.project);
   const [position, setPosition] = useState(null);
   const last = values.length - 1;
-  const phase = interactive && position !== null ? position / last : progress;
+  const phase = interactive && position !== null ? position / last : elapsed / FINISH_MS;
   const active = Math.round(phase * last);
   const reading = readStep(track, active);
 
@@ -72,7 +100,7 @@ function Rollout({ track, progress, interactive }) {
           </a>
         </div>
       </div>
-      <div className="motion-copy">{before}<span className="motion-word">{keyword}</span>{after}</div>
+      <MotionCopy track={track} elapsed={elapsed - delay} />
     </div>
     <div className="motion-trace">
       <div className="motion-bars" style={{ '--span': values.length * 100 + '%' }}>
@@ -193,10 +221,10 @@ export default function ResearchMotion({ tracks, sample, onResample }) {
         <button type="button" onClick={resample}><Shuffle size={14} aria-hidden="true" />Resample</button>
       </div>
     </div>
-    {tracks.map(track => {
+    {tracks.map((track, index) => {
       const still = solo && track.project !== solo;
-      return <Rollout key={sample + '-' + track.project} track={track}
-        progress={still ? 1 : elapsed / FINISH_MS} interactive={still || finished || paused} />;
+      return <Rollout key={sample + '-' + track.project} track={track} delay={solo ? 0 : index * STAGGER_MS}
+        elapsed={still ? FINISH_MS : elapsed} interactive={still || finished || paused} />;
     })}
     <div className="motion-foot">
       <span role="status">

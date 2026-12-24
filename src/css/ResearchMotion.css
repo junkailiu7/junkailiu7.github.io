@@ -131,8 +131,31 @@
   line-height: 1.2;
   font-weight: 600;
   color: var(--signal);
-  background: linear-gradient(transparent 62%, color-mix(in srgb, var(--beam) 16%, transparent) 62%);
+  background: linear-gradient(transparent 62%, color-mix(in srgb, var(--beam) 16%, transparent) 62%) no-repeat;
   border-radius: 2px;
+}
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .motion-pending { opacity: .14; filter: blur(.55px); }
+  .motion-current {
+    position: relative;
+    opacity: min(1, .14 + var(--age) * .65);
+    color: var(--signal);
+    background: color-mix(in srgb, var(--beam) 10%, transparent);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--beam) 12%, transparent);
+    border-radius: 3px;
+  }
+  .motion-current::after {
+    content: "";
+    position: absolute;
+    left: calc(100% + 1px);
+    top: 8%;
+    width: 1px;
+    height: 84%;
+    background: var(--beam);
+    border-radius: 2px;
+    box-shadow: 0 0 5px color-mix(in srgb, var(--beam) 45%, transparent);
+    pointer-events: none;
+  }
 }
 .motion-trace { grid-area: trace; min-width: 0; color: var(--signal); }
 .motion-bars {
