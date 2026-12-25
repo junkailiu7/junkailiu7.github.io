@@ -19,7 +19,7 @@
   border-radius:12px;
   padding:8px 18px;
   margin-top:18px;
-  background:linear-gradient(110deg,#f5faf7 0%,#f6f9fd 51%,#faf7fd 100%);
+  background:linear-gradient(110deg,#eff8f4 0%,#f0f5fc 51%,#f6f2fc 100%);
   box-shadow:0 5px 18px #315ed409;
   overflow:hidden;
   transition:transform .24s ease-out,box-shadow .24s,border-color .24s;
@@ -46,8 +46,7 @@
     position:absolute;
     inset:0;
     z-index:-1;
-    /* Match Resample's colors after its white tint and saturation filter. */
-    background:linear-gradient(110deg,#60cab7,#709bff,#a37bfd);
+    background:linear-gradient(110deg,#6cc6b6,#769bf0,#a07eec);
     opacity:0;
     transition:opacity .16s;
   }
