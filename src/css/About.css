@@ -9,7 +9,21 @@
 #about .intro-bio :is(strong,a){color:#4a566b;background-image:none;-webkit-text-fill-color:currentColor;text-shadow:none}
 #about .intro-bio a{text-decoration-color:#a6aebc}
 #about .intro-bio a:hover{text-decoration-color:currentColor}
-.internship-banner{position:relative;display:flex;align-items:flex-start;gap:12px;border:1px solid #dfe4f1;border-radius:12px;padding:8px 18px;margin-top:18px;background:linear-gradient(110deg,#f5faf7 0%,#f6f9fd 51%,#faf7fd 100%);box-shadow:0 5px 18px #315ed409;overflow:hidden}
+.internship-banner {
+  position:relative;
+  isolation:isolate;
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  border:1px solid #dfe4f1;
+  border-radius:12px;
+  padding:8px 18px;
+  margin-top:18px;
+  background:linear-gradient(110deg,#f5faf7 0%,#f6f9fd 51%,#faf7fd 100%);
+  box-shadow:0 5px 18px #315ed409;
+  overflow:hidden;
+  transition:transform .24s ease-out,box-shadow .24s,border-color .24s;
+}
 .internship-banner::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(#00a777,#2879dc,#8a45d4)}
 .internship-symbol{color:var(--green);font-size:25px;line-height:1.2;margin-top:2px}
 .internship-banner h3{font-size:17px;font-weight:700;letter-spacing:-.2px;line-height:1.4;margin:0 0 3px;color:#225376}
@@ -17,5 +31,44 @@
 .internship-banner strong{color:#53617a;font-weight:600}
 .internship-banner a{color:#6045be;font-weight:650;text-decoration:underline;text-underline-offset:3px}
 #about .internship-banner p,#about .internship-banner p :is(strong,a){color:#53617a;background-image:none;-webkit-text-fill-color:currentColor;text-shadow:none}
+@media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  .internship-banner { animation:internship-pulse 2.6s ease-in-out infinite; }
+  @keyframes internship-pulse {
+    0%,100% { scale:1; }
+    50% { scale:1.018; }
+  }
+  .internship-banner:focus-within { animation-play-state:paused; }
+}
+.internship-banner a:focus-visible { outline:2px solid currentColor; outline-offset:1px; }
+@media (hover:hover) and (forced-colors:none) {
+  .internship-banner::after {
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:-1;
+    background:linear-gradient(110deg,#087963,#2562bd 51%,#7041bb);
+    opacity:0;
+    transition:opacity .16s;
+  }
+  #about .internship-banner :is(h3,p,.internship-symbol,strong,a) {
+    transition:color .16s,-webkit-text-fill-color .16s;
+    translate:none;
+  }
+  .internship-banner:is(:hover,:focus-within) {
+    animation-play-state:paused;
+    border-color:transparent;
+    box-shadow:0 9px 24px #275bb62b,0 2px 6px #385aa31a;
+  }
+  .internship-banner:is(:hover,:focus-within)::after { opacity:1; }
+  #about .internship-banner:is(:hover,:focus-within) :is(h3,p,.internship-symbol,strong,a) {
+    color:white;
+    -webkit-text-fill-color:white;
+    text-shadow:none;
+  }
+  .internship-banner a:is(:hover,:focus-visible) { text-decoration-thickness:2px; }
+  @media (prefers-reduced-motion:no-preference) {
+    .internship-banner:is(:hover,:focus-within) { transform:scale(1.012); }
+  }
+}
 @media(max-width:1150px){.internship-banner{padding:8px 18px;gap:10px}}
 @media(max-width:540px){.intro-text{font-size:16px;line-height:1.65}.internship-banner h3{font-size:16px}.internship-symbol{display:none}.internship-banner{padding:8px 18px}}
