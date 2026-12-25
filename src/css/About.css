@@ -46,7 +46,8 @@
     position:absolute;
     inset:0;
     z-index:-1;
-    background:linear-gradient(110deg,#087963,#2562bd 51%,#7041bb);
+    /* Match Resample's colors after its white tint and saturation filter. */
+    background:linear-gradient(110deg,#60cab7,#709bff,#a37bfd);
     opacity:0;
     transition:opacity .16s;
   }
@@ -61,8 +62,8 @@
   }
   .internship-banner:is(:hover,:focus-within)::after { opacity:1; }
   #about .internship-banner:is(:hover,:focus-within) :is(h3,p,.internship-symbol,strong,a) {
-    color:white;
-    -webkit-text-fill-color:white;
+    color:var(--ink);
+    -webkit-text-fill-color:currentColor;
     text-shadow:none;
   }
   .internship-banner a:is(:hover,:focus-visible) { text-decoration-thickness:2px; }
